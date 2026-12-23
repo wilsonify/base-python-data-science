@@ -1,0 +1,11 @@
+From YourMembership@AEOpublishing.com  Mon Jun 25 21:59:46 2001
+Return-Path: <YourMembership@AEOpublishing.com>
+Delivered-To: yyyy@netnoteinc.com
+Received: from rovdb001.roving.com (rovdb001.roving.com [216.251.239.53])
+    by mail.netnoteinc.com (Postfix) with ESMTP id 3FDCF114E00 for
+    <jm@netnoteinc.com>; Mon, 25 Jun 2001 21:59:31 +0100 (IST)
+Received: from rovweb002 (unknown [10.208.80.86]) by rovdb001.roving.com
+    (Postfix) with ESMTP id 5BB32C07E for <jm@netnoteinc.com>; Mon,
+    25 Jun 2001 16:59:10 -0400 (EDT)
+From: 'Your Membership' Editor <YourMembership@AEOpublishing.com>
+To: yy
