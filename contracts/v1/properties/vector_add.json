@@ -1,0 +1,12 @@
+{
+  "algorithm": "vector_add",
+  "invariant": "commutative",
+  "module": "dsl.c04_linear_algebra.e0401_vectors",
+  "function": "vector_add",
+  "parameter_names": ["v", "w"],
+  "cases": [
+    [[1, 2], [3, 4]],
+    [[-1.5, 2.0, 0.0], [0.5, -2.0, 7.0]],
+    [[0], [0]]
+  ]
+}

@@ -55,8 +55,8 @@ class TestVectorAdd:
         assert vector_add([5], [3]) == [8]
         
     def test_mismatched_lengths_raises_error(self):
-        """Test that mismatched vector lengths raise AssertionError"""
-        with pytest.raises(AssertionError, match="same length"):
+        """Test that mismatched vector lengths raise ValueError"""
+        with pytest.raises(ValueError, match="same length"):
             vector_add([1, 2], [1, 2, 3])
             
     def test_empty_vectors_edge_case(self):

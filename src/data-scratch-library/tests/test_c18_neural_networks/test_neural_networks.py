@@ -191,7 +191,7 @@ def test_network_dimensions():
     # Network with proper dimensions
     network = [
         [[0.5, 0.0]],  # 1 neuron expecting 1 input + bias
-        [[1.0, 1.0, 0.0]]  # 1 neuron expecting 1 input from previous layer + bias
+        [[1.0, 0.0]]  # 1 neuron expecting 1 input from previous layer + bias
     ]
     
     inputs = [1]  # 1 input

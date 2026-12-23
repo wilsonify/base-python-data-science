@@ -1,0 +1,11 @@
+{
+  "algorithm": "vector_add",
+  "module": "dsl.c04_linear_algebra.e0401_vectors",
+  "function": "vector_add",
+  "cases": [
+    {"name": "golden_add_2d", "source": "golden", "input": {"v": [1, 2], "w": [3, 4]}, "expected": [4, 6]},
+    {"name": "golden_add_floats", "source": "golden", "input": {"v": [-1.5, 2.0], "w": [0.5, -2.0]}, "expected": [-1.0, 0.0]},
+    {"name": "empty_vectors", "source": "golden", "input": {"v": [], "w": []}, "expected": []},
+    {"name": "length_mismatch", "source": "golden", "input": {"v": [1, 2], "w": [1, 2, 3]}, "error": "ValueError"}
+  ]
+}

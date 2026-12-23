@@ -1,0 +1,10 @@
+{
+  "algorithm": "mean",
+  "module": "dsl.c05_statistics.e0501_central_tendancy",
+  "function": "mean",
+  "cases": [
+    {"name": "golden_mean_1_to_4", "source": "golden", "input": {"xs": [1, 2, 3, 4]}, "expected": 2.5},
+    {"name": "golden_mean_single", "source": "golden", "input": {"xs": [7.0]}, "expected": 7.0},
+    {"name": "empty_input", "source": "golden", "input": {"xs": []}, "error": "ValueError"}
+  ]
+}

@@ -7,21 +7,33 @@ from functools import reduce
 from dsl.c04_linear_algebra import Vector
 
 
+def _check_same_length(v: Vector, w: Vector, name: str) -> None:
+    if len(v) != len(w):
+        raise ValueError(f"{name}: vectors must be the same length")
+
+
 def vector_add(v: Vector, w: Vector) -> Vector:
+    """Add two vectors component-wise.
+
+    Raises ValueError when the vectors have different lengths.
     """
-    adds two vectors component-wise
-    List comprehensions are generally faster
-    """
-    assert len(v) == len(w), "vectors must be the same length"
+    _check_same_length(v, w, "vector_add")
     return [v_i + w_i for v_i, w_i in zip(v, w)]
 
 
-def vector_subtract(v, w):
-    """subtracts two vectors component-wise"""
+def vector_subtract(v: Vector, w: Vector) -> Vector:
+    """Subtract two vectors component-wise.
+
+    Raises ValueError when the vectors have different lengths.
+    """
+    _check_same_length(v, w, "vector_subtract")
     return [v_i - w_i for v_i, w_i in zip(v, w)]
 
 
 def vector_sum(vectors):
+    """Sum a non-empty list of vectors component-wise."""
+    if not vectors:
+        raise ValueError("vector_sum: vectors must not be empty")
     return reduce(vector_add, vectors)
 
 
@@ -36,8 +48,12 @@ def vector_mean(vectors):
     return scalar_multiply(1 / n, vector_sum(vectors))
 
 
-def dot(v, w):
-    """v_1 * w_1 + ... + v_n * w_n"""
+def dot(v: Vector, w: Vector) -> float:
+    """v_1 * w_1 + ... + v_n * w_n
+
+    Raises ValueError when the vectors have different lengths.
+    """
+    _check_same_length(v, w, "dot")
     return sum(v_i * w_i for v_i, w_i in zip(v, w))
 
 
@@ -50,7 +66,8 @@ def magnitude(v):
     return math.sqrt(sum_of_squares(v))
 
 
-def squared_distance(v, w):
+def squared_distance(v: Vector, w: Vector) -> float:
+    """Squared Euclidean distance between two vectors."""
     return sum_of_squares(vector_subtract(v, w))
 
 

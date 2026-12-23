@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "pairs": [
+    {"algorithm": "vector_add", "language": "python"},
+    {"algorithm": "vector_subtract", "language": "python"},
+    {"algorithm": "dot", "language": "python"},
+    {"algorithm": "mean", "language": "python"},
+    {"algorithm": "median", "language": "python"},
+    {"algorithm": "quantile", "language": "python"},
+    {"algorithm": "mode", "language": "python"},
+    {"algorithm": "knn_classify", "language": "python"}
+  ],
+  "planned": [
+    {"algorithm": "vector_add", "languages": ["typescript", "cpp", "rust"]},
+    {"algorithm": "knn_classify", "languages": ["typescript", "cpp", "rust"]}
+  ]
+}

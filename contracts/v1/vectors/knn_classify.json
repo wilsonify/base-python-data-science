@@ -1,0 +1,37 @@
+{
+  "algorithm": "knn_classify",
+  "module": "dsl.c12_k_nearest_neighbors.nearest_neighbors",
+  "function": "knn_classify",
+  "cases": [
+    {
+      "name": "golden_clear_label_a",
+      "source": "golden",
+      "input": {
+        "k": 3,
+        "labeled_points": [[[1, 1], "A"], [[2, 2], "A"], [[5, 5], "B"], [[6, 6], "B"]],
+        "new_point": [1.5, 1.5]
+      },
+      "expected": "A"
+    },
+    {
+      "name": "golden_clear_label_b",
+      "source": "golden",
+      "input": {
+        "k": 3,
+        "labeled_points": [[[1, 1], "A"], [[2, 2], "A"], [[5, 5], "B"], [[6, 6], "B"]],
+        "new_point": [4, 4]
+      },
+      "expected": "B"
+    },
+    {
+      "name": "golden_k_one_nearest",
+      "source": "golden",
+      "input": {
+        "k": 1,
+        "labeled_points": [[[0, 0], "A"], [[10, 10], "B"]],
+        "new_point": [9, 9]
+      },
+      "expected": "B"
+    }
+  ]
+}

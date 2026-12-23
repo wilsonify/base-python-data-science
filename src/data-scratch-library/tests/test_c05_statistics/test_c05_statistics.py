@@ -39,11 +39,11 @@ def test_correlation():
     result = correlation(v1, v2)
     assert math.isclose(result, expected, abs_tol=0.01)
 
-    v1, v2, expected = ([1, 2, 3, 4, 5], [1, 1.5, 2, 2.5], 0.6)
+    v1, v2, expected = ([1, 2, 3, 4], [1, 1.5, 2, 2.5], 1.0)
     result = correlation(v1, v2)
     assert math.isclose(result, expected, abs_tol=0.1)
 
-    v1, v2, expected = ([1, 0, 0, 1], [1, 2, 3, 4], 0)
+    v1, v2, expected = ([1, 0, 0, 1], [1, 2, 3, 4], 0.0)
     result = correlation(v1, v2)
     assert math.isclose(result, expected, abs_tol=0.01)
 
@@ -57,11 +57,11 @@ def test_covariance():
     result = covariance(v1, v2)
     assert math.isclose(result, expected, abs_tol=0.01)
 
-    v1, v2, expected = ([1, 2, 3, 4, 5], [1, 1.5, 2, 2.5], 0.6)
+    v1, v2, expected = ([1, 2, 3, 4], [1, 1.5, 2, 2.5], 0.833333)
     result = covariance(v1, v2)
     assert math.isclose(result, expected, abs_tol=0.1)
 
-    v1, v2, expected = ([1, 0, 0, 1], [1, 2, 3, 4], 0)
+    v1, v2, expected = ([1, 0, 0, 1], [1, 2, 3, 4], 0.0)
     result = covariance(v1, v2)
     assert math.isclose(result, expected, abs_tol=0.01)
 

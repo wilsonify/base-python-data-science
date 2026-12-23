@@ -1,0 +1,10 @@
+{
+  "algorithm": "mode",
+  "module": "dsl.c05_statistics.e0501_central_tendancy",
+  "function": "mode",
+  "cases": [
+    {"name": "golden_single_mode", "source": "golden", "input": {"x": [1, 2, 2, 3]}, "expected": [2]},
+    {"name": "golden_two_modes_first_seen_order", "source": "golden", "input": {"x": [2, 2, 1, 1, 3]}, "expected": [2, 1]},
+    {"name": "empty_input", "source": "golden", "input": {"x": []}, "error": "ValueError"}
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "algorithm": "median",
+  "module": "dsl.c05_statistics.e0501_central_tendancy",
+  "function": "median",
+  "cases": [
+    {"name": "golden_median_odd", "source": "golden", "input": {"v": [3, 1, 2]}, "expected": 2.0},
+    {"name": "golden_median_even", "source": "golden", "input": {"v": [1, 2, 3, 4]}, "expected": 2.5},
+    {"name": "empty_input", "source": "golden", "input": {"v": []}, "error": "ValueError"}
+  ]
+}
