@@ -9,6 +9,8 @@ This repository serves two purposes:
 
 The project started from the ideas in *Data Science from Scratch* and has grown into a monorepo with Python, Node.js, C++, and Rust components.
 
+Plan of record: `docs/adoption-plan.md`. Architecture: `docs/ARCHITECTURE.md`.
+
 ## Who this repository is for
 
 ### Users (learners and integrators)
@@ -55,7 +57,7 @@ Key modules inside `src/`:
 | `rest-scratch-node-express` | OpenAPI-driven Node REST server | Includes Helm chart and Docker assets |
 | `rest-scratch-pistache` | OpenAPI-driven C++ REST server | Generator-based workflow |
 | `rest-scratch-rust` | OpenAPI-driven Rust REST server | Deprecated (D-1); replaced by `data-scratch-rust-library` |
-| `data-scratch-rust-library` | Rust library crate (planned) | Native and WebAssembly port (D-1) |
+| `data-scratch-rust-library` | Rust library crate | Native and WebAssembly port (D-1) |
 | `rest-client-ts-node` | OpenAPI-driven TypeScript client | Generated client workflow |
 
 ## Quick start (new to this repo)

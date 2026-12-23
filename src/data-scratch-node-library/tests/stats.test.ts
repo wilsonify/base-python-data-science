@@ -23,7 +23,7 @@ describe('Statistics', () => {
         });
 
         test('mean should handle empty array', () => {
-            expect(mean([])).toBeNaN();
+            expect(() => mean([])).toThrow();
         });
 
         test('mean should handle single element', () => {
@@ -39,7 +39,7 @@ describe('Statistics', () => {
         });
 
         test('median should handle empty array', () => {
-            expect(median([])).toBeNaN();
+            expect(() => median([])).toThrow();
         });
 
         test('median should handle single element', () => {
@@ -47,21 +47,22 @@ describe('Statistics', () => {
         });
 
         test('mode should return most frequent value', () => {
-            expect(mode([1, 2, 2, 3, 3, 3, 4])).toBe(3);
-            expect(mode([5, 5, 5, 5])).toBe(5);
-            expect(mode([1, 2, 3, 4])).toBe(1); // First in case of tie
+            expect(mode([1, 2, 2, 3, 3, 3, 4])).toEqual([3]);
+            expect(mode([5, 5, 5, 5])).toEqual([5]);
+            expect(mode([1, 2, 3, 4])).toEqual([1, 2, 3, 4]); // All tie, first-seen order
+            expect(mode([2, 2, 1, 1, 3])).toEqual([2, 1]); // Multiple modes, first-seen order
         });
 
         test('mode should handle empty array', () => {
-            expect(mode([])).toBeNaN();
+            expect(() => mode([])).toThrow();
         });
 
         test('mode should handle single element', () => {
-            expect(mode([5])).toBe(5);
+            expect(mode([5])).toEqual([5]);
         });
 
         test('mode should handle all same values', () => {
-            expect(mode([7, 7, 7, 7])).toBe(7);
+            expect(mode([7, 7, 7, 7])).toEqual([7]);
         });
     });
 
@@ -111,26 +112,26 @@ describe('Statistics', () => {
         test('quantile should calculate quantiles correctly', () => {
             const data = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
             
-            expect(quantile(data, 0.25)).toBe(3.25); // Q1
-            expect(quantile(data, 0.5)).toBe(5.5);   // Median
-            expect(quantile(data, 0.75)).toBe(7.75); // Q3
+            expect(quantile(data, 0.25)).toBe(3); // index floor(0.25 * 10) = 2
+            expect(quantile(data, 0.5)).toBe(6);   // index 5
+            expect(quantile(data, 0.75)).toBe(8);  // index 7
             expect(quantile(data, 0)).toBe(1);
             expect(quantile(data, 1)).toBe(10);
         });
 
         test('quantile should handle empty array', () => {
-            expect(quantile([], 0.5)).toBeNaN();
+            expect(() => quantile([], 0.5)).toThrow();
         });
 
         test('quantile should handle invalid p values', () => {
             const data = [1, 2, 3, 4, 5];
-            expect(quantile(data, -0.1)).toBeNaN();
-            expect(quantile(data, 1.1)).toBeNaN();
+            expect(() => quantile(data, -0.1)).toThrow();
+            expect(() => quantile(data, 1.1)).toThrow();
         });
 
         test('interquartile_range should calculate IQR', () => {
             const data = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
-            expect(interquartile_range(data)).toBeCloseTo(4.5, 4); // Q3 - Q1 = 7.75 - 3.25
+            expect(interquartile_range(data)).toBeCloseTo(5, 4); // Q3 - Q1 = 8 - 3
         });
 
         test('interquartile_range should handle empty array', () => {
@@ -267,7 +268,7 @@ describe('Statistics', () => {
             const identical = [5, 5, 5, 5, 5];
             expect(mean(identical)).toBe(5);
             expect(median(identical)).toBe(5);
-            expect(mode(identical)).toBe(5);
+            expect(mode(identical)).toEqual([5]);
             expect(variance(identical)).toBeCloseTo(0, 4);
             expect(standard_deviation(identical)).toBeCloseTo(0, 4);
             expect(range(identical)).toBe(0);
@@ -363,14 +364,14 @@ describe('Statistics', () => {
         test('should handle binary data', () => {
             const binary = [0, 1, 0, 1, 0, 1, 0, 1];
             expect(mean(binary)).toBe(0.5);
-            expect(mode(binary)).toBe(0); // First occurrence in tie
+            expect(mode(binary)).toEqual([0, 1]); // All tie, first-seen order
         });
 
         test('should handle ordinal data as numbers', () => {
             const ordinal = [1, 2, 2, 3, 3, 3, 4, 5]; // Likert scale
             expect(mean(ordinal)).toBeCloseTo(2.875, 3);
             expect(median(ordinal)).toBe(3); // Average of 4th and 5th elements: (3+3)/2
-            expect(mode(ordinal)).toBe(3);
+            expect(mode(ordinal)).toEqual([3]);
         });
     });
 });

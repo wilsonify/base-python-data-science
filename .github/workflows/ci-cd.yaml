@@ -89,6 +89,60 @@ jobs:
       - name: Run plots tests
         run: uv run --no-sync pytest src/data-scratch-matplotlib/tests
 
+  test_typescript:
+    name: TypeScript tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: src/data-scratch-node-library
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: src/data-scratch-node-library/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run tests (includes contracts/v1 parity)
+        run: npm test
+
+  test_rust:
+    name: Rust tests and WASM build
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: src/data-scratch-rust-library
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Rust 1.99.0
+        uses: dtolnay/rust-toolchain@1.99.0
+        with:
+          targets: wasm32-unknown-unknown
+
+      - name: Run tests (includes contracts/v1 parity)
+        run: cargo test --locked
+
+      - name: Check WASM target
+        run: cargo check --target wasm32-unknown-unknown
+
+      - name: Install wasm-pack 0.13.1
+        run: cargo install wasm-pack --version 0.13.1 --locked
+
+      - name: Build WASM package
+        run: wasm-pack build --target web --release
+
   build_image:
     name: Build and Validate Docker Image
     runs-on: ubuntu-latest

@@ -82,8 +82,7 @@ describe('TypeScript Data Science Library - Integration Tests', () => {
         } = require('../ts-data-scratch/index');
 
         // Test empty inputs
-        expect(() => mean([])).not.toThrow();
-        expect(mean([])).toBeNaN();
+        expect(() => mean([])).toThrow();
 
         // Test distance with same points
         expect(distance([1, 1], [1, 1])).toBe(0);

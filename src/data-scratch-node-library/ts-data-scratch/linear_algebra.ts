@@ -6,8 +6,15 @@ export function scalar_add(a: number, b: number): number {
 
 // functions for working with vectors
 
+function checkSameLength(v: Array<number>, w: Array<number>, name: string): void {
+  if (v.length !== w.length) {
+    throw new Error(`${name}: vectors must be the same length`);
+  }
+}
+
 export function vector_add(v: Array<number>, w: Array<number>) {
   //"""adds two vectors componentwise"""
+  checkSameLength(v, w, "vector_add");
 
   const result: number[] = [];
 
@@ -21,6 +28,7 @@ export function vector_add(v: Array<number>, w: Array<number>) {
 
 export function vector_subtract(v: Array<number>, w: Array<number>) {
   //"""subtracts two vectors componentwise"""
+  checkSameLength(v, w, "vector_subtract");
   const result: number[] = [];
   for (const [i, v_i] of v.entries()) {
     const w_i = w[i];
@@ -66,6 +74,7 @@ export function vector_mean(vectors: Array<Array<number>>) {
 
 export function dot(v: Array<number>, w: Array<number>): number {
   //"""v_1 * w_1 + ... + v_n * w_n"""
+  checkSameLength(v, w, "dot");
   let result = 0;
   for (const [i, v_i] of v.entries()) {
     const w_i = w[i];

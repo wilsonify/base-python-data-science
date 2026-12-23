@@ -563,3 +563,17 @@ Release / clean-install checks:
 - Node build must be checked for browser compatibility (no Node-only APIs).
 - Emscripten, Rust, Node and uv versions are not pinned yet; pin when first used.
 - `src/data-scratch-scrape` and `src/data-scratch-matplotlib` stay as uv workspace members, or become archived examples? Confirm in Phase 0.
+
+
+---
+
+## Execution status (updated 2026-12-23)
+
+Branch: `plan/phase-0-1` (local commits only; not pushed).
+
+- **Phase 0: done.** `docs/ARCHITECTURE.md`, `contracts/` skeleton, `docs/baseline.md`, `docs/security-review-env.md`, quick doc fixes (R4 docs, R5, R6, R8, R12, R19, R21, R23, R24 part 1).
+- **Phase 1: done (Milestone A).** Root uv workspace (3 members, one `uv.lock`), root pytest/coverage/ruff config, uv CI job, plots CI job, legacy pip files removed. Coverage gate is set to the measured floor (84%) until Phase 2 work raises it.
+- **Phase 2: mostly done.** `contracts/v1/` schema, tolerances, capability matrix, golden vectors, property invariant, shared runner, `dsl` contract tests. R10, R11 fixed. Still open: R7 stronger smoke tests, R9 `docs/spec.md` status/compliance table, R25 test-data fixtures and provenance.
+- **Phase 3: in progress.** `src/data-scratch-rust-library` created (native tests pass; `wasm32` check passes). TypeScript passes contracts for 8 algorithms. Still open: C++ build/fix (fails on Windows MSVC and has known Linux failures), C++ contract tests, browser runtime tests, `build:web` target (R22).
+- **Phase 4: not started.** Needs decisions D-4 (hosting/domain) and D-5 (Pyodide).
+- **Phase 5: not started.** Needs decisions D-2, D-3, D-9.

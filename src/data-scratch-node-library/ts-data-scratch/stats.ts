@@ -46,6 +46,7 @@ export function summation(x: Array<number>): number {
 }
 
 export function mean(x: Array<number>): number {
+    if (x.length === 0) throw new Error("mean: xs must not be empty");
     return summation(x) / x.length;
 }
 
@@ -53,6 +54,7 @@ export function median(v: Array<number>): number {
     //finds the 'middle-most' value of v by binary search
     let hi: number, lo: number, midpoint: number;
     const n = v.length;
+    if (n === 0) throw new Error("median: Cannot compute median of an empty list");
     const sorted_v = v.slice().sort((a, b) => a - b);
     midpoint = Math.floor(n / 2);
 
@@ -67,27 +69,27 @@ export function median(v: Array<number>): number {
 
 
 export function quantile(x: Array<number>, p: number): number {
-    if (x.length === 0 || p < 0 || p > 1) return Number.NaN;
+    // Matches the Python reference: index min(floor(p * n), n - 1) on the sorted values.
+    if (x.length === 0) throw new Error("quantile: x must not be empty");
+    if (p < 0 || p > 1) throw new Error("quantile: p must be in [0, 1]");
     const sorted = x.slice().sort((a, b) => a - b);
-    if (p === 0) return sorted[0];
-    if (p === 1) return sorted[sorted.length - 1];
-    const position = p * (sorted.length - 1);
-    const lower = Math.floor(position);
-    const upper = Math.ceil(position);
-    if (lower === upper) return sorted[lower];
-    return sorted[lower] + (position - lower) * (sorted[upper] - sorted[lower]);
+    const p_index = Math.min(Math.floor(p * sorted.length), sorted.length - 1);
+    return sorted[p_index];
 }
 
 
-export function mode(x: Array<number>): number {
+export function mode(x: Array<number>): number[] {
+    if (x.length === 0) throw new Error("mode: x must not be empty");
     const counts = Counter(x)
-    const max_count = Math.max(...counts.values())
-    for (let [key, value] of counts) {
-        if (value === max_count) {
-            return Number(key);
-        }
+    let max_count = 0
+    for (const value of counts.values()) {
+        if (value > max_count) max_count = value
     }
-    return Number.NaN;
+    const modes: number[] = []
+    for (const [key, value] of counts) {
+        if (value === max_count) modes.push(Number(key))
+    }
+    return modes
 }
 
 export function data_range(x:Array<number>) {
@@ -123,6 +125,7 @@ export function standard_deviation(x: Array<number>) {
 }
 
 export function interquartile_range(x: Array<number>) {
+    if (x.length === 0) return Number.NaN
     return quantile(x, 0.75) - quantile(x, 0.25)
 }
 

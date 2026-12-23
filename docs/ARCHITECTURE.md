@@ -104,9 +104,9 @@ The Rust crate is one execution-layer engine in the capability matrix, next to T
 
 Current state (baseline, Phase 0 will confirm by running tests):
 - Python `dsl`: broad chapter coverage, with known edge-case gaps (R10, R11).
-- TypeScript: broad coverage.
+- TypeScript: broad coverage; `tests/contracts.test.ts` passes `contracts/v1` for 8 algorithms.
 - C++: five modules enabled in `CMakeLists.txt`; `TEST_SUMMARY.md` records 6 failing tests and a segfault.
-- Rust: no library crate yet. The new crate `src/data-scratch-rust-library` is the Rust port (D-1). `src/rest-scratch-rust` is a deprecated generated REST server.
+- Rust: `src/data-scratch-rust-library` exists and passes `contracts/v1` for 8 algorithms in native tests. WASM check passes for `wasm32-unknown-unknown`; `wasm-pack` build is CI-only (D-8). `src/rest-scratch-rust` is a deprecated generated REST server.
 
 ---
 
