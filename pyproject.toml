@@ -1,0 +1,80 @@
+# Workspace-only root project. It is not installed as a library.
+# See docs/adoption-plan.md (Phase 1) and docs/ARCHITECTURE.md.
+
+[project]
+name = "base-python-data-science"
+version = "0.0.0"
+description = "Workspace root for the Python packages in this repository."
+requires-python = ">=3.12"
+# The root project depends on each workspace member so `uv sync` installs them all.
+dependencies = [
+    "dsl",
+    "data-plots-from-scratch",
+    "data-scrape-from-scratch",
+]
+
+[tool.uv.sources]
+dsl = { workspace = true }
+data-plots-from-scratch = { workspace = true }
+data-scrape-from-scratch = { workspace = true }
+
+[build-system]
+requires = ["setuptools>=74.0.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = []
+
+[tool.uv.workspace]
+members = [
+    "src/data-scratch-library",
+    "src/data-scratch-matplotlib",
+    "src/data-scratch-scrape",
+]
+
+[dependency-groups]
+dev = [
+    "pytest~=8.3",
+    "pytest-cov~=6.0",
+    "ruff>=0.6",
+]
+
+[tool.pytest.ini_options]
+# Baseline install runs the reference tests only. The plots and scrape
+# packages have their own optional extras and CI jobs.
+testpaths = [
+    "src/data-scratch-library/tests",
+]
+addopts = "--cov=dsl --cov-report=term-missing --cov-branch --cov-fail-under=84"
+
+[tool.coverage.run]
+branch = true
+source = ["dsl"]
+omit = [
+    "*/tests/*",
+]
+
+[tool.coverage.report]
+precision = 2
+show_missing = true
+skip_covered = false
+fail_under = 84
+
+[tool.ruff]
+target-version = "py312"
+line-length = 120
+exclude = [
+    ".venv",
+    "node_modules",
+    "htmlcov",
+    "*.egg-info",
+]
+
+[tool.ruff.lint.per-file-ignores]
+"__init__.py" = ["F401", "F403", "F405"]
+"**/tests/**" = ["F401", "F403", "F405", "F841", "E402"]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F"]
+# Style-only rules that the existing example code does not follow yet.
+ignore = ["E712", "E731"]

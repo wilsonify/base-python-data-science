@@ -175,7 +175,7 @@ T weightedKnnClassify(int k, const std::vector<LabeledPoint<T>>& labeledPoints,
                                                    sortedPoints.begin() + k);
     
     // Calculate weighted votes (inverse distance weighting)
-    VoteCounter<T> weightedVotes;
+    std::map<T, double> weightedVotes;
     
     for (const auto& neighbor : kNearestNeighbors) {
         double dist = distance(neighbor.point, newPoint);
@@ -203,6 +203,9 @@ double knnCrossValidate(int k, const std::vector<LabeledPoint<T>>& labeledPoints
                         int folds) {
     if (labeledPoints.empty()) {
         return 0.0;
+    }
+    if (labeledPoints.size() == 1) {
+        return 1.0;
     }
     if (folds <= 1) {
         folds = 2;
@@ -252,10 +255,7 @@ OptimalKResult findOptimalK(const std::vector<LabeledPoint<T>>& labeledPoints,
     if (maxK <= 0) {
         maxK = 1;
     }
-    if (maxK > static_cast<int>(labeledPoints.size())) {
-        maxK = static_cast<int>(labeledPoints.size());
-    }
-    
+
     std::vector<double> accuracies;
     
     for (int k = 1; k <= maxK; k++) {

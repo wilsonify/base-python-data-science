@@ -20,6 +20,7 @@ def linear_gradient(x: float, y: float, theta: Vector) -> Vector:
 
 
 def main():
+    inputs = [(x, 20 * x + 5) for x in range(-100, 110)]
 
     # Start with random values for slope and intercept
     theta = [random.uniform(-1, 1), random.uniform(-1, 1)]

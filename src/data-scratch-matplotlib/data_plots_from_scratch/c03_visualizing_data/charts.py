@@ -2,7 +2,9 @@ import math
 import random
 from collections import Counter
 
+import matplotlib
 import matplotlib.image as mpimg
+import matplotlib.patches
 from matplotlib import pyplot as plt
 
 from data_plots_from_scratch.c03_visualizing_data.e0306_state_borders import plot_state_borders
@@ -220,7 +222,7 @@ def patch(x, y, hatch, color):
 
 # noinspection PyUnresolvedReferences
 def show_weights(neuron_idx):
-    weights = _network[0][neuron_idx]
+    weights = _network[0][neuron_idx]  # noqa: F821 (set by the training example)
     abs_weights = [abs(weight) for weight in weights]
 
     grid = [

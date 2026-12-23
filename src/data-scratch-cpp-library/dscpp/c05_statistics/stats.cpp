@@ -6,6 +6,27 @@
 #include <numeric>
 #include <cmath>
 #include <string>
+#include <sstream>
+#include <iomanip>
+#include <stdexcept>
+
+namespace {
+// Format a double like Python str(): integer values keep one decimal ("1.0").
+std::string format_number(double val) {
+    if (val == 0.0) {
+        return "0.0";
+    }
+    std::ostringstream oss;
+    oss << std::setprecision(15) << val;
+    std::string s = oss.str();
+    if (s.find('.') == std::string::npos && s.find('e') == std::string::npos &&
+        s.find('E') == std::string::npos && s.find("inf") == std::string::npos &&
+        s.find("nan") == std::string::npos) {
+        s += ".0";
+    }
+    return s;
+}
+}  // namespace
 
 // Basic statistics functions
 double bucketize(double point, double bucket_size) {
@@ -16,7 +37,7 @@ double bucketize(double point, double bucket_size) {
 std::map<std::string, int, std::less<>> Counter(const std::vector<double>& array) {
     std::map<std::string, int, std::less<>> count;
     for (double val : array) {
-        std::string key = std::to_string(val);
+        std::string key = format_number(val);
         count[key]++;
     }
     return count;
@@ -50,14 +71,14 @@ double summation(const std::vector<double>& x) {
 
 double mean(const std::vector<double>& x) {
     if (x.empty()) {
-        return std::numeric_limits<double>::quiet_NaN();
+        throw std::invalid_argument("mean: x must not be empty");
     }
     return summation(x) / static_cast<double>(x.size());
 }
 
 double median(std::vector<double> v) {
     if (v.empty()) {
-        return std::numeric_limits<double>::quiet_NaN();
+        throw std::invalid_argument("median: v must not be empty");
     }
     
     // finds the 'middle-most' value of v
@@ -76,9 +97,12 @@ double median(std::vector<double> v) {
 
 double quantile(std::vector<double> x, double p) {
     if (x.empty()) {
-        return std::numeric_limits<double>::quiet_NaN();
+        throw std::invalid_argument("quantile: x must not be empty");
     }
-    
+    if (!(p >= 0.0 && p <= 1.0)) {
+        throw std::invalid_argument("quantile: p must be in [0, 1]");
+    }
+
     // returns the pth-percentile value in x
     std::ranges::sort(x);
     int p_index = static_cast<int>(std::floor(p * x.size()));
@@ -87,22 +111,28 @@ double quantile(std::vector<double> x, double p) {
 }
 
 std::vector<double> mode(const std::vector<double>& x) {
-    // returns a list, might be more than one mode
-    auto counts = Counter(x);
-    
-    if (counts.empty()) {
-        return {};
+    // returns a list, might be more than one mode, in first-seen input order
+    if (x.empty()) {
+        throw std::invalid_argument("mode: x must not be empty");
     }
-    
-    int max_count = 0;
-    for (const auto& [key, count] : counts) {
-        max_count = std::max(max_count, count);
+
+    std::vector<double> values;
+    std::vector<int> counts;
+    for (double v : x) {
+        auto it = std::find(values.begin(), values.end(), v);
+        if (it == values.end()) {
+            values.push_back(v);
+            counts.push_back(1);
+        } else {
+            counts[static_cast<size_t>(it - values.begin())]++;
+        }
     }
-    
+
+    int max_count = *std::max_element(counts.begin(), counts.end());
     std::vector<double> result;
-    for (const auto& [key, count] : counts) {
-        if (count == max_count) {
-            result.push_back(std::stod(key));
+    for (size_t i = 0; i < values.size(); ++i) {
+        if (counts[i] == max_count) {
+            result.push_back(values[i]);
         }
     }
     return result;
@@ -160,9 +190,10 @@ double correlation(const std::vector<double>& x, const std::vector<double>& y) {
         return std::numeric_limits<double>::quiet_NaN();
     }
     
-    double eps = 0.0001;
     double stdev_x = standard_deviation(x);
     double stdev_y = standard_deviation(y);
-    double divisor = (stdev_x * stdev_y) + eps;
-    return covariance(x, y) / divisor;
+    if (stdev_x > 0 && stdev_y > 0) {
+        return covariance(x, y) / stdev_x / stdev_y;
+    }
+    return 0.0;
 }

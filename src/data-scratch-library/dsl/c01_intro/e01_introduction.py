@@ -13,7 +13,7 @@ from dsl.c01_intro import Network
 
 
 def main():
-    network = Network.from_json(abspath(f"{dirname(__file__)}/../../../../data/network.json"))
+    network = Network.from_json(abspath(f"{dirname(__file__)}/../../tests/data/network.json"))
     logging.info("setup data")
     logging.info("start FINDING KEY CONNECTORS")
     network.populate_friendships()

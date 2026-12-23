@@ -43,9 +43,15 @@ set(TEST_SOURCES
     test-dscpp/test_probability.cpp
     test-dscpp/test_machine_learning.cpp
     test-dscpp/test_knn.cpp
+    test-dscpp/test_contracts.cpp
 )
 
 add_executable(test-data-scratch-cpp ${TEST_SOURCES})
+
+# Default location of the shared contract files (repo root / contracts / v1).
+target_compile_definitions(test-data-scratch-cpp PRIVATE
+    DSCPP_CONTRACTS_DEFAULT="${CMAKE_CURRENT_SOURCE_DIR}/../../.."
+)
 
 # Link with GoogleTest (either system package or built from source)
 if(GTest_FOUND)
@@ -75,6 +81,7 @@ add_test(NAME StatisticsTests COMMAND test-data-scratch-cpp --gtest_filter="Stat
 add_test(NAME ProbabilityTests COMMAND test-data-scratch-cpp --gtest_filter="Probability*")
 add_test(NAME MachineLearningTests COMMAND test-data-scratch-cpp --gtest_filter="MachineLearning*")
 add_test(NAME KNNTests COMMAND test-data-scratch-cpp --gtest_filter="KNN*")
+add_test(NAME ContractTests COMMAND test-data-scratch-cpp --gtest_filter="Contracts.*")
 
 # Set test properties
 set_tests_properties(AllTests PROPERTIES TIMEOUT 300)

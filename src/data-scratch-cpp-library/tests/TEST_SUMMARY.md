@@ -2,205 +2,103 @@
 
 ## Overview
 
-This document provides a comprehensive summary of the test suite for the C++ Data Science Library. The test suite covers all ported modules with extensive unit tests, edge cases, and performance benchmarks.
+This document summarizes the GoogleTest suite for the C++ Data Science Library.
+The Python `dsl` package is the reference. The C++ port must match it.
 
-## Test Structure
+## Test structure
 
-### Test Files
-- `test_linear_algebra.cpp` - Tests for vector and matrix operations
-- `test_statistics.cpp` - Tests for statistical functions and measures
-- `test_probability.cpp` - Tests for probability distributions and random functions
-- `test_machine_learning.cpp` - Tests for ML utilities and performance metrics
-- `test_knn.cpp` - Tests for K-Nearest Neighbors algorithm
+### Test files
 
-### Test Framework
-- **Framework**: GoogleTest (gtest)
-- **C++ Standard**: C++17
-- **Build System**: CMake with FetchContent for GoogleTest
-- **Coverage**: Optional code coverage with lcov
+- `test_linear_algebra.cpp` - vector and matrix operations
+- `test_statistics.cpp` - statistics functions and measures
+- `test_probability.cpp` - probability distributions and random functions
+- `test_machine_learning.cpp` - ML utilities and performance metrics
+- `test_knn.cpp` - k-nearest neighbors
+- `test_contracts.cpp` - shared contract `contracts/v1/` (vectors and one property)
 
-## Test Coverage
+### Test framework
 
-### Linear Algebra Module (33 tests)
-**✅ All Passing**
+- **Framework**: GoogleTest (gtest), CMake FetchContent if the system package is absent
+- **C++ Standard**: C++20
+- **Build System**: CMake
+- **Coverage**: optional code coverage with lcov
 
-#### Categories Covered:
-- **Scalar Operations**: Addition
-- **Vector Operations**: Addition, subtraction, summation, scalar multiplication, mean
-- **Vector Math**: Dot product, magnitude, distance, sum of squares
-- **Matrix Operations**: Shape, row/column extraction, matrix addition
-- **Edge Cases**: Empty vectors, different sizes, large/small numbers
-- **Performance**: Large vector operations benchmarking
+## Current results
 
-#### Key Test Cases:
-- Vector operations with different sizes (error handling)
-- Matrix operations with invalid indices
-- Performance sanity checks with 1000-element vectors
-- Mathematical properties validation
+Verified on Linux (Ubuntu, WSL2) with g++ 13.3 and CMake 4.5.1, 2026-12-23.
 
-### Statistics Module (47 tests)
-**✅ All Passing**
+| Suite | Tests | Passing | Failing |
+|---|---|---|---|
+| LinearAlgebra | 32 | 32 | 0 |
+| Statistics | 40 | 40 | 0 |
+| Probability | 19 | 19 | 0 |
+| MachineLearning | 25 | 25 | 0 |
+| KNN | 35 | 35 | 0 |
+| Contracts (`contracts/v1`) | 2 | 2 | 0 |
+| **Total** | **153** | **153** | **0** |
 
-#### Categories Covered:
-- **Basic Statistics**: Bucketizing, counting, histograms
-- **Central Tendency**: Mean, median, quantiles, mode
-- **Dispersion**: Variance, standard deviation, range, IQR
-- **Correlation**: Covariance, correlation matrices
-- **Edge Cases**: Empty data, single points, infinity values
-- **Performance**: Large dataset operations
+`ctest` passes 7/7 (including `ContractTests`).
 
-#### Key Test Cases:
-- Statistical relationships (std dev = sqrt(variance))
-- Correlation matrix properties
-- Handling of identical values (zero variance)
-- Quantile properties and monotonicity
+Windows MSVC was not re-tested after these fixes. The earlier MSVC failure
+(`weightedKnnClassify` template instantiation) was a template type bug in
+`weightedVotes`; that map now uses `double` weights. Verify on Windows CI
+before claiming MSVC support.
 
-### Probability Module (19 tests)
-**⚠️ 2 Failures**
+## Contract tests
 
-#### Categories Covered:
-- **Error Function**: Basic values and symmetry
-- **Distributions**: Uniform and normal PDF/CDF
-- **Inverse Functions**: Normal inverse CDF
-- **Random Functions**: Choice, sampling, Bernoulli, binomial
-- **Mathematical Properties**: Integration, monotonicity
-- **Performance**: Large-scale sampling
+`test_contracts.cpp` loads `contracts/v1/vectors/*.json` for `vector_add`,
+`vector_subtract`, `dot`, `mean`, `median`, `quantile`, `mode` and
+`knn_classify`, plus `contracts/v1/properties/vector_add.json` (commutative).
+Tolerances are copied into the test from `contracts/v1/tolerances.json`.
+Contract location: `$DSCPP_CONTRACTS_DIR`, or the repo root compiled in as
+`DSCPP_CONTRACTS_DEFAULT`, or walk up from the current directory.
 
-#### Issues Found:
-1. **Zero variance handling**: Normal distribution with σ=0 returns NaN
-2. **Negative parameters**: Negative standard deviation not handled properly
+## Library changes in this pass
 
-### Machine Learning Utilities (25 tests)
-**⚠️ 3 Failures**
+- `Counter` and `make_histogram` keys now use Python-style number text (`"1.0"`, `"2.0"`).
+- `mode` returns all modes in first-seen input order, and throws on empty input.
+- `mean`, `median`, `quantile`, `mode` throw `std::invalid_argument` on empty input (same as Python `ValueError`).
+- `quantile` throws for `p` outside `[0, 1]`.
+- `correlation` uses `covariance / stdev_x / stdev_y` without the old `+ 0.0001` epsilon.
+- `normal_cdf` uses `std::erf` (same accuracy as Python `math.erf`).
+- `inverse_normal_cdf` applies `mu` and `sigma` for non-standard normals, like the Python reference.
+- `normal_pdf` and `normal_cdf` throw `std::invalid_argument` for `sigma == 0` (Python divides by zero and raises).
+- The library no longer defines its own global `erf()`; it used to recurse through `std::erf`. `double erf(double)` from `<cmath>` is used.
+- `weightedKnnClassify` accumulates `double` weights in `std::map<T, double>` (the old `int` map truncated weights).
+- `knnCrossValidate` returns `0.0` for empty data and `1.0` for a single point (no empty train set).
+- `findOptimalK` no longer crashes on empty data and no longer clamps `maxK` to the data size (same loop as the TypeScript port).
 
-#### Categories Covered:
-- **Data Splitting**: Train/test split with various ratios
-- **Performance Metrics**: Accuracy, precision, recall, F1-score
-- **Edge Cases**: Empty data, mismatched sizes
-- **Mathematical Properties**: Metric ranges and relationships
-- **Performance**: Large dataset operations
+## Test expectation corrections (tests were wrong, Python reference is right)
 
-#### Issues Found:
-1. **F1-score precision**: Floating-point precision issues in harmonic mean calculation
-2. **Large number handling**: Accuracy calculations with very large numbers
-3. **Small number handling**: Similar precision issues with very small numbers
+- `StatisticsTest.Bucketize`: `bucketize(0.5, 0.5)` is `0.5`, not `0.0` (`floor(0.5/0.5) * 0.5`).
+- `StatisticsTest.MeanEmpty`, `MedianEmpty`, `QuantileEmpty`, `ModeEmpty`: expect a throw now, not NaN or empty list.
+- `ProbabilityTest.NormalPDF`: `normal_pdf(5, 2, 3)` is `0.0806569...`, not `0.10648267`.
+- `ProbabilityTest.HandlesZeroVariance`: `sigma = 0` now throws (Python raises), instead of expecting infinity/step values.
+- `ProbabilityTest.HandlesNegativeParameters`: `normal_pdf(0, 0, -1)` is `-normal_pdf(0, 0, 1)`, as in Python.
+- `MachineLearningTest.F1Score`: expected F1 was computed from `p=0.8, r=0.6`, but the inputs give `precision=0.8`, `recall=80/133`; F1 is `0.6866952789699571`.
+- `MachineLearningTest.HandlesLargeNumbers`, `HandlesSmallNumbers`: `accuracy` with `tp=tn=1e6`, `fp=fn=1e5` is `0.909091`, not `0.833333`.
 
-### KNN Module (35 tests)
-**⚠️ 1 Failure + 1 Segmentation Fault**
+## Running tests
 
-#### Categories Covered:
-- **Voting Functions**: Majority vote, tie-breaking
-- **Classification**: Basic KNN, weighted KNN, distance information
-- **Validation**: Cross-validation, optimal K finding
-- **Edge Cases**: Empty data, invalid K, identical points
-- **High Dimensions**: 10D data handling
-- **Performance**: Large dataset classification
-
-#### Issues Found:
-1. **Cross-validation edge case**: Exception handling for empty data needs improvement
-2. **Segmentation fault**: In `FindOptimalKEdgeCases` test - needs investigation
-
-## Test Results Summary
-
-| Module | Total Tests | Passing | Failing | Issues |
-|--------|-------------|---------|---------|---------|
-| Linear Algebra | 33 | 33 | 0 | ✅ None |
-| Statistics | 47 | 47 | 0 | ✅ None |
-| Probability | 19 | 17 | 2 | ⚠️ Edge case handling |
-| Machine Learning | 25 | 22 | 3 | ⚠️ Precision issues |
-| KNN | 35 | 33 | 1 + 1 segfault | ⚠️ Exception handling |
-| **Total** | **159** | **152** | **6 + 1 segfault** | **96% Pass Rate** |
-
-## Running Tests
-
-### Quick Start
 ```bash
 cd tests
-./run_tests.sh
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Debug
+cmake --build build -j 4
+cd build
+./test-data-scratch-cpp
+ctest --output-on-failure
 ```
 
-### Individual Test Suites
+If you run the binary outside the repo (for example a copied build), set
+`DSCPP_CONTRACTS_DIR=/path/to/repo/contracts/v1`.
+
+### Individual suites
+
 ```bash
-cd tests/build
 ./test-data-scratch-cpp --gtest_filter="LinearAlgebra*"
 ./test-data-scratch-cpp --gtest_filter="Statistics*"
 ./test-data-scratch-cpp --gtest_filter="Probability*"
 ./test-data-scratch-cpp --gtest_filter="MachineLearning*"
 ./test-data-scratch-cpp --gtest_filter="KNN*"
+./test-data-scratch-cpp --gtest_filter="Contracts*"
 ```
-
-### With Coverage
-```bash
-cd tests/build
-make coverage
-# Open coverage/index.html in browser
-```
-
-## Known Issues and Fixes Needed
-
-### 1. Probability Module Edge Cases
-**Issue**: Functions don't handle edge cases properly
-- Normal distribution with zero variance
-- Negative standard deviation
-
-**Fix Required**: Add input validation and edge case handling in probability functions
-
-### 2. Machine Learning Precision Issues
-**Issue**: Floating-point precision in metric calculations
-- F1-score calculation with specific values
-- Accuracy with very large/small numbers
-
-**Fix Required**: Use appropriate tolerance levels and improved numerical stability
-
-### 3. KNN Exception Handling
-**Issue**: Segmentation fault in optimal K finding
-- Poor handling of edge cases in cross-validation
-
-**Fix Required**: Better input validation and exception handling
-
-## Test Quality Metrics
-
-### Coverage Areas
-- ✅ **Function Coverage**: All public functions tested
-- ✅ **Edge Cases**: Empty inputs, invalid parameters
-- ✅ **Mathematical Properties**: Theoretical relationships validated
-- ✅ **Performance**: Basic benchmarking included
-- ⚠️ **Error Handling**: Some areas need improvement
-
-### Test Types
-- **Unit Tests**: Individual function testing
-- **Integration Tests**: Module interaction testing
-- **Property Tests**: Mathematical property validation
-- **Performance Tests**: Basic timing and scalability
-- **Edge Case Tests**: Boundary condition testing
-
-## Recommendations
-
-### Immediate Fixes
-1. Fix segmentation fault in KNN optimal K finding
-2. Add proper edge case handling in probability functions
-3. Improve numerical precision in ML metrics
-
-### Future Improvements
-1. **Property-Based Testing**: Add more randomized testing
-2. **Performance Benchmarks**: Comprehensive performance testing
-3. **Memory Testing**: Valgrind integration for memory leaks
-4. **Regression Testing**: Automated test suite for CI/CD
-
-### Test Maintenance
-1. Run tests after any code changes
-2. Update tests when adding new functions
-3. Maintain test documentation
-4. Monitor test coverage metrics
-
-## Conclusion
-
-The C++ Data Science Library has a comprehensive test suite with **96% pass rate**. The core functionality (Linear Algebra, Statistics) is rock-solid with 100% pass rates. The remaining issues are primarily related to edge case handling and numerical precision, which are typical for scientific computing libraries.
-
-The test suite provides:
-- ✅ **Reliability**: Core functions are thoroughly tested
-- ✅ **Maintainability**: Well-structured test organization
-- ✅ **Extensibility**: Easy to add new tests
-- ⚠️ **Robustness**: Some edge cases need improvement
-
-This foundation ensures the library is production-ready for most use cases while providing clear areas for continued improvement.

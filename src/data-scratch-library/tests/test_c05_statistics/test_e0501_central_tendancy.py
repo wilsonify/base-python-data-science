@@ -50,8 +50,8 @@ class TestMean:
         assert mean(data) == pytest.approx(expected)
         
     def test_mean_empty_list_raises_error(self):
-        """Test that mean of empty list raises ZeroDivisionError"""
-        with pytest.raises(ZeroDivisionError):
+        """Test that mean of empty list raises ValueError"""
+        with pytest.raises(ValueError):
             mean([])
 
 
@@ -98,8 +98,8 @@ class TestMedian:
         assert median(constant_list) == 5
         
     def test_median_empty_list_raises_error(self):
-        """Test that median of empty list raises AssertionError"""
-        with pytest.raises(AssertionError, match="empty"):
+        """Test that median of empty list raises ValueError"""
+        with pytest.raises(ValueError, match="empty"):
             median([])
             
     @pytest.mark.parametrize("data,expected", [

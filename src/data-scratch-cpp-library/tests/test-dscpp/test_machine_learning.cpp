@@ -226,10 +226,12 @@ TEST_F(MachineLearningTest, F1Score) {
     EXPECT_DOUBLE_EQ(f1_score(0, 100, 100, 0), 0.0);
     EXPECT_DOUBLE_EQ(f1_score(0, 0, 100, 100), 0.0);
     
-    // Harmonic mean property
-    double p = 0.8, r = 0.6;
+    // Harmonic mean property (precision = 80/100, recall = 80/133)
+    double p = precision(80, 20, 53, 47);
+    double r = recall(80, 20, 53, 47);
     double expected_f1 = 2 * p * r / (p + r);
     EXPECT_NEAR(f1_score(80, 20, 53, 47), expected_f1, 1e-10);
+    EXPECT_NEAR(expected_f1, 0.6866952789699571, 1e-12);  // same as Python reference
     
     // When precision = recall, F1 = precision = recall
     EXPECT_DOUBLE_EQ(f1_score(60, 40, 40, 60), 0.6);
@@ -292,7 +294,8 @@ TEST_F(MachineLearningTest, PrecisionRecallRange) {
 TEST_F(MachineLearningTest, HandlesLargeNumbers) {
     double tp = 1e6, fp = 1e5, fn = 1e5, tn = 1e6;
     
-    EXPECT_NEAR(accuracy(tp, fp, fn, tn), 0.833333, 1e-6);
+    // (tp + tn) / total = 2e6 / 2.2e6 (same as Python reference)
+    EXPECT_NEAR(accuracy(tp, fp, fn, tn), 0.909091, 1e-6);
     EXPECT_NEAR(precision(tp, fp, fn, tn), 0.909091, 1e-6);
     EXPECT_NEAR(recall(tp, fp, fn, tn), 0.909091, 1e-6);
     EXPECT_NEAR(f1_score(tp, fp, fn, tn), 0.909091, 1e-6);
@@ -301,7 +304,8 @@ TEST_F(MachineLearningTest, HandlesLargeNumbers) {
 TEST_F(MachineLearningTest, HandlesSmallNumbers) {
     double tp = 1e-6, fp = 1e-7, fn = 1e-7, tn = 1e-6;
     
-    EXPECT_NEAR(accuracy(tp, fp, fn, tn), 0.833333, 1e-6);
+    // (tp + tn) / total = 2e-6 / 2.2e-6 (same as Python reference)
+    EXPECT_NEAR(accuracy(tp, fp, fn, tn), 0.909091, 1e-6);
     EXPECT_NEAR(precision(tp, fp, fn, tn), 0.909091, 1e-6);
     EXPECT_NEAR(recall(tp, fp, fn, tn), 0.909091, 1e-6);
     EXPECT_NEAR(f1_score(tp, fp, fn, tn), 0.909091, 1e-6);

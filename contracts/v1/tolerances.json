@@ -1,0 +1,10 @@
+{
+  "vector_add": {"abs": 1e-12, "rel": 1e-12},
+  "vector_subtract": {"abs": 1e-12, "rel": 1e-12},
+  "dot": {"abs": 1e-12, "rel": 1e-12},
+  "mean": {"abs": 1e-12, "rel": 1e-12},
+  "median": {"abs": 1e-12, "rel": 1e-12},
+  "quantile": {"abs": 1e-12, "rel": 1e-12},
+  "mode": {"abs": 0.0, "rel": 0.0},
+  "knn_classify": {"abs": 0.0, "rel": 0.0}
+}

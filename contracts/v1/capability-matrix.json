@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "pairs": [
+    {"algorithm": "vector_add", "language": "python"},
+    {"algorithm": "vector_subtract", "language": "python"},
+    {"algorithm": "dot", "language": "python"},
+    {"algorithm": "mean", "language": "python"},
+    {"algorithm": "median", "language": "python"},
+    {"algorithm": "quantile", "language": "python"},
+    {"algorithm": "mode", "language": "python"},
+    {"algorithm": "knn_classify", "language": "python"},
+    {"algorithm": "vector_add", "language": "typescript"},
+    {"algorithm": "vector_subtract", "language": "typescript"},
+    {"algorithm": "dot", "language": "typescript"},
+    {"algorithm": "mean", "language": "typescript"},
+    {"algorithm": "median", "language": "typescript"},
+    {"algorithm": "quantile", "language": "typescript"},
+    {"algorithm": "mode", "language": "typescript"},
+    {"algorithm": "knn_classify", "language": "typescript"},
+    {"algorithm": "vector_add", "language": "rust"},
+    {"algorithm": "vector_subtract", "language": "rust"},
+    {"algorithm": "dot", "language": "rust"},
+    {"algorithm": "mean", "language": "rust"},
+    {"algorithm": "median", "language": "rust"},
+    {"algorithm": "quantile", "language": "rust"},
+    {"algorithm": "mode", "language": "rust"},
+    {"algorithm": "knn_classify", "language": "rust"}
+  ],
+  "planned": [
+    {"algorithm": "vector_add", "languages": ["cpp"]},
+    {"algorithm": "knn_classify", "languages": ["cpp"]}
+  ]
+}

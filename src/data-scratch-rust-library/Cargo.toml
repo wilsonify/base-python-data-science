@@ -1,0 +1,19 @@
+[package]
+name = "data-scratch-rust-library"
+version = "0.1.0"
+edition = "2021"
+description = "Rust execution-layer port of the Data Science from Scratch algorithms. Builds natively and to WebAssembly."
+license = "MIT"
+
+[lib]
+name = "data_scratch_rust_library"
+path = "src/lib.rs"
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+wasm-bindgen = "0.2"
+
+[profile.release]
+lto = true

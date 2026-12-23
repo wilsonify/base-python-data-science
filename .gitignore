@@ -116,7 +116,7 @@ venv.bak/
 .ropeproject
 
 # mkdocs documentation
-/site
+# site/ is the demos site source (tracked). Build output is ignored below.
 
 # mypy
 .mypy_cache/
@@ -161,3 +161,9 @@ node_modules/
 *.dec*
 
 *coverage*
+# Port build outputs
+src/data-scratch-rust-library/pkg/
+src/data-scratch-cpp-library/wasm/dist/
+site/dist/
+
+site/node_modules/

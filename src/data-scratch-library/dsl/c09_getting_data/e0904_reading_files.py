@@ -6,7 +6,7 @@ import os
 def get_file_path(file_name: str) -> str:
     """Returns the absolute path to the file."""
     path_to_here = os.path.abspath(os.path.dirname(__file__))
-    path_to_data = os.path.abspath(f"{path_to_here}/../../../../data")
+    path_to_data = os.path.abspath(f"{path_to_here}/../../tests/data")
     return os.path.join(path_to_data, file_name)
 
 

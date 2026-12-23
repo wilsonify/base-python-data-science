@@ -1,0 +1,10 @@
+{
+  "algorithm": "dot",
+  "module": "dsl.c04_linear_algebra.e0401_vectors",
+  "function": "dot",
+  "cases": [
+    {"name": "golden_dot_3d", "source": "golden", "input": {"v": [1, 2, 3], "w": [4, 5, 6]}, "expected": 32.0},
+    {"name": "golden_dot_floats", "source": "golden", "input": {"v": [0.5, -2.0], "w": [4.0, 1.5]}, "expected": -1.0},
+    {"name": "length_mismatch", "source": "golden", "input": {"v": [1, 2], "w": [1, 2, 3]}, "error": "ValueError"}
+  ]
+}

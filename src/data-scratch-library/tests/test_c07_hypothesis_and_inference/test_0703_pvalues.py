@@ -1,7 +1,7 @@
 import math
 from random import seed
 
-from dsl.c07_hypothesis_and_inference.e0701_coin_flip import normal_probability_between, normal_probability_above
+from dsl.c07_hypothesis_and_inference.e0701_coin_flip import normal_probability_between
 from dsl.c07_hypothesis_and_inference.e0702_normal_bounds import normal_upper_bound
 from dsl.c07_hypothesis_and_inference.e0703_pvalues import (
     two_sided_p_value,

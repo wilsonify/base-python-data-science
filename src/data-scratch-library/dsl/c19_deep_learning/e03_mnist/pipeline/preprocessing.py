@@ -3,7 +3,6 @@
 from pathlib import Path
 from typing import Any, Dict
 
-import numpy as np
 import dsl.c19_deep_learning as tf
 
 from dsl.config.config_schema import Config

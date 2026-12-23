@@ -9,13 +9,15 @@ This repository serves two purposes:
 
 The project started from the ideas in *Data Science from Scratch* and has grown into a monorepo with Python, Node.js, C++, and Rust components.
 
+Plan of record: `docs/adoption-plan.md`. Architecture: `docs/ARCHITECTURE.md`.
+
 ## Who this repository is for
 
 ### Users (learners and integrators)
 Use this repo if you want to:
 - study data science algorithms without heavy abstractions
 - run examples locally
-- call algorithms through REST, AMQP, or MQTT interfaces
+- run the static browser demos (kNN, Gradient Descent, Neural Networks)
 
 ### Developers (contributors and extenders)
 Use this repo if you want to:
@@ -25,9 +27,8 @@ Use this repo if you want to:
 
 ### Administrators / Operators
 Use this repo if you want to:
-- build and run containerized services
-- deploy Node REST components with Helm
-- understand CI/CD and release flow
+- understand the CI/CD flow
+- build the static demos site and publish it to GitHub Pages
 
 ## Monorepo layout
 
@@ -38,106 +39,85 @@ Top-level directories:
 | `src/` | All implementation modules and services |
 | `docs/` | Documentation site content and posts |
 | `.github/workflows/` | CI/CD workflows |
-| `data/` | Input/reference data files |
+| `src/data-scratch-library/tests/data/` | Input/reference data files (source and licence in `PROVENANCE.md`) |
 
 Key modules inside `src/`:
 
 | Module | Type | Notes |
 | --- | --- | --- |
-| `data-scratch-library` | Python package (`dsl`) | Core data science algorithms from scratch |
+| `data-scratch-library` | Python package (`dsl`) | Reference implementation of the algorithms |
 | `data-scratch-matplotlib` | Python package | Visualization examples |
 | `data-scratch-scrape` | Python package | Data collection and scraping examples |
-| `data-scratch-amqp` | Python service | AMQP strategy execution service |
-| `data-scratch-mqtt` | Python service | MQTT strategy execution service |
-| `data-scratch-node-library` | Node/TypeScript library | JavaScript/TypeScript implementations |
-| `data-scratch-cpp-library` | C++ library | C++ implementations and tests |
-| `rest-scratch-flask` | Python REST API | Flask implementation + OpenAPI docs |
-| `rest-scratch-node-express` | OpenAPI-driven Node REST server | Includes Helm chart and Docker assets |
-| `rest-scratch-pistache` | OpenAPI-driven C++ REST server | Generator-based workflow |
-| `rest-scratch-rust` | OpenAPI-driven Rust REST server | Generator-based workflow |
-| `rest-client-ts-node` | OpenAPI-driven TypeScript client | Generated client workflow |
+| `data-scratch-node-library` | Node/TypeScript library | TypeScript port and browser bundle |
+| `data-scratch-cpp-library` | C++ library | C++ port and WASM module |
+| `data-scratch-rust-library` | Rust library crate | Rust port, native and WASM |
+| `site/` | Static demos site | kNN, Gradient Descent, Neural Networks |
+
+The legacy REST servers and messaging services were retired in Phase 5 of
+`docs/adoption-plan.md`. Their API is replaced by the shared contracts
+(`contracts/v1/`) and the static browser demos (`site/`).
 
 ## Quick start (new to this repo)
 
-### 1) Clone and install base dependencies
+uv is the Python package manager for this repository. See `AGENTS.md` for the commands.
+
+### 1) Clone and install the workspace
 
 ```bash
 git clone https://github.com/wilsonify/base-python-data-science.git
 cd base-python-data-science
-python -m pip install -r test-requirements.txt
-python -m pip install -r requirements.txt
+uv sync
 ```
 
-### 2) Install the core library in editable mode
+`uv sync` installs the workspace packages (stdlib-only baseline) and the dev tools (pytest, pytest-cov, ruff). It creates `.venv/` for you.
+
+Optional extras are isolated. Install one only when you need it:
 
 ```bash
-python -m pip install -e src/data-scratch-library
+uv sync --package dsl --extra ml
+uv sync --package data-plots-from-scratch --extra plots
+uv sync --package data-scrape-from-scratch --extra scrape
 ```
 
-### 3) Run the core test suite
+### 2) Run the core test suite
 
 ```bash
-cd src/data-scratch-library
-python -m pytest tests/ --cov=dsl --cov-report=term-missing --cov-report=html --cov-branch --cov-fail-under=90
+uv run pytest src/data-scratch-library/tests
+```
+
+### 3) Lint
+
+```bash
+uv run ruff check .
 ```
 
 ### 4) Try the Python package
 
 ```bash
-python -c "from dsl.c05_statistics.e0501_central_tendancy import mean; print(mean([1,2,3,4]))"
+uv run python -c "from dsl.c05_statistics.e0501_central_tendancy import mean; print(mean([1,2,3,4]))"
 ```
 
 ## Common workflows
 
-### Run the Flask REST API
+### Build and preview the static demos
 
 ```bash
-cd src/rest-scratch-flask
-python -m pip install -r requirements.txt
-python run.py
+npm ci --prefix site
+(cd src/data-scratch-node-library && npm ci && npm run build:web)
+(cd src/data-scratch-rust-library && wasm-pack build --target web --release)
+# C++ WASM: compile with Emscripten into src/data-scratch-cpp-library/wasm/dist (see CI)
+uv run python site/build.py
+uv run python -m http.server 8765 --directory site/dist
 ```
 
-API endpoint: `http://127.0.0.1:5000`
+Open `http://127.0.0.1:8765/`. The site has no external requests. The Python
+reference engine loads a local Pyodide runtime only when selected.
 
-Useful docs:
-- `src/rest-scratch-flask/README.md`
-- `src/rest-scratch-flask/OPENAPI_SUMMARY.md`
-- `src/rest-scratch-flask/OPENAPI_GUIDE.md`
-
-### Run the MQTT strategy service
+### Run the reference Python library
 
 ```bash
-cd src/data-scratch-mqtt
-python -m pip install -r requirements.txt
-python -m pip install -e ../data-scratch-library
-python -m pip install -e .
-python -m data_scratch_mqtt
+uv run python -c "from dsl.c05_statistics.e0501_central_tendancy import mean; print(mean([1,2,3,4]))"
 ```
-
-### Run the AMQP strategy service
-
-```bash
-cd src/data-scratch-amqp
-python -m pip install -r requirements.txt
-python -m pip install -e ../data-scratch-library
-python -m pip install -e .
-python -m data_scratch_amqp
-```
-
-### Generate OpenAPI-based artifacts
-
-Each OpenAPI module contains `openapi/openapi.yaml` and a generator script.
-
-Examples:
-
-```bash
-cd src/rest-client-ts-node && ./generate.sh
-cd src/rest-scratch-node-express && ./generate.sh
-cd src/rest-scratch-rust && ./generate.sh
-cd src/rest-scratch-pistache && ./generate.sh
-```
-
-> Generated folders are intentionally not committed in this repository. Regenerate them locally as needed.
 
 ## Developer guide
 
@@ -149,39 +129,28 @@ cd src/rest-scratch-pistache && ./generate.sh
 4. Run tests for that module before and after your change.
 5. If your change affects OpenAPI, regenerate the related artifacts.
 
-### Build orchestration script
+### Package manager
 
-A repository-level build pipeline exists:
-
-```bash
-python build.py --help
-```
-
-It builds the shared library first, then dependent services in sequence.
+Use uv: `uv sync`, `uv run pytest`, `uv run ruff check .`. See `AGENTS.md`.
 
 ## Operator guide
 
-### Docker assets
+### Static site and hosting
 
-- Root `Dockerfile` builds a runtime image with the core `dsl` package installed.
-- Several modules include dedicated Dockerfiles (base/builder/run patterns in some services).
-
-### Helm chart
-
-A Helm chart is available for the Node Express REST service:
-
-- `src/rest-scratch-node-express/chart/node/Chart.yaml`
-- `src/rest-scratch-node-express/chart/node/values.yaml`
+- `site/` holds the source for the demos. `uv run python site/build.py` builds
+  `site/dist/`.
+- The build is self-contained: TypeScript bundle, Rust WASM, C++ WASM, the `dsl`
+  wheel and the Pyodide runtime all live under `site/dist/`.
+- GitHub Pages publishes `site/dist/` from `.github/workflows/pages.yaml`. The
+  site works under the repository base path, `/base-python-data-science/`.
 
 ### CI/CD workflow
 
-Main workflow:
-- `.github/workflows/ci-cd.yaml`
+Main workflow: `.github/workflows/ci-cd.yaml`.
 
-Current pipeline responsibilities:
-- build and smoke-test container image
-- run SonarQube scan and quality gate
-- publish tagged images to GHCR on release tags
+Jobs: Python tests (3.12, 3.13), plots tests, TypeScript tests and browser
+bundle, C++ tests and WASM build, Rust tests and WASM package, SonarQube scan.
+There is no Docker build and no image publishing (decision D-3).
 
 ## Documentation map
 

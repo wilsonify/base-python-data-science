@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=74.0.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "data-scrape-from-scratch"
+version = "0.0.0"
+description = "Data collection and scraping examples from Data Science from Scratch."
+requires-python = ">=3.12"
+dependencies = []
+
+[project.optional-dependencies]
+scrape = [
+    "requests>=2.32.0",
+    "python-dateutil>=2.9.0",
+    "beautifulsoup4>=4.12.0",
+    "lxml>=5.0.0",
+    "html5lib>=1.1",
+    "Twython>=3.1",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["data_scrape_from_scratch*"]

@@ -88,4 +88,4 @@ def random_tensor(*dims: int, init: str = "normal") -> Tensor:
     raise ValueError(f"unknown init: {init}")
 
 
-from .layer import Sigmoid
+from .layer import Sigmoid  # noqa: E402, F401 (re-export; at end to avoid a circular import)

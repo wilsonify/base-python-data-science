@@ -6,7 +6,7 @@
 #include <random>
 
 // Error function and normal distribution
-double erf(double x);
+// (std::erf / double erf(double) from <cmath> is used; no own erf declaration.)
 double uniform_pdf(double x, double a = 0, double b = 1);
 double uniform_cdf(double x, double a = 0, double b = 1);
 double normal_pdf(double x, double mu = 0, double sigma = 1);

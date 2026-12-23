@@ -9,7 +9,6 @@ from typing import List
 
 from dsl.c19_deep_learning.layer import Sequential, Linear, Tanh, Sigmoid
 from dsl.c19_deep_learning.metrics import Momentum, SSE, SoftmaxCrossEntropy
-from dsl.c19_deep_learning.deep_learning import Tensor
 
 
 def binary_encode(n: int) -> List[float]:

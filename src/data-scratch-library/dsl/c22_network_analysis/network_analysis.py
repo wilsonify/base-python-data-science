@@ -6,7 +6,7 @@ closeness centrality, eigenvector centrality, and PageRank.
 import logging
 from collections import deque
 from functools import partial
-from typing import Any, Callable, Dict, List, Optional, Tuple
+from typing import Any, Dict, List, Tuple
 
 from dsl.c04_linear_algebra.e0401_vectors import (
     distance,

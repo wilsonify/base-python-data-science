@@ -501,14 +501,14 @@ Release / clean-install checks:
 | ID | Decision | Recommendation |
 | --- | --- | --- |
 | D-1 | Rust library | **Decided by Thomas.** Create the new Rust library crate `src/data-scratch-rust-library`. It builds natively and to WebAssembly for the browser. Retire `src/rest-scratch-rust` as a generated server. Rationale: Rust can compile to WebAssembly just like Python and C++. |
-| D-2 | Flask | Retire after browser parity is proven. Optional local-only tool only if Thomas wants it. |
-| D-3 | Docker publishing | Retire publishing unless a real consumer remains. |
-| D-4 | Hosting | GitHub Pages first. Test the real base path. |
-| D-5 | Pyodide | Optional, lazy-loaded reference mode. Disclose size and network use. |
-| D-6 | Port coverage | Explicit capability matrix. Do not require all ports for all chapters. |
-| D-7 | Python floor | 3.12 minimum initially. CI pins 3.12; supported range documented separately. |
-| D-8 | Emscripten / wasm-pack install | CI-first install; local install optional. Pin versions. |
-| D-9 | `rest-client-ts-node` | Retire unless independently useful. Check tests/callers first. |
+| D-2 | Flask | **Decided by Thomas:** remove Flask entirely (done in Phase 5). |
+| D-3 | Docker publishing | **Decided by Thomas:** drop Docker entirely, including images and Dockerfiles (done in Phase 5). |
+| D-4 | Hosting | **Decided by Thomas:** GitHub Pages in this repo, base path `/base-python-data-science`. No custom domain. |
+| D-5 | Pyodide | **Decided by Thomas:** adopt Pyodide, self-contained. Host files in the build output, no CDN, no external requests, load only on demand. |
+| D-6 | Port coverage | **Decided by Thomas:** explicit capability matrix; kNN first, then the other demos. |
+| D-7 | Python floor | **Decided:** 3.12 minimum; CI tests 3.12 and 3.13. |
+| D-8 | Emscripten / wasm-pack install | **Decided by Thomas:** install locally allowed; WSL allowed for the Linux C++ build. CI still pins versions. |
+| D-9 | `rest-client-ts-node` | **Decided by Thomas:** retire together with the six servers (done in Phase 5). |
 
 ### Decided
 
@@ -563,3 +563,23 @@ Release / clean-install checks:
 - Node build must be checked for browser compatibility (no Node-only APIs).
 - Emscripten, Rust, Node and uv versions are not pinned yet; pin when first used.
 - `src/data-scratch-scrape` and `src/data-scratch-matplotlib` stay as uv workspace members, or become archived examples? Confirm in Phase 0.
+
+
+---
+
+## Execution status (updated 2026-12-23, second session)
+
+Branch: `plan/phase-0-1` (pushed; PR #54 open to `develop`; not merged).
+
+- **Phase 0: done.**
+- **Phase 1: done (Milestone A).**
+- **Phase 2: done.** R7 smoke test, R9 spec status/compliance table, R25 test data moved to `src/data-scratch-library/tests/data/` with `PROVENANCE.md`.
+- **Phase 3: done.**
+  - C++ builds and passes on Linux (WSL, g++ 13.3): 153 tests including `contracts/v1` tests. Fixed the segfault in `findOptimalK`, the `erf` recursion crash, weighted vote types, stats validation and correlation.
+  - TypeScript: `contracts/v1` tests, `build:web` bundle (`browser.ts`), neural-network backprop derivative fix (XOR now trains).
+  - Rust: crate builds natively and with `wasm-pack --target web` (local `pkg/`).
+  - C++ WASM: `wasm/exports.cpp` with embind, built with Emscripten in WSL.
+  - CI jobs: Python, plots, TypeScript (with `build:web`), C++ (tests + WASM), Rust (tests + WASM).
+- **Phase 4: done.** `site/` holds three self-contained demos: kNN (TypeScript, Rust WASM, C++ WASM, Python Pyodide), Gradient Descent and Neural Networks (TypeScript, Python Pyodide). `site/build.py` builds `site/dist/` with local Pyodide files, the `dsl` wheel, WASM files and small data samples. Build checks: no external URLs, size budgets. Deploy workflow: `.github/workflows/pages.yaml`.
+- **Phase 5: done.** Removed the six servers + `rest-client-ts-node`, Flask, `src/common`, all Dockerfiles and the Helm chart. Removed the Docker build and publish jobs from CI.
+- **Open:** merge PR #54 and approve the Pages deploy; `.env.enc` stays (local `.env.dec` removed). Rotate the Sonar token only if Thomas wants to.

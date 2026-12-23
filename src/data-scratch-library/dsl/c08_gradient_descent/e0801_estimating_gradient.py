@@ -1,4 +1,3 @@
-import operator
 from typing import Callable
 
 from dsl.c04_linear_algebra import Vector

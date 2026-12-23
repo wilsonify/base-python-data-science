@@ -4,7 +4,7 @@ Multiple linear regression with bootstrap inference and regularisation.
 
 import random
 from functools import partial
-from typing import List, Callable, Tuple
+from typing import List, Callable
 
 from dsl.c04_linear_algebra.e0401_vectors import dot, vector_add
 from dsl.c06_probability.e0603_normal import normal_cdf

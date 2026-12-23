@@ -116,8 +116,8 @@ def test_feed_forward_multi_hidden():
     
     # All outputs should be valid sigmoid values
     for layer_output in outputs:
-        for neuron_output in layer_output:
-            assert 0 <= neuron_output <= 1
+        for value in layer_output:
+            assert 0 <= value <= 1
 
 
 def test_backpropagation():
@@ -191,7 +191,7 @@ def test_network_dimensions():
     # Network with proper dimensions
     network = [
         [[0.5, 0.0]],  # 1 neuron expecting 1 input + bias
-        [[1.0, 1.0, 0.0]]  # 1 neuron expecting 1 input from previous layer + bias
+        [[1.0, 0.0]]  # 1 neuron expecting 1 input from previous layer + bias
     ]
     
     inputs = [1]  # 1 input

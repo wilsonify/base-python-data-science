@@ -50,7 +50,7 @@ describe('Core Library Functionality', () => {
     test('Statistics - mean', () => {
         expect(mean([1, 2, 3, 4, 5])).toBe(3);
         expect(mean([0, 0, 0])).toBe(0);
-        expect(mean([])).toBeNaN();
+        expect(() => mean([])).toThrow();
     });
 
     test('KNN - knnClassify', () => {
@@ -208,7 +208,7 @@ describe('Core Library Functionality', () => {
         expect(() => vector_add([], [])).not.toThrow();
         expect(() => dot([], [])).not.toThrow();
         
-        expect(mean([])).toBeNaN();
+        expect(() => mean([])).toThrow();
         
         expect(() => knnClassify(1, [], [1, 1])).toThrow();
         

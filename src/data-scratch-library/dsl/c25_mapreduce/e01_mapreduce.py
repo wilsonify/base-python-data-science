@@ -3,7 +3,6 @@ Example: word count, status-update analysis, and matrix multiplication.
 """
 
 import logging
-from datetime import datetime
 from functools import partial
 from logging.config import dictConfig
 

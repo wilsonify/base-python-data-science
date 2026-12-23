@@ -1,0 +1,13 @@
+{
+  "algorithm": "quantile",
+  "module": "dsl.c05_statistics.e0501_central_tendancy",
+  "function": "quantile",
+  "cases": [
+    {"name": "golden_quarter", "source": "golden", "input": {"x": [1, 2, 3, 4, 5], "p": 0.25}, "expected": 2},
+    {"name": "golden_half", "source": "golden", "input": {"x": [1, 2, 3, 4, 5], "p": 0.5}, "expected": 3},
+    {"name": "golden_p_one", "source": "golden", "input": {"x": [1, 2, 3, 4, 5], "p": 1.0}, "expected": 5},
+    {"name": "golden_p_zero", "source": "golden", "input": {"x": [1, 2, 3], "p": 0.0}, "expected": 1},
+    {"name": "p_above_one_error", "source": "golden", "input": {"x": [1, 2], "p": 1.5}, "error": "ValueError"},
+    {"name": "empty_input", "source": "golden", "input": {"x": [], "p": 0.5}, "error": "ValueError"}
+  ]
+}

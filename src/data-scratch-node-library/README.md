@@ -80,6 +80,19 @@ const output = predict(network, [1, 0]);
 console.log(output); // [0.98] (approximately 1)
 ```
 
+## Exports
+
+The package entry point is `ts-data-scratch/index.ts`. It exports:
+
+- linear algebra, statistics, probability, machine learning utilities (`linear_algebra`, `stats`, `probability`, `machine_learning`)
+- k-nearest neighbors (`knn`), naive Bayes (`naive_bayes`)
+- decision trees and random forest (`decision_trees`)
+- clustering: k-means, multiple runs, silhouette score, analysis (`clustering`)
+- neural networks: layers, forward pass, backpropagation, training (`neural_networks`)
+- type helpers (`type-helpers`), `DefaultMap` (`defaultmap`), and deep learning modules (`deep_learning/*`)
+
+Gradient descent is exposed through the neural-network and machine-learning modules, not as a separate module.
+
 ## API Reference
 
 ### K-Nearest Neighbors

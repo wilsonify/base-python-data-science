@@ -2,7 +2,7 @@
 Sample data: interview-outcome records for decision-tree learning.
 """
 
-from typing import Any, Dict, List, Tuple
+from typing import Dict, List, Tuple
 
 # Each record is (attribute_dict, hired?)
 inputs_list: List[Tuple[Dict[str, str], bool]] = [

@@ -1,0 +1,9 @@
+{
+  "name": "dsl-site-tools",
+  "private": true,
+  "version": "0.0.0",
+  "description": "Build-time tools for the static demos site (Pyodide files are copied into site/dist).",
+  "dependencies": {
+    "pyodide": "0.27.7"
+  }
+}

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gradient Descent — Demo</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+  <header class="top">
+    <a class="back" href="../../index.html">&larr; All demos</a>
+    <h1>Gradient Descent</h1>
+    <span class="spacer"></span>
+    <label class="control">Engine
+      <select id="engine" aria-label="Execution engine">
+        <option value="ts">TypeScript</option>
+        <option value="python">Python (Pyodide, local)</option>
+      </select>
+    </label>
+  </header>
+
+  <main>
+    <div class="controls">
+      <label class="control">Learning rate <input id="lr" type="range" min="0.02" max="0.4" step="0.01" value="0.10"> <output id="lrOut">0.10</output></label>
+      <label class="control">Steps <input id="steps" type="range" min="5" max="40" step="1" value="20"> <output id="stepsOut">20</output></label>
+      <button id="run" class="primary">Run</button>
+      <button id="reset">Reset start</button>
+    </div>
+
+    <div class="layout">
+      <section class="panel">
+        <h2>Loss surface</h2>
+        <div class="canvas-wrap">
+          <canvas id="plot" width="520" height="420" tabindex="0" aria-label="Loss surface. Click to choose the start point."></canvas>
+        </div>
+        <p class="note">Loss f(θ) = (θ₀ − 3)² + (θ₁ − 2)². Click to set the start point.</p>
+      </section>
+
+      <section class="panel">
+        <h2>How it works</h2>
+        <pre class="code"><span class="dim"># gradient descent step</span>
+grad = <span class="hl">2 * (theta - target)</span>
+theta = <span class="hl">theta + (-lr) * grad</span>
+<span class="dim"># uses library vector add,</span>
+<span class="dim"># subtract and scalar multiply</span></pre>
+        <h2 style="margin-top:1rem">Live values</h2>
+        <p>θ = <strong id="theta">—</strong></p>
+        <p>Loss = <strong id="loss">—</strong></p>
+        <p>Parity: <span id="parity" class="badge idle">not checked</span></p>
+        <p id="status" class="status" role="status"></p>
+        <table class="data" aria-label="Gradient descent steps">
+          <thead><tr><th>Step</th><th>θ₀</th><th>θ₁</th><th>Loss</th></tr></thead>
+          <tbody id="stepsBody"></tbody>
+        </table>
+      </section>
+    </div>
+  </main>
+
+  <footer>Target is (3, 2). The selected engine computes every step. Starting at the target makes gradient descent stay there.</footer>
+  <script type="module" src="./demo.js"></script>
+</body>
+</html>

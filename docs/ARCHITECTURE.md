@@ -104,9 +104,9 @@ The Rust crate is one execution-layer engine in the capability matrix, next to T
 
 Current state (baseline, Phase 0 will confirm by running tests):
 - Python `dsl`: broad chapter coverage, with known edge-case gaps (R10, R11).
-- TypeScript: broad coverage.
-- C++: five modules enabled in `CMakeLists.txt`; `TEST_SUMMARY.md` records 6 failing tests and a segfault.
-- Rust: no library crate yet. The new crate `src/data-scratch-rust-library` is the Rust port (D-1). `src/rest-scratch-rust` is a deprecated generated REST server.
+- TypeScript: broad coverage; `tests/contracts.test.ts` passes `contracts/v1` for 8 algorithms; `npm run build:web` makes the browser bundle.
+- C++: five modules enabled; 153 tests pass on Linux (including `contracts/v1` tests) and the WASM module builds with Emscripten.
+- Rust: `src/data-scratch-rust-library` passes `contracts/v1` natively and builds to WASM with `wasm-pack` (`pkg/`).
 
 ---
 
@@ -131,14 +131,19 @@ Current state (baseline, Phase 0 will confirm by running tests):
 - Test under the real base path (`/base-python-data-science`) or the chosen custom domain.
 - Enforce size budgets for WASM files and the Pyodide bundle in CI.
 
-### Legacy services (to retire)
+### Retired services (Phase 5, done)
 
-- `src/rest-scratch-rust` (generated, deprecated by D-1; replaced by the Rust library crate and static demos), `src/rest-scratch-node-express`, `src/rest-scratch-pistache`, `src/rest-scratch-flask`: REST servers.
-- `src/data-scratch-mqtt`, `src/data-scratch-amqp`: messaging services.
-- `src/rest-client-ts-node`: client; candidate for retirement.
-- See Section 5 of `docs/adoption-plan.md` for paths, order and replacements.
+These folders are gone: `src/rest-scratch-rust`, `src/rest-scratch-node-express`,
+`src/rest-scratch-pistache`, `src/rest-scratch-flask`, `src/data-scratch-mqtt`,
+`src/data-scratch-amqp`, `src/rest-client-ts-node`, and `src/common`.
+Docker files, the Helm chart and the image publish job are also gone (D-3).
 
----
+Replacements:
+- Algorithm behaviour: the libraries, `contracts/v1/` and the static demos in `site/`.
+- Browser pages: standard mode is fully static and self-contained. Reference mode
+  loads the local Pyodide runtime and `dsl` wheel from the same site only.
+- Hosting: GitHub Pages under `/base-python-data-science/`, built by
+  `.github/workflows/pages.yaml` from `site/dist/`.
 
 ## 6. Dual identity
 
