@@ -25,9 +25,18 @@ export function train_test_split(x:Array<Array<number>>, y:Array<number>, test_p
         "x_test":[] as Array<Array<number>>,
         "y_test":[] as Array<number>
     }
+    // Shuffle indices and take an exact number of test rows so the split
+    // size matches test_pct without random count drift.
+    const testCount = Math.round(x.length * normalizedPct)
+    const indices = Array.from({ length: x.length }, (_, i) => i)
+    for (let i = indices.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1))
+        ;[indices[i], indices[j]] = [indices[j], indices[i]]
+    }
+    const testSet = new Set(indices.slice(0, testCount))
     for (const [i, x_i] of x.entries()) {
         const y_i = y[i]
-        if (Math.random() < normalizedPct) {
+        if (testSet.has(i)) {
             results["x_test"].push(x_i)
             results["y_test"].push(y_i)
         } else {

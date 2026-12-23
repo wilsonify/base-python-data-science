@@ -202,12 +202,25 @@ export function updateWeights(
     return updatedNetwork;
 }
 
+// Deterministic pseudo-random generator for reproducible training runs.
+function seededRandom(seed: number): () => number {
+    let state = seed >>> 0;
+    return () => {
+        state = (state + 0x6D2B79F5) >>> 0;
+        let t = state;
+        t = Math.imul(t ^ (t >>> 15), t | 1);
+        t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+}
+
 // Simple neural network training
 export function trainSimpleNetwork(
     trainingData: TrainingData,
     hiddenNeurons: number = 2,
     learningRate: number = 0.1,
-    epochs: number = 1000
+    epochs: number = 1000,
+    seed?: number
 ): {
     network: NeuralNetwork;
     finalError: number;
@@ -221,15 +234,16 @@ export function trainSimpleNetwork(
     const outputSize = trainingData[0].target.length;
     const inputSize = trainingData[0].inputs.length;
     
-    // Initialize network with random weights
+    // Initialize network with random weights (fixed seed gives repeatable runs)
+    const rand = seed === undefined ? Math.random : seededRandom(seed);
     const network: NeuralNetwork = [
         [
-            Array.from({ length: hiddenNeurons * inputSize }, () => Math.random() * 2 - 1),
-            Math.random() * 2 - 1
+            Array.from({ length: hiddenNeurons * inputSize }, () => rand() * 2 - 1),
+            rand() * 2 - 1
         ],
         [
-            Array.from({ length: outputSize * hiddenNeurons }, () => Math.random() * 2 - 1),
-            Math.random() * 2 - 1
+            Array.from({ length: outputSize * hiddenNeurons }, () => rand() * 2 - 1),
+            rand() * 2 - 1
         ]
     ];
     

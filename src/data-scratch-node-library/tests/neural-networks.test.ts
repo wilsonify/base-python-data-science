@@ -219,7 +219,7 @@ describe('Neural Networks', () => {
                 { inputs: [1, 1], target: [0] }
             ];
             
-            const result = trainSimpleNetwork(trainingData, 2, 0.5, 100);
+            const result = trainSimpleNetwork(trainingData, 2, 0.5, 100, 7);
             
             expect(result).toHaveProperty('network');
             expect(result).toHaveProperty('finalError');
@@ -239,8 +239,8 @@ describe('Neural Networks', () => {
                 { inputs: [1, 1], target: [0] }
             ];
             
-            const result1 = trainSimpleNetwork(trainingData, 2, 0.1, 50);
-            const result2 = trainSimpleNetwork(trainingData, 4, 0.1, 50);
+            const result1 = trainSimpleNetwork(trainingData, 2, 0.1, 50, 7);
+            const result2 = trainSimpleNetwork(trainingData, 4, 0.1, 50, 7);
             
             expect(result1.network).toHaveLength(2); // Hidden + Output
             expect(result2.network).toHaveLength(2);
@@ -252,8 +252,8 @@ describe('Neural Networks', () => {
                 { inputs: [1, 1], target: [1] }
             ];
             
-            const result1 = trainSimpleNetwork(trainingData, 2, 0.01, 50);
-            const result2 = trainSimpleNetwork(trainingData, 2, 0.5, 50);
+            const result1 = trainSimpleNetwork(trainingData, 2, 0.01, 50, 7);
+            const result2 = trainSimpleNetwork(trainingData, 2, 0.5, 50, 7);
             
             expect(typeof result1.finalError).toBe('number');
             expect(typeof result2.finalError).toBe('number');
@@ -266,7 +266,7 @@ describe('Neural Networks', () => {
                 { inputs: [1], target: [1] }
             ];
             
-            const result = trainSimpleNetwork(trainingData, 2, 0.5, 200);
+            const result = trainSimpleNetwork(trainingData, 2, 0.5, 200, 7);
             
             expect(result.finalError).toBeLessThan(0.1);
         });
@@ -279,7 +279,7 @@ describe('Neural Networks', () => {
                 { inputs: [1, 1], target: [1] }
             ];
             
-            const { network } = trainSimpleNetwork(trainingData, 2, 0.5, 100);
+            const { network } = trainSimpleNetwork(trainingData, 2, 0.5, 100, 7);
             
             const prediction1 = predict(network, [0, 0]);
             const prediction2 = predict(network, [1, 1]);
