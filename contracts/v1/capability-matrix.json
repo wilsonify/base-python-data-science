@@ -1,33 +1,389 @@
 {
   "version": 1,
   "pairs": [
-    {"algorithm": "vector_add", "language": "python"},
-    {"algorithm": "vector_subtract", "language": "python"},
-    {"algorithm": "dot", "language": "python"},
-    {"algorithm": "mean", "language": "python"},
-    {"algorithm": "median", "language": "python"},
-    {"algorithm": "quantile", "language": "python"},
-    {"algorithm": "mode", "language": "python"},
-    {"algorithm": "knn_classify", "language": "python"},
-    {"algorithm": "vector_add", "language": "typescript"},
-    {"algorithm": "vector_subtract", "language": "typescript"},
-    {"algorithm": "dot", "language": "typescript"},
-    {"algorithm": "mean", "language": "typescript"},
-    {"algorithm": "median", "language": "typescript"},
-    {"algorithm": "quantile", "language": "typescript"},
-    {"algorithm": "mode", "language": "typescript"},
-    {"algorithm": "knn_classify", "language": "typescript"},
-    {"algorithm": "vector_add", "language": "rust"},
-    {"algorithm": "vector_subtract", "language": "rust"},
-    {"algorithm": "dot", "language": "rust"},
-    {"algorithm": "mean", "language": "rust"},
-    {"algorithm": "median", "language": "rust"},
-    {"algorithm": "quantile", "language": "rust"},
-    {"algorithm": "mode", "language": "rust"},
-    {"algorithm": "knn_classify", "language": "rust"}
-  ],
-  "planned": [
-    {"algorithm": "vector_add", "languages": ["cpp"]},
-    {"algorithm": "knn_classify", "languages": ["cpp"]}
+    {
+      "algorithm": "vector_add",
+      "language": "python"
+    },
+    {
+      "algorithm": "vector_add",
+      "language": "typescript"
+    },
+    {
+      "algorithm": "vector_add",
+      "language": "rust"
+    },
+    {
+      "algorithm": "vector_add",
+      "language": "cpp"
+    },
+    {
+      "algorithm": "vector_subtract",
+      "language": "python"
+    },
+    {
+      "algorithm": "vector_subtract",
+      "language": "typescript"
+    },
+    {
+      "algorithm": "vector_subtract",
+      "language": "rust"
+    },
+    {
+      "algorithm": "vector_subtract",
+      "language": "cpp"
+    },
+    {
+      "algorithm": "dot",
+      "language": "python"
+    },
+    {
+      "algorithm": "dot",
+      "language": "typescript"
+    },
+    {
+      "algorithm": "dot",
+      "language": "rust"
+    },
+    {
+      "algorithm": "dot",
+      "language": "cpp"
+    },
+    {
+      "algorithm": "mean",
+      "language": "python"
+    },
+    {
+      "algorithm": "mean",
+      "language": "typescript"
+    },
+    {
+      "algorithm": "mean",
+      "language": "rust"
+    },
+    {
+      "algorithm": "mean",
+      "language": "cpp"
+    },
+    {
+      "algorithm": "median",
+      "language": "python"
+    },
+    {
+      "algorithm": "median",
+      "language": "typescript"
+    },
+    {
+      "algorithm": "median",
+      "language": "rust"
+    },
+    {
+      "algorithm": "median",
+      "language": "cpp"
+    },
+    {
+      "algorithm": "quantile",
+      "language": "python"
+    },
+    {
+      "algorithm": "quantile",
+      "language": "typescript"
+    },
+    {
+      "algorithm": "quantile",
+      "language": "rust"
+    },
+    {
+      "algorithm": "quantile",
+      "language": "cpp"
+    },
+    {
+      "algorithm": "mode",
+      "language": "python"
+    },
+    {
+      "algorithm": "mode",
+      "language": "typescript"
+    },
+    {
+      "algorithm": "mode",
+      "language": "rust"
+    },
+    {
+      "algorithm": "mode",
+      "language": "cpp"
+    },
+    {
+      "algorithm": "knn_classify",
+      "language": "python"
+    },
+    {
+      "algorithm": "knn_classify",
+      "language": "typescript"
+    },
+    {
+      "algorithm": "knn_classify",
+      "language": "rust"
+    },
+    {
+      "algorithm": "knn_classify",
+      "language": "cpp"
+    },
+    {
+      "algorithm": "variance",
+      "language": "python"
+    },
+    {
+      "algorithm": "variance",
+      "language": "typescript"
+    },
+    {
+      "algorithm": "correlation",
+      "language": "python"
+    },
+    {
+      "algorithm": "correlation",
+      "language": "typescript"
+    },
+    {
+      "algorithm": "normal_pdf",
+      "language": "python"
+    },
+    {
+      "algorithm": "normal_pdf",
+      "language": "typescript"
+    },
+    {
+      "algorithm": "normal_cdf",
+      "language": "python"
+    },
+    {
+      "algorithm": "normal_cdf",
+      "language": "typescript"
+    },
+    {
+      "algorithm": "inverse_normal_cdf",
+      "language": "python"
+    },
+    {
+      "algorithm": "inverse_normal_cdf",
+      "language": "typescript"
+    },
+    {
+      "algorithm": "binom_pdf",
+      "language": "python"
+    },
+    {
+      "algorithm": "binom_pdf",
+      "language": "typescript"
+    },
+    {
+      "algorithm": "uniform_pdf",
+      "language": "python"
+    },
+    {
+      "algorithm": "uniform_pdf",
+      "language": "typescript"
+    },
+    {
+      "algorithm": "uniform_cdf",
+      "language": "python"
+    },
+    {
+      "algorithm": "uniform_cdf",
+      "language": "typescript"
+    },
+    {
+      "algorithm": "two_sided_p_value",
+      "language": "python"
+    },
+    {
+      "algorithm": "two_sided_p_value",
+      "language": "typescript"
+    },
+    {
+      "algorithm": "a_b_test_statistic",
+      "language": "python"
+    },
+    {
+      "algorithm": "a_b_test_statistic",
+      "language": "typescript"
+    },
+    {
+      "algorithm": "beta_pdf",
+      "language": "python"
+    },
+    {
+      "algorithm": "beta_pdf",
+      "language": "typescript"
+    },
+    {
+      "algorithm": "least_squares_fit",
+      "language": "python"
+    },
+    {
+      "algorithm": "least_squares_fit",
+      "language": "typescript"
+    },
+    {
+      "algorithm": "multiple_regression_gradient",
+      "language": "python"
+    },
+    {
+      "algorithm": "multiple_regression_gradient",
+      "language": "typescript"
+    },
+    {
+      "algorithm": "multiple_r_squared",
+      "language": "python"
+    },
+    {
+      "algorithm": "multiple_r_squared",
+      "language": "typescript"
+    },
+    {
+      "algorithm": "logistic",
+      "language": "python"
+    },
+    {
+      "algorithm": "logistic",
+      "language": "typescript"
+    },
+    {
+      "algorithm": "logistic_log_gradient",
+      "language": "python"
+    },
+    {
+      "algorithm": "logistic_log_gradient",
+      "language": "typescript"
+    },
+    {
+      "algorithm": "get_spam_probability",
+      "language": "python"
+    },
+    {
+      "algorithm": "get_spam_probability",
+      "language": "typescript"
+    },
+    {
+      "algorithm": "data_entropy",
+      "language": "python"
+    },
+    {
+      "algorithm": "data_entropy",
+      "language": "typescript"
+    },
+    {
+      "algorithm": "classify",
+      "language": "python"
+    },
+    {
+      "algorithm": "classify",
+      "language": "typescript"
+    },
+    {
+      "algorithm": "kmeans_lloyd",
+      "language": "python"
+    },
+    {
+      "algorithm": "kmeans_lloyd",
+      "language": "typescript"
+    },
+    {
+      "algorithm": "bottom_up_cluster",
+      "language": "python"
+    },
+    {
+      "algorithm": "bottom_up_cluster",
+      "language": "typescript"
+    },
+    {
+      "algorithm": "find_eigenvector",
+      "language": "python"
+    },
+    {
+      "algorithm": "find_eigenvector",
+      "language": "typescript"
+    },
+    {
+      "algorithm": "page_rank_from_edges",
+      "language": "python"
+    },
+    {
+      "algorithm": "page_rank_from_edges",
+      "language": "typescript"
+    },
+    {
+      "algorithm": "closeness_centrality_from_edges",
+      "language": "python"
+    },
+    {
+      "algorithm": "closeness_centrality_from_edges",
+      "language": "typescript"
+    },
+    {
+      "algorithm": "betweenness_centrality_from_edges",
+      "language": "python"
+    },
+    {
+      "algorithm": "betweenness_centrality_from_edges",
+      "language": "typescript"
+    },
+    {
+      "algorithm": "cosine_similarity",
+      "language": "python"
+    },
+    {
+      "algorithm": "cosine_similarity",
+      "language": "typescript"
+    },
+    {
+      "algorithm": "user_based_suggestions",
+      "language": "python"
+    },
+    {
+      "algorithm": "user_based_suggestions",
+      "language": "typescript"
+    },
+    {
+      "algorithm": "item_based_suggestions",
+      "language": "python"
+    },
+    {
+      "algorithm": "item_based_suggestions",
+      "language": "typescript"
+    },
+    {
+      "algorithm": "principal_component_analysis",
+      "language": "python"
+    },
+    {
+      "algorithm": "principal_component_analysis",
+      "language": "typescript"
+    },
+    {
+      "algorithm": "word_count",
+      "language": "python"
+    },
+    {
+      "algorithm": "word_count",
+      "language": "typescript"
+    },
+    {
+      "algorithm": "gradient_step",
+      "language": "python"
+    },
+    {
+      "algorithm": "gradient_step",
+      "language": "typescript"
+    },
+    {
+      "algorithm": "feed_forward",
+      "language": "python"
+    },
+    {
+      "algorithm": "feed_forward",
+      "language": "typescript"
+    }
   ]
 }

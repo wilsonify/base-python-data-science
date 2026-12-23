@@ -56,3 +56,4 @@ export {
 } from './neural_networks';
 export * from './type-helpers';
 export * from './defaultmap';
+export * from './extensions';

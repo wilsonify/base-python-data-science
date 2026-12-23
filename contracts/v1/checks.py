@@ -46,6 +46,10 @@ def matches(got: Any, expected: Any, tol: dict) -> bool:
         if not isinstance(got, list) or len(got) != len(expected):
             return False
         return all(matches(g, e, tol) for g, e in zip(got, expected))
+    if isinstance(expected, dict):
+        if not isinstance(got, dict) or set(got.keys()) != set(expected.keys()):
+            return False
+        return all(matches(got[k], expected[k], tol) for k in expected)
     if isinstance(expected, (int, float)) and not isinstance(expected, bool):
         if not isinstance(got, (int, float)) or isinstance(got, bool):
             return False

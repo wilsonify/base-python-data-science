@@ -17,7 +17,7 @@ Plan of record: `docs/adoption-plan.md`. Architecture: `docs/ARCHITECTURE.md`.
 Use this repo if you want to:
 - study data science algorithms without heavy abstractions
 - run examples locally
-- run the static browser demos (kNN, Gradient Descent, Neural Networks)
+- run the static browser demos (20 pages, one per algorithm family)
 
 ### Developers (contributors and extenders)
 Use this repo if you want to:
@@ -51,7 +51,7 @@ Key modules inside `src/`:
 | `data-scratch-node-library` | Node/TypeScript library | TypeScript port and browser bundle |
 | `data-scratch-cpp-library` | C++ library | C++ port and WASM module |
 | `data-scratch-rust-library` | Rust library crate | Rust port, native and WASM |
-| `site/` | Static demos site | kNN, Gradient Descent, Neural Networks |
+| `site/` | Static demos site | 20 demos, one per algorithm family (see `docs/demos.md`) |
 
 The legacy REST servers and messaging services were retired in Phase 5 of
 `docs/adoption-plan.md`. Their API is replaced by the shared contracts
@@ -156,6 +156,7 @@ There is no Docker build and no image publishing (decision D-3).
 
 - Monorepo landing page: `README.md` (this file)
 - Docs site home: `docs/index.md`
+- Demos catalog: `docs/demos.md`
 - Project docs specification: `docs/spec.md`
 - Module-level docs: `src/**/README.md`
 - Educational posts/content: `docs/content/post/`

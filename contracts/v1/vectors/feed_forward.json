@@ -1,0 +1,47 @@
+{
+  "algorithm": "feed_forward",
+  "module": "dsl.c18_neural_networks.neural_networks",
+  "function": "feed_forward",
+  "cases": [
+    {
+      "name": "two_layers",
+      "source": "reference",
+      "input": {
+        "neural_network": [
+          [
+            [
+              0.5,
+              -0.25,
+              0.1
+            ],
+            [
+              0.2,
+              0.4,
+              -0.3
+            ]
+          ],
+          [
+            [
+              0.7,
+              -0.6,
+              0.2
+            ]
+          ]
+        ],
+        "input_vector": [
+          0.0,
+          1.0
+        ]
+      },
+      "expected": [
+        [
+          0.46257015465625045,
+          0.52497918747894
+        ],
+        [
+          0.5520140418977262
+        ]
+      ]
+    }
+  ]
+}

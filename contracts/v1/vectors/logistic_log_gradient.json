@@ -1,0 +1,40 @@
+{
+  "algorithm": "logistic_log_gradient",
+  "module": "dsl.c16_logistic_regression.logistic_regression",
+  "function": "logistic_log_gradient",
+  "cases": [
+    {
+      "name": "three_points",
+      "source": "reference",
+      "input": {
+        "x": [
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "y": [
+          0,
+          0,
+          1
+        ],
+        "beta": [
+          0.1,
+          0.2
+        ]
+      },
+      "expected": [
+        -0.7218810354924537,
+        0.18063882078463178
+      ]
+    }
+  ]
+}

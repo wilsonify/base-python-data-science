@@ -1,10 +1,162 @@
 {
-  "vector_add": {"abs": 1e-12, "rel": 1e-12},
-  "vector_subtract": {"abs": 1e-12, "rel": 1e-12},
-  "dot": {"abs": 1e-12, "rel": 1e-12},
-  "mean": {"abs": 1e-12, "rel": 1e-12},
-  "median": {"abs": 1e-12, "rel": 1e-12},
-  "quantile": {"abs": 1e-12, "rel": 1e-12},
-  "mode": {"abs": 0.0, "rel": 0.0},
-  "knn_classify": {"abs": 0.0, "rel": 0.0}
+  "vector_add": {
+    "abs": 1e-12,
+    "rel": 1e-12
+  },
+  "vector_subtract": {
+    "abs": 1e-12,
+    "rel": 1e-12
+  },
+  "dot": {
+    "abs": 1e-12,
+    "rel": 1e-12
+  },
+  "mean": {
+    "abs": 1e-12,
+    "rel": 1e-12
+  },
+  "median": {
+    "abs": 1e-12,
+    "rel": 1e-12
+  },
+  "quantile": {
+    "abs": 1e-12,
+    "rel": 1e-12
+  },
+  "mode": {
+    "abs": 0.0,
+    "rel": 0.0
+  },
+  "knn_classify": {
+    "abs": 0.0,
+    "rel": 0.0
+  },
+  "variance": {
+    "abs": 1e-10,
+    "rel": 1e-10
+  },
+  "correlation": {
+    "abs": 1e-10,
+    "rel": 1e-10
+  },
+  "normal_pdf": {
+    "abs": 1e-12,
+    "rel": 1e-12
+  },
+  "normal_cdf": {
+    "abs": 1e-06,
+    "rel": 1e-06
+  },
+  "inverse_normal_cdf": {
+    "abs": 1e-05,
+    "rel": 1e-05
+  },
+  "binom_pdf": {
+    "abs": 1e-12,
+    "rel": 1e-12
+  },
+  "uniform_pdf": {
+    "abs": 1e-12,
+    "rel": 1e-12
+  },
+  "uniform_cdf": {
+    "abs": 1e-12,
+    "rel": 1e-12
+  },
+  "two_sided_p_value": {
+    "abs": 1e-06,
+    "rel": 1e-06
+  },
+  "a_b_test_statistic": {
+    "abs": 1e-10,
+    "rel": 1e-10
+  },
+  "beta_pdf": {
+    "abs": 1e-09,
+    "rel": 1e-09
+  },
+  "least_squares_fit": {
+    "abs": 1e-10,
+    "rel": 1e-10
+  },
+  "multiple_regression_gradient": {
+    "abs": 1e-10,
+    "rel": 1e-10
+  },
+  "multiple_r_squared": {
+    "abs": 1e-10,
+    "rel": 1e-10
+  },
+  "logistic": {
+    "abs": 1e-12,
+    "rel": 1e-12
+  },
+  "logistic_log_gradient": {
+    "abs": 1e-10,
+    "rel": 1e-10
+  },
+  "get_spam_probability": {
+    "abs": 1e-12,
+    "rel": 1e-12
+  },
+  "data_entropy": {
+    "abs": 1e-12,
+    "rel": 1e-12
+  },
+  "classify": {
+    "abs": 0.0,
+    "rel": 0.0
+  },
+  "kmeans_lloyd": {
+    "abs": 1e-10,
+    "rel": 1e-10
+  },
+  "bottom_up_cluster": {
+    "abs": 1e-10,
+    "rel": 1e-10
+  },
+  "find_eigenvector": {
+    "abs": 1e-05,
+    "rel": 1e-05
+  },
+  "page_rank_from_edges": {
+    "abs": 1e-12,
+    "rel": 1e-12
+  },
+  "closeness_centrality_from_edges": {
+    "abs": 1e-12,
+    "rel": 1e-12
+  },
+  "betweenness_centrality_from_edges": {
+    "abs": 1e-12,
+    "rel": 1e-12
+  },
+  "cosine_similarity": {
+    "abs": 1e-12,
+    "rel": 1e-12
+  },
+  "user_based_suggestions": {
+    "abs": 1e-10,
+    "rel": 1e-10
+  },
+  "item_based_suggestions": {
+    "abs": 1e-10,
+    "rel": 1e-10
+  },
+  "principal_component_analysis": {
+    "abs": 1e-08,
+    "rel": 1e-08
+  },
+  "word_count": {
+    "abs": 0.0,
+    "rel": 0.0
+  },
+  "gradient_step": {
+    "abs": 1e-12,
+    "rel": 1e-12
+  },
+  "feed_forward": {
+    "abs": 1e-12,
+    "rel": 1e-12
+  }
 }

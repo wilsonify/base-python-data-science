@@ -15,31 +15,164 @@
 
   <main class="home">
     <section class="hero">
-      <h2>See the algorithms work.</h2>
+      <h2>See every algorithm work.</h2>
       <p>
         Each demo shows the mathematics step by step. The Python reference
         defines correct behaviour. TypeScript, Rust and C++ run the same
         algorithm for speed. All numbers come from a library, never from the page.
+        Choose Python in any demo to compare it with the TypeScript reference.
       </p>
     </section>
 
-    <nav class="cards" aria-label="Demos">
-      <a class="card" href="demos/knn/index.html">
-        <h3>k-Nearest Neighbors</h3>
-        <p>Place a query point, change k, and watch the decision boundary redraw. Neighbor distances are listed live.</p>
-        <span class="tag">TypeScript · Rust WASM · C++ WASM · Python</span>
-      </a>
-      <a class="card" href="demos/gradient-descent/index.html">
-        <h3>Gradient Descent</h3>
-        <p>Click a start point on a 2D loss surface. Watch each step and see the gradient and loss values.</p>
-        <span class="tag">TypeScript · Python</span>
-      </a>
-      <a class="card" href="demos/neural-networks/index.html">
-        <h3>Neural Networks</h3>
-        <p>Train a small network on XOR. Loss curve, predictions and decision boundary update as it learns.</p>
-        <span class="tag">TypeScript · Python</span>
-      </a>
-    </nav>
+    <section>
+      <h2>Foundations</h2>
+      <nav class="cards" aria-label="Foundation demos">
+        <a class="card" href="demos/knn/index.html">
+          <h3>k-Nearest Neighbors</h3>
+          <p>Place a query point, change k, and watch the decision boundary redraw. Neighbor distances are listed live.</p>
+          <p class="formula">vote of k nearest points by Euclidean distance</p>
+          <span class="tag">TypeScript · Rust WASM · C++ WASM · Python</span>
+        </a>
+        <a class="card" href="demos/gradient-descent/index.html">
+          <h3>Gradient Descent</h3>
+          <p>Click a start point on a 2D loss surface. Watch each step and see the gradient and loss values.</p>
+          <p class="formula">x ← x − η ∇f(x)</p>
+          <span class="tag">TypeScript · Python</span>
+        </a>
+        <a class="card" href="demos/neural-networks/index.html">
+          <h3>Neural Networks</h3>
+          <p>Train a small network on XOR. Loss curve, predictions and decision boundary update as it learns.</p>
+          <p class="formula">forward pass + backpropagation of squared error</p>
+          <span class="tag">TypeScript · Python</span>
+        </a>
+      </nav>
+    </section>
+
+    <section>
+      <h2>Statistics and probability</h2>
+      <nav class="cards" aria-label="Statistics and probability demos">
+        <a class="card" href="demos/descriptive-statistics/index.html">
+          <h3>Descriptive Statistics</h3>
+          <p>Change a numeric sample and see mean, median, quantile and mode update.</p>
+          <p class="formula">x̄ = Σxᵢ / n, quantile by linear interpolation</p>
+          <span class="tag">TypeScript · Python</span>
+        </a>
+        <a class="card" href="demos/dispersion-correlation/index.html">
+          <h3>Dispersion and Correlation</h3>
+          <p>Compare two samples. See range, variance, standard deviation, IQR, covariance and correlation.</p>
+          <p class="formula">r = cov(x,y) / (σₓ σᵧ)</p>
+          <span class="tag">TypeScript · Python</span>
+        </a>
+        <a class="card" href="demos/probability-distributions/index.html">
+          <h3>Probability Distributions</h3>
+          <p>Plot PDF and CDF curves for uniform, normal and binomial distributions and read point values.</p>
+          <p class="formula">normal, binomial and uniform PDF/CDF</p>
+          <span class="tag">TypeScript · Python</span>
+        </a>
+        <a class="card" href="demos/hypothesis-testing/index.html">
+          <h3>Hypothesis Testing</h3>
+          <p>Flip a coin, read the p-value and confidence bounds, and run a quick A/B test.</p>
+          <p class="formula">z = (p̂₁ − p̂₀) / √(p̂₁(1−p̂₁)/n₁ + p̂₀(1−p̂₀)/n₀)</p>
+          <span class="tag">TypeScript · Python</span>
+        </a>
+        <a class="card" href="demos/bayesian-inference/index.html">
+          <h3>Bayesian Inference</h3>
+          <p>Add successes and failures to a Beta prior. See the posterior density curve update.</p>
+          <p class="formula">Beta(1 + successes, 1 + failures)</p>
+          <span class="tag">TypeScript · Python</span>
+        </a>
+      </nav>
+    </section>
+
+    <section>
+      <h2>Regression</h2>
+      <nav class="cards" aria-label="Regression demos">
+        <a class="card" href="demos/simple-linear-regression/index.html">
+          <h3>Simple Linear Regression</h3>
+          <p>Edit points and watch the least-squares line, residuals, slope, intercept and R² update.</p>
+          <p class="formula">β = cov(x,y) / var(x), α = ȳ − βx̄</p>
+          <span class="tag">TypeScript · Python</span>
+        </a>
+        <a class="card" href="demos/multiple-regression/index.html">
+          <h3>Multiple Regression</h3>
+          <p>Edit features, learning rate and steps. See coefficients and the loss curve during gradient descent.</p>
+          <p class="formula">ŷ = β₀ + β₁x₁ + β₂x₂, trained by gradient descent</p>
+          <span class="tag">TypeScript · Python</span>
+        </a>
+        <a class="card" href="demos/logistic-regression/index.html">
+          <h3>Logistic Regression</h3>
+          <p>Edit binary data and see the decision boundary, coefficients, log-likelihood and accuracy.</p>
+          <p class="formula">P(y=1 | x) = σ(β·x)</p>
+          <span class="tag">TypeScript · Python</span>
+        </a>
+      </nav>
+    </section>
+
+    <section>
+      <h2>Classification, clustering and reduction</h2>
+      <nav class="cards" aria-label="Classification and clustering demos">
+        <a class="card" href="demos/naive-bayes/index.html">
+          <h3>Naive Bayes</h3>
+          <p>Edit spam and ham training messages, type a test message and see P(spam | message) and word probabilities.</p>
+          <p class="formula">P(spam | m) ∝ P(spam) Π P(w | spam)</p>
+          <span class="tag">TypeScript · Python</span>
+        </a>
+        <a class="card" href="demos/decision-trees/index.html">
+          <h3>Decision Trees (ID3)</h3>
+          <p>Choose split attributes and a query. See the tree, attribute entropy and the query classification.</p>
+          <p class="formula">H = −Σ p log₂ p, split by lowest entropy</p>
+          <span class="tag">TypeScript · Python</span>
+        </a>
+        <a class="card" href="demos/kmeans-clustering/index.html">
+          <h3>K-Means Clustering</h3>
+          <p>Edit points, set k, click initial centers and see assignments, centroids and squared error.</p>
+          <p class="formula">assign to nearest centroid, then recompute means</p>
+          <span class="tag">TypeScript · Python</span>
+        </a>
+        <a class="card" href="demos/hierarchical-clustering/index.html">
+          <h3>Hierarchical Clustering</h3>
+          <p>Edit points and see the bottom-up merge dendrogram and merge history.</p>
+          <p class="formula">merge the pair of clusters with minimum distance</p>
+          <span class="tag">TypeScript · Python</span>
+        </a>
+        <a class="card" href="demos/principal-component-analysis/index.html">
+          <h3>Principal Component Analysis</h3>
+          <p>Edit a point cloud and see the mean and the direction of the first principal component.</p>
+          <p class="formula">dominant eigenvector of the covariance matrix</p>
+          <span class="tag">TypeScript · Python</span>
+        </a>
+      </nav>
+    </section>
+
+    <section>
+      <h2>Graphs, ranking, recommendations and text</h2>
+      <nav class="cards" aria-label="Graph and text demos">
+        <a class="card" href="demos/network-centrality/index.html">
+          <h3>Network Centrality</h3>
+          <p>Edit nodes and edges. Compare eigenvector, closeness and betweenness centrality per node.</p>
+          <p class="formula">A w = λ w, closeness 1/Σd, shortest-path betweenness</p>
+          <span class="tag">TypeScript · Python</span>
+        </a>
+        <a class="card" href="demos/pagerank/index.html">
+          <h3>PageRank</h3>
+          <p>Edit directed links, damping and iterations. See rank values and the top node.</p>
+          <p class="formula">rᵢ = (1−d)/N + d Σ rⱼ / outdeg(j)</p>
+          <span class="tag">TypeScript · Python</span>
+        </a>
+        <a class="card" href="demos/recommender-systems/index.html">
+          <h3>Recommender Systems</h3>
+          <p>Pick a user and method. See interests, most similar users and suggestions with scores.</p>
+          <p class="formula">score = Σ cosine_similarity(user, other)</p>
+          <span class="tag">TypeScript · Python</span>
+        </a>
+        <a class="card" href="demos/mapreduce-wordcount/index.html">
+          <h3>MapReduce Word Count</h3>
+          <p>Edit documents and see the mapper/reducer word counts and top words.</p>
+          <p class="formula">map (word, 1), group by word, sum counts</p>
+          <span class="tag">TypeScript · Python</span>
+        </a>
+      </nav>
+    </section>
 
     <section class="samples">
       <h2>Small data samples</h2>

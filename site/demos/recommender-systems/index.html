@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Recommender Systems — Demo</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+  <header class="top">
+    <a class="back" href="../../index.html">&larr; All demos</a>
+    <h1>Recommender Systems</h1>
+    <span class="spacer"></span>
+    <label class="control">Engine
+      <select id="engine" aria-label="Execution engine">
+        <option value="ts">TypeScript</option>
+        <option value="python">Python (Pyodide, local)</option>
+      </select>
+    </label>
+  </header>
+
+  <main>
+    <div class="controls">
+      <label class="control">User
+        <select id="user"></select>
+      </label>
+      <label class="control">Method
+        <select id="method">
+          <option value="user">User-based (similar users)</option>
+          <option value="item">Item-based (similar interests)</option>
+        </select>
+      </label>
+      <button id="reset" class="primary">Reset</button>
+    </div>
+
+    <div class="layout">
+      <section class="panel">
+        <h2>Top suggestions</h2>
+        <div class="canvas-wrap">
+          <canvas id="plot" width="520" height="260" aria-label="Bar chart of top suggested interests"></canvas>
+        </div>
+        <p class="note">Bar length is the summed similarity score from the selected method.</p>
+        <h2 style="margin-top:1rem">User interests</h2>
+        <div id="interests" class="chips"></div>
+      </section>
+
+      <section class="panel">
+        <h2>How it works</h2>
+        <pre class="code"><span class="dim"># user-based collaborative filtering</span>
+sim(a, b) = <span class="hl">cosine_similarity(interests[a], interests[b])</span>
+for each other user b, weighted by sim(a, b):
+  add each of b's interests to suggestions
+score[interest] = Σ sim(a, b)
+<span class="dim"># item-based uses similar interests of a's own interests</span></pre>
+        <p class="formula">cos(u, v) = (u · v) / (‖u‖ ‖v‖)</p>
+        <h2 style="margin-top:1rem">Result</h2>
+        <p>Parity: <span id="parity" class="badge idle">not checked</span></p>
+        <p id="status" class="status" role="status"></p>
+        <div id="headline" class="big">—</div>
+        <table class="data" aria-label="Recommended interests">
+          <thead><tr><th>Interest</th><th>Score</th></tr></thead>
+          <tbody id="body"></tbody>
+        </table>
+        <div id="similarWrap">
+          <h2 style="margin-top:1rem">Most similar users</h2>
+          <table class="data" aria-label="Similar users">
+            <thead><tr><th>User</th><th>Cosine similarity</th></tr></thead>
+            <tbody id="similarBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>Similarities and suggestions come from the selected engine, using the 15-user interest data in the library.</footer>
+  <script type="module" src="./demo.js"></script>
+</body>
+</html>

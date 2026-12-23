@@ -28,5 +28,7 @@ output to the `gh-pages` branch.
 uv run python -m http.server 8765 --bind 127.0.0.1 --directory site/dist
 ```
 
-Demos: `demos/knn/` (TypeScript, Rust WASM, C++ WASM, Python Pyodide),
-`demos/gradient-descent/` and `demos/neural-networks/` (TypeScript and Python).
+Demos: 20 pages under `demos/`, all linked from `site/index.html`.
+`demos/knn/` compares TypeScript, Rust WASM, C++ WASM and Python Pyodide.
+All other demos compare TypeScript with Python Pyodide.
+See `docs/demos.md` for the full catalog, formulas and exclusions.

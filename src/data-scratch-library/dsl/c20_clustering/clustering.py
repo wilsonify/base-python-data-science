@@ -28,17 +28,40 @@ class KMeans:
 
     def train(self, inputs: List[List[float]]) -> None:
         """Run Lloyd's algorithm until convergence."""
-        self.means = random.sample(inputs, self.k)
-        assignments = None
-        while True:
-            new_assignments = [self.classify(x) for x in inputs]
-            if assignments == new_assignments:
-                return
-            assignments = new_assignments
-            for i in range(self.k):
-                cluster_points = [p for p, a in zip(inputs, assignments) if a == i]
-                if cluster_points:
-                    self.means[i] = vector_mean(cluster_points)
+        initial_means = random.sample(inputs, self.k)
+        result = lloyd_kmeans(inputs, initial_means)
+        self.means = result["means"]
+
+
+def lloyd_kmeans(
+    inputs: List[List[float]], initial_means: List[List[float]], max_iterations: int = 1000
+) -> dict:
+    """Run Lloyd's k-means from fixed *initial_means*.
+
+    Pure and deterministic: the same inputs always give the same means and
+    assignments. Used by KMeans.train and by the shared contract.
+    """
+    if not inputs:
+        raise ValueError("lloyd_kmeans: inputs must not be empty")
+    if not initial_means:
+        raise ValueError("lloyd_kmeans: initial_means must not be empty")
+    means = [list(m) for m in initial_means]
+    k = len(means)
+    assignments = None
+    for _ in range(max_iterations):
+        new_assignments = [
+            min(range(k), key=lambda i: squared_distance(x, means[i])) for x in inputs
+        ]
+        if assignments == new_assignments:
+            break
+        assignments = new_assignments
+        for i in range(k):
+            cluster_points = [p for p, a in zip(inputs, assignments) if a == i]
+            if cluster_points:
+                means[i] = vector_mean(cluster_points)
+    if assignments is None:
+        assignments = [0 for _ in inputs]
+    return {"means": means, "assignments": assignments}
 
 
 def squared_clustering_errors(inputs: List[List[float]], k: int) -> float:

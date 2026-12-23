@@ -1,0 +1,45 @@
+{
+  "algorithm": "correlation",
+  "module": "dsl.c05_statistics.e0503_correlation",
+  "function": "correlation",
+  "cases": [
+    {
+      "name": "positive",
+      "source": "reference",
+      "input": {
+        "x": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "y": [
+          2,
+          4,
+          5,
+          4,
+          5
+        ]
+      },
+      "expected": 0.7745966692414834
+    },
+    {
+      "name": "zero_variance",
+      "source": "reference",
+      "input": {
+        "x": [
+          1,
+          1,
+          1
+        ],
+        "y": [
+          1,
+          2,
+          3
+        ]
+      },
+      "expected": 0
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "algorithm": "beta_pdf",
+  "module": "dsl.c07_hypothesis_and_inference.e0706_bayesian_inference",
+  "function": "beta_pdf",
+  "cases": [
+    {
+      "name": "alpha_2_beta_5",
+      "source": "reference",
+      "input": {
+        "x": 0.3,
+        "alpha": 2,
+        "beta": 5
+      },
+      "expected": 2.1608999999999994
+    },
+    {
+      "name": "uniform_prior",
+      "source": "reference",
+      "input": {
+        "x": 0.1,
+        "alpha": 1,
+        "beta": 1
+      },
+      "expected": 1.0
+    }
+  ]
+}

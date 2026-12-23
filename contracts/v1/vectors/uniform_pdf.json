@@ -1,0 +1,27 @@
+{
+  "algorithm": "uniform_pdf",
+  "module": "dsl.c06_probability.e0602_uniform",
+  "function": "uniform_pdf",
+  "cases": [
+    {
+      "name": "inside_unit",
+      "source": "reference",
+      "input": {
+        "x": 0.25,
+        "a": 0.0,
+        "b": 1.0
+      },
+      "expected": 1.0
+    },
+    {
+      "name": "outside",
+      "source": "reference",
+      "input": {
+        "x": 2.5,
+        "a": 0.0,
+        "b": 2.0
+      },
+      "expected": 0
+    }
+  ]
+}

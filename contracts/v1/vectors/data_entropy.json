@@ -1,0 +1,73 @@
+{
+  "algorithm": "data_entropy",
+  "module": "dsl.c17_decision_trees.decision_trees",
+  "function": "data_entropy",
+  "cases": [
+    {
+      "name": "balanced_like",
+      "source": "reference",
+      "input": {
+        "labeled_data": [
+          [
+            {
+              "level": "Senior"
+            },
+            true
+          ],
+          [
+            {
+              "level": "Senior"
+            },
+            false
+          ],
+          [
+            {
+              "level": "Junior"
+            },
+            true
+          ],
+          [
+            {
+              "level": "Junior"
+            },
+            false
+          ]
+        ]
+      },
+      "expected": 1.0
+    },
+    {
+      "name": "pure_like",
+      "source": "reference",
+      "input": {
+        "labeled_data": [
+          [
+            {
+              "level": "Senior"
+            },
+            true
+          ],
+          [
+            {
+              "level": "Senior"
+            },
+            true
+          ],
+          [
+            {
+              "level": "Junior"
+            },
+            false
+          ],
+          [
+            {
+              "level": "Junior"
+            },
+            false
+          ]
+        ]
+      },
+      "expected": 1.0
+    }
+  ]
+}

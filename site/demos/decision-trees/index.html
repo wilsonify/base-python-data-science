@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Decision Trees — Demo</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+  <header class="top">
+    <a class="back" href="../../index.html">&larr; All demos</a>
+    <h1>Decision Trees — ID3</h1>
+    <span class="spacer"></span>
+    <label class="control">Engine
+      <select id="engine" aria-label="Execution engine">
+        <option value="ts">TypeScript</option>
+        <option value="python">Python (Pyodide, local)</option>
+      </select>
+    </label>
+  </header>
+
+  <main>
+    <div class="controls">
+      <span class="control">Split attributes:</span>
+      <label class="control"><input type="checkbox" class="attr" value="level" checked> level</label>
+      <label class="control"><input type="checkbox" class="attr" value="lang" checked> lang</label>
+      <label class="control"><input type="checkbox" class="attr" value="tweets" checked> tweets</label>
+      <label class="control"><input type="checkbox" class="attr" value="phd" checked> phd</label>
+    </div>
+    <div class="controls">
+      <span class="control">Classify a query:</span>
+      <label class="control">level <select id="q_level"><option>Senior</option><option>Mid</option><option>Junior</option></select></label>
+      <label class="control">lang <select id="q_lang"><option>Java</option><option>Python</option><option>R</option></select></label>
+      <label class="control">tweets <select id="q_tweets"><option>no</option><option>yes</option></select></label>
+      <label class="control">phd <select id="q_phd"><option>no</option><option>yes</option></select></label>
+      <button id="reset" class="primary">Reset</button>
+    </div>
+
+    <div class="layout">
+      <section class="panel">
+        <h2>Tree and attribute entropy</h2>
+        <div class="canvas-wrap">
+          <canvas id="plot" width="520" height="200" aria-label="Partition entropy of each attribute"></canvas>
+        </div>
+        <pre id="tree" class="tree" aria-label="Decision tree"></pre>
+      </section>
+
+      <section class="panel">
+        <h2>How it works</h2>
+        <pre class="code"><span class="dim"># ID3 decision tree</span>
+H(S) = -Σ pᵢ log₂(pᵢ)
+choose split attribute with <span class="hl">lowest weighted entropy</span>
+repeat on each subset until pure
+classify: follow branches, return leaf</pre>
+        <p class="formula">H = −Σ p log₂ p &nbsp;&nbsp; Gain = H(parent) − H(children)</p>
+        <h2 style="margin-top:1rem">Result</h2>
+        <p>Parity: <span id="parity" class="badge idle">not checked</span></p>
+        <p id="status" class="status" role="status"></p>
+        <div id="headline" class="big">—</div>
+        <table class="data" aria-label="Decision tree metrics">
+          <thead><tr><th>Measure</th><th>Value</th></tr></thead>
+          <tbody id="body"></tbody>
+        </table>
+      </section>
+    </div>
+  </main>
+
+  <footer>The tree, entropy values and predictions come from the selected engine, trained on the 14-row interview data set.</footer>
+  <script type="module" src="./demo.js"></script>
+</body>
+</html>

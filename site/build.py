@@ -30,17 +30,20 @@ PYODIDE_FILES = [
     "pyodide-lock.json",
     "package.json",
 ]
-STATIC_FILES = [
-    "index.html",
-    "assets/app.js",
-    "assets/style.css",
-    "demos/knn/index.html",
-    "demos/knn/knn.js",
-    "demos/gradient-descent/index.html",
-    "demos/gradient-descent/demo.js",
-    "demos/neural-networks/index.html",
-    "demos/neural-networks/demo.js",
-]
+STATIC_SUFFIXES = {".html", ".js", ".css"}
+
+
+def static_files() -> list[str]:
+    """All authored site files, excluding build output and node_modules."""
+    files = []
+    for path in sorted(SITE.rglob("*")):
+        if not path.is_file() or path.suffix not in STATIC_SUFFIXES:
+            continue
+        rel = path.relative_to(SITE)
+        if rel.parts[0] in ("dist", "node_modules"):
+            continue
+        files.append(rel.as_posix())
+    return files
 
 
 def fail(message: str) -> None:
@@ -71,7 +74,7 @@ def copy_tree(src: Path, rel_dest: str) -> None:
 
 def check_no_external_refs() -> None:
     """Fail if an authored page file points to an external URL."""
-    for rel in STATIC_FILES:
+    for rel in static_files():
         text = (DIST / rel).read_text(encoding="utf-8", errors="replace")
         for line in text.splitlines():
             if "http://" in line or "https://" in line:
@@ -107,7 +110,7 @@ def main() -> None:
     DIST.mkdir(parents=True)
 
     # 1. Authored static pages
-    for rel in STATIC_FILES:
+    for rel in static_files():
         copy_file(SITE / rel, rel)
     # Stop GitHub Pages from running Jekyll on the static files.
     (DIST / ".nojekyll").write_text("", encoding="utf-8")

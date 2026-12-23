@@ -1,0 +1,37 @@
+{
+  "algorithm": "binom_pdf",
+  "module": "dsl.c06_probability.e0604_binom",
+  "function": "binom_pdf",
+  "cases": [
+    {
+      "name": "three_of_ten",
+      "source": "reference",
+      "input": {
+        "k": 3,
+        "n": 10,
+        "p": 0.5
+      },
+      "expected": 0.1171875
+    },
+    {
+      "name": "zero_of_five",
+      "source": "reference",
+      "input": {
+        "k": 0,
+        "n": 5,
+        "p": 0.2
+      },
+      "expected": 0.3276800000000001
+    },
+    {
+      "name": "out_of_range",
+      "source": "reference",
+      "input": {
+        "k": 6,
+        "n": 5,
+        "p": 0.5
+      },
+      "expected": 0.0
+    }
+  ]
+}

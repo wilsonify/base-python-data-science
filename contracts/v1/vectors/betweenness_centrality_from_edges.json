@@ -1,0 +1,43 @@
+{
+  "algorithm": "betweenness_centrality_from_edges",
+  "module": "dsl.c22_network_analysis.network_analysis",
+  "function": "betweenness_centrality_from_edges",
+  "cases": [
+    {
+      "name": "five_nodes",
+      "source": "reference",
+      "input": {
+        "n": 5,
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            1,
+            3
+          ]
+        ]
+      },
+      "expected": [
+        0.0,
+        3.0,
+        0.0,
+        3.0,
+        0.0
+      ]
+    }
+  ]
+}

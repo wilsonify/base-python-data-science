@@ -1,0 +1,45 @@
+{
+  "algorithm": "item_based_suggestions",
+  "module": "dsl.c23_recommender_systems.recommender_systems",
+  "function": "item_based_suggestions",
+  "cases": [
+    {
+      "name": "user_one",
+      "source": "reference",
+      "input": {
+        "user_id": 1,
+        "include_current_interests": false
+      },
+      "expected": [
+        [
+          "MySQL",
+          1.9915638315627207
+        ],
+        [
+          "databases",
+          1.9915638315627207
+        ],
+        [
+          "Spark",
+          1.2844570503761732
+        ],
+        [
+          "Storm",
+          1.2844570503761732
+        ],
+        [
+          "Hadoop",
+          0.9082482904638631
+        ],
+        [
+          "Big Data",
+          0.7415816237971964
+        ],
+        [
+          "Java",
+          0.7415816237971964
+        ]
+      ]
+    }
+  ]
+}

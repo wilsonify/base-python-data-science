@@ -1,0 +1,34 @@
+{
+  "algorithm": "closeness_centrality_from_edges",
+  "module": "dsl.c22_network_analysis.network_analysis",
+  "function": "closeness_centrality_from_edges",
+  "cases": [
+    {
+      "name": "path_of_four",
+      "source": "reference",
+      "input": {
+        "n": 4,
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ]
+        ]
+      },
+      "expected": [
+        0.16663889351774702,
+        0.2499375156210947,
+        0.2499375156210947,
+        0.16663889351774702
+      ]
+    }
+  ]
+}

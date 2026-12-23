@@ -50,12 +50,15 @@ export function normal_cdf(x: number, mu = 0, sigma = 1) {
     return (1 + erf((x - mu) / Math.sqrt(2) / sigma)) / 2;
 }
 
-export function inverse_normal_cdf(p: number, mu = 0, sigma = 1, tolerance = 1e-5) {
+export function inverse_normal_cdf(p: number, mu = 0, sigma = 1, tolerance = 1e-5): number {
     if (p < 0 || p > 1) {
         throw new Error('Probability must be between 0 and 1');
     }
     if (sigma <= 0) {
         throw new Error('Standard deviation must be positive');
+    }
+    if (mu !== 0 || sigma !== 1) {
+        return mu + sigma * inverse_normal_cdf(p, 0, 1, tolerance);
     }
 
     let hi_z: number, low_z: number, mid_z: number, mid_p: number;
@@ -66,7 +69,7 @@ export function inverse_normal_cdf(p: number, mu = 0, sigma = 1, tolerance = 1e-
 
     while (hi_z - low_z > tolerance) {
         mid_z = (low_z + hi_z) / 2;
-        mid_p = normal_cdf(mid_z, mu, sigma);
+        mid_p = normal_cdf(mid_z);
 
         if (mid_p < p) {
             low_z = mid_z;

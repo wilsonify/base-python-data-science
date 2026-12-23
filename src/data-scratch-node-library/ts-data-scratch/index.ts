@@ -77,6 +77,9 @@ export * from './type-helpers';
 // Default Map
 export * from './defaultmap';
 
+// Reference-parity extensions
+export * from './extensions';
+
 // Deep Learning
 export * from './deep_learning/index';
 export * from './deep_learning/layer';

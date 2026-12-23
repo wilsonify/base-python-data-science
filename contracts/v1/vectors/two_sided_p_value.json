@@ -1,0 +1,27 @@
+{
+  "algorithm": "two_sided_p_value",
+  "module": "dsl.c07_hypothesis_and_inference.e0703_pvalues",
+  "function": "two_sided_p_value",
+  "cases": [
+    {
+      "name": "standard_1_96",
+      "source": "reference",
+      "input": {
+        "x": 1.96,
+        "mu": 0.0,
+        "sigma": 1.0
+      },
+      "expected": 0.049995790296440745
+    },
+    {
+      "name": "below_mean",
+      "source": "reference",
+      "input": {
+        "x": -1.0,
+        "mu": 0.0,
+        "sigma": 2.0
+      },
+      "expected": 0.6170750774519739
+    }
+  ]
+}

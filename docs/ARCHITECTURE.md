@@ -90,13 +90,17 @@ Purpose: define the three layers, who has authority, what each layer produces, a
 
 ## 4. Supported algorithms (initial scope)
 
-First release covers exactly three browser demos:
+The browser site covers every algorithm family in `dsl`: 20 demo pages, all
+linked from `site/index.html`. See `docs/demos.md` for the catalog.
 
-| Algorithm | Python dsl | TypeScript | C++ | Rust (`data-scratch-rust-library`) | Browser demo |
+Supported engines per contract algorithm (source of truth:
+`contracts/v1/capability-matrix.json`):
+
+| Scope | Python dsl | TypeScript | C++ | Rust (`data-scratch-rust-library`) | Browser demo |
 | --- | --- | --- | --- | --- | --- |
-| k-Nearest Neighbors | Reference | Yes | Yes | Target | Yes (first) |
-| Gradient Descent | Reference | Yes | Partial / disabled today | Target | Yes |
-| Neural Networks (forward/backprop) | Reference | Yes | Not yet | Target | Yes |
+| 8 original contract algorithms | Reference | Yes | Yes | Yes | kNN, aggregate statistics; primitives used by Gradient Descent |
+| 32 added algorithms (statistics, probability, regression, trees, clustering, PCA, graphs, recommender, MapReduce) | Reference | Yes | No | No | 17 new demo pages + Neural Networks |
+| Neural Networks (forward/backprop) | Reference | Yes | No | No | Yes (demo uses existing TS `trainSimpleNetwork`; `feed_forward` is contract-covered) |
 
 Other chapters in `dsl` stay as the learning library. They are not required for browser release or for every port. The full capability matrix is maintained in `contracts/v1/` and must match real test coverage.
 

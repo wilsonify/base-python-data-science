@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PageRank — Demo</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+  <header class="top">
+    <a class="back" href="../../index.html">&larr; All demos</a>
+    <h1>PageRank</h1>
+    <span class="spacer"></span>
+    <label class="control">Engine
+      <select id="engine" aria-label="Execution engine">
+        <option value="ts">TypeScript</option>
+        <option value="python">Python (Pyodide, local)</option>
+      </select>
+    </label>
+  </header>
+
+  <main>
+    <div class="controls">
+      <label class="control">Graph
+        <select id="preset">
+          <option value="ring">Ring with links</option>
+          <option value="hub">Hub and spokes</option>
+          <option value="chain">Chain</option>
+        </select>
+      </label>
+      <label class="control">Nodes <input id="n" type="number" min="2" max="8" value="5"></label>
+      <label class="control">Damping <input id="damping" type="range" min="0.5" max="0.95" step="0.01" value="0.85"> <output id="dampingOut">0.85</output></label>
+      <label class="control">Iterations <input id="iters" type="range" min="5" max="100" step="5" value="40"> <output id="itersOut">40</output></label>
+      <button id="reset" class="primary">Reset</button>
+    </div>
+    <div class="controls">
+      <label class="control" style="flex:1">Directed edges (one per line: from, to — 0-based node numbers)
+        <textarea id="data" rows="4"></textarea>
+      </label>
+    </div>
+
+    <div class="layout">
+      <section class="panel">
+        <h2>Graph and ranks</h2>
+        <div class="canvas-wrap">
+          <canvas id="plot" width="520" height="420" aria-label="Directed graph with node size showing PageRank"></canvas>
+        </div>
+        <p class="note">Bigger nodes have a higher PageRank. Arrows show link direction.</p>
+      </section>
+
+      <section class="panel">
+        <h2>How it works</h2>
+        <pre class="code"><span class="dim"># PageRank by repeated relaxation</span>
+rank = [1/N for each node]
+repeat:
+  for each node i:
+    rank[i] = <span class="hl">(1 - d) / N + d * Σ rank[j] / out_degree(j)</span>
+    (over all edges j -&gt; i)
+return rank</pre>
+        <p class="formula">rᵢ = (1−d)/N + d · Σ<sub>j→i</sub> rⱼ / outdeg(j)</p>
+        <h2 style="margin-top:1rem">Result</h2>
+        <p>Parity: <span id="parity" class="badge idle">not checked</span></p>
+        <p id="status" class="status" role="status"></p>
+        <div id="headline" class="big">—</div>
+        <table class="data" aria-label="PageRank values per node">
+          <thead><tr><th>Node</th><th>PageRank</th></tr></thead>
+          <tbody id="body"></tbody>
+        </table>
+      </section>
+    </div>
+  </main>
+
+  <footer>PageRank values come from the selected engine.</footer>
+  <script type="module" src="./demo.js"></script>
+</body>
+</html>

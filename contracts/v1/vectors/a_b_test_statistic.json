@@ -1,0 +1,29 @@
+{
+  "algorithm": "a_b_test_statistic",
+  "module": "dsl.c07_hypothesis_and_inference.e0705_a_b",
+  "function": "a_b_test_statistic",
+  "cases": [
+    {
+      "name": "small_difference",
+      "source": "reference",
+      "input": {
+        "a_matrix": 1000,
+        "a_weight": 200,
+        "b_matrix": 1000,
+        "b_weight": 180
+      },
+      "expected": -1.1403464899034472
+    },
+    {
+      "name": "larger_difference",
+      "source": "reference",
+      "input": {
+        "a_matrix": 500,
+        "a_weight": 50,
+        "b_matrix": 600,
+        "b_weight": 90
+      },
+      "expected": 2.5237723256253433
+    }
+  ]
+}

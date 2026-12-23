@@ -1,0 +1,79 @@
+{
+  "algorithm": "find_eigenvector",
+  "module": "dsl.c22_network_analysis.network_analysis",
+  "function": "find_eigenvector",
+  "cases": [
+    {
+      "name": "triangle",
+      "source": "reference",
+      "input": {
+        "a": [
+          [
+            0,
+            1,
+            1
+          ],
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            1,
+            0
+          ]
+        ]
+      },
+      "expected": [
+        [
+          0.5773502691896258,
+          0.5773502691896258,
+          0.5773502691896258
+        ],
+        2.0
+      ]
+    },
+    {
+      "name": "four_nodes_with_triangle",
+      "source": "reference",
+      "input": {
+        "a": [
+          [
+            0,
+            1,
+            1,
+            0
+          ],
+          [
+            1,
+            0,
+            1,
+            0
+          ],
+          [
+            1,
+            1,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            1,
+            0
+          ]
+        ]
+      },
+      "expected": [
+        [
+          0.5227198558165909,
+          0.5227198558165909,
+          0.6116306155582294,
+          0.2818437417826168
+        ],
+        2.1700864866157157
+      ]
+    }
+  ]
+}

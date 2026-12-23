@@ -1,0 +1,37 @@
+{
+  "algorithm": "inverse_normal_cdf",
+  "module": "dsl.c06_probability.e0603_normal",
+  "function": "inverse_normal_cdf",
+  "cases": [
+    {
+      "name": "median",
+      "source": "reference",
+      "input": {
+        "p": 0.5,
+        "mu": 0.0,
+        "sigma": 1.0
+      },
+      "expected": 0.0
+    },
+    {
+      "name": "upper_975",
+      "source": "reference",
+      "input": {
+        "p": 0.975,
+        "mu": 0.0,
+        "sigma": 1.0
+      },
+      "expected": 1.9599628448486328
+    },
+    {
+      "name": "scaled",
+      "source": "reference",
+      "input": {
+        "p": 0.8,
+        "mu": 10.0,
+        "sigma": 2.0
+      },
+      "expected": 11.68325424194336
+    }
+  ]
+}

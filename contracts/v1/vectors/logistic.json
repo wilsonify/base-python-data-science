@@ -1,0 +1,31 @@
+{
+  "algorithm": "logistic",
+  "module": "dsl.c16_logistic_regression.logistic_regression",
+  "function": "logistic",
+  "cases": [
+    {
+      "name": "at_zero",
+      "source": "reference",
+      "input": {
+        "x": 0.0
+      },
+      "expected": 0.5
+    },
+    {
+      "name": "positive",
+      "source": "reference",
+      "input": {
+        "x": 2.5
+      },
+      "expected": 0.9241418199787566
+    },
+    {
+      "name": "negative",
+      "source": "reference",
+      "input": {
+        "x": -3.0
+      },
+      "expected": 0.04742587317756678
+    }
+  ]
+}

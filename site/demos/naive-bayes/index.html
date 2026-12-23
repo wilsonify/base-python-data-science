@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Naive Bayes — Demo</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+  <header class="top">
+    <a class="back" href="../../index.html">&larr; All demos</a>
+    <h1>Naive Bayes — Spam Classifier</h1>
+    <span class="spacer"></span>
+    <label class="control">Engine
+      <select id="engine" aria-label="Execution engine">
+        <option value="ts">TypeScript</option>
+        <option value="python">Python (Pyodide, local)</option>
+      </select>
+    </label>
+  </header>
+
+  <main>
+    <div class="controls">
+      <label class="control">Test message
+        <input id="message" type="text" size="40" value="buy cheap pills today">
+      </label>
+      <button id="reset" class="primary">Reset</button>
+    </div>
+    <div class="controls">
+      <label class="control" style="flex:1">Training messages (one per line: spam: text, or ham: text)
+        <textarea id="training" rows="5">spam: buy cheap pills now
+spam: cheap offer buy now
+spam: limited offer free money
+spam: win cash prize now
+ham: hello friend meeting today
+ham: project deadline tomorrow
+ham: lunch plans with the team
+ham: please review the report</textarea>
+      </label>
+    </div>
+
+    <div class="layout">
+      <section class="panel">
+        <h2>Spam probability</h2>
+        <div class="canvas-wrap">
+          <canvas id="plot" width="520" height="260" aria-label="Bar gauge for P(spam given message)"></canvas>
+        </div>
+        <p class="note">The bar shows P(spam | message). The mark at 0.5 is the decision threshold.</p>
+      </section>
+
+      <section class="panel">
+        <h2>How it works</h2>
+        <pre class="code"><span class="dim"># Naive Bayes with Laplace smoothing k = 0.5</span>
+P(word | class) = (count + k) / (class_total + 2k)
+log P(spam | msg) = Σ <span class="hl">log P(word | spam)</span>
+log P(ham  | msg) = Σ log P(word | ham)
+P(spam | msg) = <span class="hl">exp(log_spam) / (exp(log_spam) + exp(log_ham))</span></pre>
+        <p class="formula">P(spam | m) ∝ P(spam) · Π<sub>w</sub> P(w | spam)</p>
+        <h2 style="margin-top:1rem">Result</h2>
+        <p>Parity: <span id="parity" class="badge idle">not checked</span></p>
+        <p id="status" class="status" role="status"></p>
+        <div id="headline" class="big">—</div>
+        <table class="data" aria-label="Word probabilities">
+          <thead><tr><th>Word</th><th>P(word | spam)</th><th>P(word | ham)</th></tr></thead>
+          <tbody id="body"></tbody>
+        </table>
+      </section>
+    </div>
+  </main>
+
+  <footer>Word probabilities and P(spam | message) come from the selected engine.</footer>
+  <script type="module" src="./demo.js"></script>
+</body>
+</html>

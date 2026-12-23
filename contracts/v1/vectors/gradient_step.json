@@ -1,0 +1,29 @@
+{
+  "algorithm": "gradient_step",
+  "module": "dsl.c08_gradient_descent.e0802_using_gradient",
+  "function": "gradient_step",
+  "cases": [
+    {
+      "name": "three_dimensions",
+      "source": "reference",
+      "input": {
+        "v": [
+          1,
+          2,
+          3
+        ],
+        "gradient": [
+          0.5,
+          -1,
+          2
+        ],
+        "step_size": 0.1
+      },
+      "expected": [
+        1.05,
+        1.9,
+        3.2
+      ]
+    }
+  ]
+}

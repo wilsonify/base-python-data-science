@@ -1,0 +1,40 @@
+{
+  "algorithm": "page_rank_from_edges",
+  "module": "dsl.c22_network_analysis.network_analysis",
+  "function": "page_rank_from_edges",
+  "cases": [
+    {
+      "name": "four_nodes",
+      "source": "reference",
+      "input": {
+        "n": 4,
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "damping": 0.85,
+        "num_iters": 20
+      },
+      "expected": [
+        0.09670673390176637,
+        0.11970072381650142,
+        0.13930996212180324,
+        0.09670673390176637
+      ]
+    }
+  ]
+}

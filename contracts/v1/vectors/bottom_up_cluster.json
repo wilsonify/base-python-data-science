@@ -1,0 +1,70 @@
+{
+  "algorithm": "bottom_up_cluster",
+  "module": "dsl.c20_clustering.clustering",
+  "function": "bottom_up_cluster",
+  "cases": [
+    {
+      "name": "four_points",
+      "source": "reference",
+      "input": {
+        "inputs": [
+          [
+            1,
+            1
+          ],
+          [
+            1.5,
+            1.5
+          ],
+          [
+            8,
+            8
+          ],
+          [
+            8.5,
+            8.5
+          ]
+        ]
+      },
+      "expected": [
+        0,
+        [
+          [
+            1,
+            [
+              [
+                [
+                  8.5,
+                  8.5
+                ]
+              ],
+              [
+                [
+                  8,
+                  8
+                ]
+              ]
+            ]
+          ],
+          [
+            2,
+            [
+              [
+                [
+                  1.5,
+                  1.5
+                ]
+              ],
+              [
+                [
+                  1,
+                  1
+                ]
+              ]
+            ]
+          ]
+        ]
+      ]
+    }
+  ]
+}

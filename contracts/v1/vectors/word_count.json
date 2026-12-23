@@ -1,0 +1,31 @@
+{
+  "algorithm": "word_count",
+  "module": "dsl.c25_mapreduce.mapreduce",
+  "function": "word_count_old",
+  "cases": [
+    {
+      "name": "two_documents",
+      "source": "reference",
+      "input": {
+        "documents": [
+          "hello world hello",
+          "world of data"
+        ]
+      },
+      "expected": {
+        "world": 2,
+        "hello": 1,
+        "of": 1,
+        "data": 1
+      }
+    },
+    {
+      "name": "empty",
+      "source": "reference",
+      "input": {
+        "documents": []
+      },
+      "expected": {}
+    }
+  ]
+}

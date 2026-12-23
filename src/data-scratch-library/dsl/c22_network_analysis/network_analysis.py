@@ -269,6 +269,91 @@ def page_rank(
     return pr
 
 
+# -- Pure edge-list functions (shared contract and browser demos) ---------------
+
+def _undirected_adjacency(n: int, edges: List[Tuple[int, int]]) -> List[List[int]]:
+    adjacency: List[List[int]] = [[] for _ in range(n)]
+    for i, j in edges:
+        adjacency[i].append(j)
+        adjacency[j].append(i)
+    return adjacency
+
+
+def _shortest_paths_from_edges(
+    adjacency: List[List[int]], source: int
+) -> Dict[int, List[List[int]]]:
+    shortest: Dict[int, List[List[int]]] = {source: [[]]}
+    frontier = deque((source, friend) for friend in adjacency[source])
+    while frontier:
+        prev, cur = frontier.popleft()
+        paths_to_prev = shortest[prev]
+        old_paths = shortest.get(cur, [])
+        new_paths = [p + [cur] for p in paths_to_prev]
+        min_len = len(old_paths[0]) if old_paths else float("inf")
+        new_paths = [p for p in new_paths if len(p) <= min_len and p not in old_paths]
+        shortest[cur] = old_paths + new_paths
+        for friend in adjacency[cur]:
+            if friend not in shortest:
+                frontier.append((cur, friend))
+    return shortest
+
+
+def closeness_centrality_from_edges(
+    n: int, edges: List[Tuple[int, int]], eps: float = 0.001
+) -> List[float]:
+    """Closeness centrality for an undirected graph given as an edge list."""
+    adjacency = _undirected_adjacency(n, edges)
+    result = []
+    for source in range(n):
+        shortest = _shortest_paths_from_edges(adjacency, source)
+        farness = sum(len(paths[0]) for paths in shortest.values())
+        result.append(1 / (farness + eps))
+    return result
+
+
+def betweenness_centrality_from_edges(
+    n: int, edges: List[Tuple[int, int]]
+) -> List[float]:
+    """Betweenness centrality for an undirected graph given as an edge list."""
+    adjacency = _undirected_adjacency(n, edges)
+    centrality = [0.0] * n
+    for source in range(n):
+        shortest = _shortest_paths_from_edges(adjacency, source)
+        for target, paths in shortest.items():
+            if source < target:
+                contribution = 1 / len(paths)
+                for path in paths:
+                    for uid in path:
+                        if uid not in (source, target):
+                            centrality[uid] += contribution
+    return centrality
+
+
+def page_rank_from_edges(
+    n: int,
+    edges: List[Tuple[int, int]],
+    damping: float = 0.85,
+    num_iters: int = 100,
+) -> List[float]:
+    """PageRank for a directed graph given as (source, target) edges."""
+    if n <= 0:
+        raise ValueError("page_rank_from_edges: n must be positive")
+    outgoing: List[List[int]] = [[] for _ in range(n)]
+    for source, target in edges:
+        outgoing[source].append(target)
+    pr = [1 / n] * n
+    base = (1 - damping) / n
+    for _ in range(num_iters):
+        next_pr = [base] * n
+        for source in range(n):
+            if outgoing[source]:
+                share = pr[source] * damping
+                for target in outgoing[source]:
+                    next_pr[target] += share / len(outgoing[source])
+        pr = next_pr
+    return pr
+
+
 def get_page_ranks(page_ranks: Dict[int, float]) -> List[Tuple[int, float]]:
     """Return and log PageRank values sorted by user id."""
     values = sorted(page_ranks.items(), key=lambda pair: pair[0])

@@ -1,0 +1,103 @@
+{
+  "algorithm": "kmeans_lloyd",
+  "module": "dsl.c20_clustering.clustering",
+  "function": "lloyd_kmeans",
+  "cases": [
+    {
+      "name": "two_clusters",
+      "source": "reference",
+      "input": {
+        "inputs": [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            8,
+            8
+          ],
+          [
+            8,
+            9
+          ],
+          [
+            9,
+            8
+          ]
+        ],
+        "initial_means": [
+          [
+            1,
+            1
+          ],
+          [
+            8,
+            8
+          ]
+        ]
+      },
+      "expected": {
+        "means": [
+          [
+            1.0,
+            1.5
+          ],
+          [
+            8.333333333333332,
+            8.333333333333332
+          ]
+        ],
+        "assignments": [
+          0,
+          0,
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "name": "one_cluster",
+      "source": "reference",
+      "input": {
+        "inputs": [
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            3
+          ]
+        ],
+        "initial_means": [
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "expected": {
+        "means": [
+          [
+            2.0,
+            2.0
+          ]
+        ],
+        "assignments": [
+          0,
+          0,
+          0
+        ]
+      }
+    }
+  ]
+}

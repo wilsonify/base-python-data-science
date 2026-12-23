@@ -1,0 +1,43 @@
+{
+  "algorithm": "classify",
+  "module": "dsl.c17_decision_trees.decision_trees",
+  "function": "classify",
+  "cases": [
+    {
+      "name": "known_senior",
+      "source": "reference",
+      "input": {
+        "tree": [
+          "level",
+          {
+            "Senior": true,
+            "Junior": false,
+            "null": false
+          }
+        ],
+        "inputs": {
+          "level": "Senior"
+        }
+      },
+      "expected": true
+    },
+    {
+      "name": "known_junior",
+      "source": "reference",
+      "input": {
+        "tree": [
+          "level",
+          {
+            "Senior": true,
+            "Junior": false,
+            "null": false
+          }
+        ],
+        "inputs": {
+          "level": "Junior"
+        }
+      },
+      "expected": false
+    }
+  ]
+}

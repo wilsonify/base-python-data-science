@@ -74,3 +74,8 @@ Integer values must match exactly. No global tolerance exists.
 
 `contracts/v1/capability-matrix.json` lists the supported `(algorithm, language)` pairs.
 CI runs parity tests only for those pairs. Add a pair only when the implementation passes the contract tests.
+
+Current scope: 40 algorithms (one vector file and tolerance each). The 8 original
+algorithms cover Python, TypeScript, Rust and C++. The 32 added algorithms cover
+Python and TypeScript. `generate_vectors.py` regenerates the 32 added vector
+files from the `dsl` reference.

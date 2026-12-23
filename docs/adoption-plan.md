@@ -57,7 +57,7 @@ Rules:
 | uv adopted | One root `uv.lock`. Every Python package has `pyproject.toml`. CI runs `uv sync --frozen` and `uv run pytest`. Legacy install files removed after a clean-clone compatibility period. |
 | Reference is source of truth | `contracts/v1/` holds golden vectors, reference-generated vectors and property invariants. Python, TS, C++, and the Rust crate `src/data-scratch-rust-library` consume them. |
 | Ports match where supported | Capability matrix defines supported pairs. Parity CI job fails on a mismatch beyond the per-algorithm tolerance. |
-| Browser delivery works | Three demos (kNN, Gradient Descent, Neural Networks) publish to GitHub Pages. They load from static files under the real base path. |
+| Browser delivery works | 20 demos (one per algorithm family) publish to GitHub Pages. They load from static files under the real base path. |
 | Servers and messaging retired | No deployed server or broker service. Deployment assets removed only in Phase 5. |
 
 ### Milestones
@@ -67,7 +67,7 @@ Rules:
 | **A** | A clean checkout installs and tests the Python reference with uv. | Phase 1 |
 | **B** | At least one algorithm passes independently verified contract tests in Python, TypeScript, C++ and Rust. | Phase 3 |
 | **C** | That algorithm runs in a static browser page using all supported implementations. | Phase 4 |
-| **D** | Three polished demos (kNN, Gradient Descent, Neural Networks) are published. | Phase 4 |
+| **D** | Polished demos for all algorithms are published (20 pages; started with kNN, Gradient Descent, Neural Networks). | Phase 4 |
 | **E** | Legacy services can be retired without breaking documented functionality. | Phase 5 |
 
 ### Toolchain on this machine (checked)
@@ -266,7 +266,7 @@ Build the shared page shell **around the first three demos** before adding chapt
 - Engine switch: TypeScript (default), Rust WASM, C++ WASM where supported, and optional Python reference.
 - A parity badge shows "matches reference" when engines agree within the contract tolerance.
 
-### First release: exactly three demos
+### First release: the first three demos (now expanded to 20)
 
 | Demo | Default engine | WASM use | Shows |
 | --- | --- | --- | --- |
@@ -274,7 +274,9 @@ Build the shared page shell **around the first three demos** before adding chapt
 | **Gradient Descent** | TypeScript | Optional Rust/C++ toggle | 2D loss surface, click a start point, watch steps. Step size and learning-rate controls. Intermediate gradient values. |
 | **Neural Networks** | TypeScript | Optional Rust/C++ toggle | Train XOR. Loss curve, weights and decision boundary update live. Forward-pass numbers shown. |
 
-All added chapters come after these three are polished and published. The earlier long chapter list is deferred.
+The site now has 20 demo pages, one per algorithm family: these three plus 17
+more. See `docs/demos.md` for the catalog, formulas and excluded helpers. Each
+new page compares TypeScript and Python (local Pyodide).
 
 ### Deployment modes
 

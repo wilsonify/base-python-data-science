@@ -1,0 +1,45 @@
+{
+  "algorithm": "user_based_suggestions",
+  "module": "dsl.c23_recommender_systems.recommender_systems",
+  "function": "user_based_suggestions",
+  "cases": [
+    {
+      "name": "user_one",
+      "source": "reference",
+      "input": {
+        "user_id": 1,
+        "include_current_interests": false
+      },
+      "expected": [
+        [
+          "databases",
+          0.6
+        ],
+        [
+          "MySQL",
+          0.6
+        ],
+        [
+          "Hadoop",
+          0.3380617018914066
+        ],
+        [
+          "Big Data",
+          0.3380617018914066
+        ],
+        [
+          "Java",
+          0.3380617018914066
+        ],
+        [
+          "Spark",
+          0.3380617018914066
+        ],
+        [
+          "Storm",
+          0.3380617018914066
+        ]
+      ]
+    }
+  ]
+}

@@ -35,14 +35,14 @@ the code and `docs/adoption-plan.md` win unless Thomas decides otherwise.
 | Area | Spec section | Current state | Evidence / gap |
 | --- | --- | --- | --- |
 | Reference library | 3 | Implemented in Python `dsl` | `src/data-scratch-library/dsl`, contract tests in `tests/test_contracts.py` |
-| Contracts | 3, 9 | `contracts/v1/` for 8 algorithms | `contracts/v1/vectors/` |
+| Contracts | 3, 9 | `contracts/v1/` for 40 algorithms | `contracts/v1/vectors/` |
 | Dependencies | 4 | uv workspace, one `uv.lock` | `pyproject.toml`, `uv.lock` |
 | Build | 5 | uv for Python; CMake for C++; cargo for Rust; npm for TS | `docs/ARCHITECTURE.md` |
 | Tests | 6 | Python, plots, TypeScript, C++, Rust pass locally | CI jobs in `.github/workflows/ci-cd.yaml` |
 | REST servers | 7 | Retired (removed) | `docs/adoption-plan.md` Section 5 |
 | Messaging services | 8 | Retired (removed) | `docs/adoption-plan.md` Section 5 |
-| Ports | 9 | Python, TypeScript, C++, Rust for 8 contract algorithms | `contracts/v1/capability-matrix.json` |
-| Browser demos | 9 | Built: kNN, Gradient Descent, Neural Networks in `site/` | `site/index.html`, `.github/workflows/pages.yaml` |
+| Ports | 9 | Python, TypeScript, C++, Rust for 8 original contract algorithms; Python and TypeScript for 32 more | `contracts/v1/capability-matrix.json` |
+| Browser demos | 9 | 20 demos in `site/`, one page per algorithm family | `site/index.html`, `docs/demos.md`, `.github/workflows/pages.yaml` |
 
 ---
 

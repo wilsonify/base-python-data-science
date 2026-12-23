@@ -1,0 +1,51 @@
+{
+  "algorithm": "least_squares_fit",
+  "module": "dsl.c14_simple_linear_regression.simple_linear_regression",
+  "function": "least_squares_fit",
+  "cases": [
+    {
+      "name": "line_data",
+      "source": "reference",
+      "input": {
+        "x": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "y": [
+          2,
+          4,
+          5,
+          4
+        ]
+      },
+      "expected": [
+        1.9999999999999996,
+        0.7000000000000002
+      ]
+    },
+    {
+      "name": "negative_slope",
+      "source": "reference",
+      "input": {
+        "x": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "y": [
+          5,
+          3,
+          2,
+          0
+        ]
+      },
+      "expected": [
+        4.9,
+        -1.5999999999999999
+      ]
+    }
+  ]
+}

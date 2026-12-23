@@ -1,0 +1,35 @@
+{
+  "algorithm": "variance",
+  "module": "dsl.c05_statistics.e0502_dispersion",
+  "function": "variance",
+  "cases": [
+    {
+      "name": "small_sample",
+      "source": "reference",
+      "input": {
+        "x": [
+          2,
+          4,
+          4,
+          4,
+          5,
+          5,
+          7,
+          9
+        ]
+      },
+      "expected": 4.571428571428571
+    },
+    {
+      "name": "two_values",
+      "source": "reference",
+      "input": {
+        "x": [
+          1.5,
+          3.5
+        ]
+      },
+      "expected": 2.0
+    }
+  ]
+}

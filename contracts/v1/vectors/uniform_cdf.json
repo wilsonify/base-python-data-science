@@ -1,0 +1,27 @@
+{
+  "algorithm": "uniform_cdf",
+  "module": "dsl.c06_probability.e0602_uniform",
+  "function": "uniform_cdf",
+  "cases": [
+    {
+      "name": "inside_unit",
+      "source": "reference",
+      "input": {
+        "x": 0.25,
+        "a": 0.0,
+        "b": 1.0
+      },
+      "expected": 0.25
+    },
+    {
+      "name": "above_range",
+      "source": "reference",
+      "input": {
+        "x": 3.0,
+        "a": 0.0,
+        "b": 2.0
+      },
+      "expected": 1
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "algorithm": "cosine_similarity",
+  "module": "dsl.c23_recommender_systems.recommender_systems",
+  "function": "cosine_similarity",
+  "cases": [
+    {
+      "name": "orthogonal_like",
+      "source": "reference",
+      "input": {
+        "v": [
+          1,
+          2,
+          3
+        ],
+        "w": [
+          2,
+          1,
+          0
+        ]
+      },
+      "expected": 0.47809144373375745
+    },
+    {
+      "name": "parallel",
+      "source": "reference",
+      "input": {
+        "v": [
+          1,
+          2,
+          3
+        ],
+        "w": [
+          2,
+          4,
+          6
+        ]
+      },
+      "expected": 1.0
+    }
+  ]
+}
