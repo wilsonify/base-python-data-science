@@ -89,7 +89,8 @@ jobs:
         env:
           # The plots package imports dsl; sync above only installs the plots member.
           PYTHONPATH: src/data-scratch-library
-        run: uv run --no-sync pytest src/data-scratch-matplotlib/tests
+        # The root pytest config enforces dsl coverage; these tests cover plots.
+        run: uv run --no-sync pytest -o addopts="" src/data-scratch-matplotlib/tests
 
   test_typescript:
     name: TypeScript tests
