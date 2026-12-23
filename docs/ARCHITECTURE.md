@@ -18,8 +18,9 @@ Purpose: define the three layers, who has authority, what each layer produces, a
   │  truth. Textbook maths. │   │  src/data-scratch-cpp-       │   │                              │
   │                         │   │  library                     │   │  Plain HTML controls         │
   │                         │   │                              │   │  SVG / Canvas visuals        │
-  │                         │   │  Rust algorithm crate        │   │  Pseudocode + intermediate   │
-  │                         │   │  (new, see D-1)              │   │  calculations                │
+  │                         │   │  Rust library                │   │  Pseudocode + intermediate   │
+  │                         │   │  src/data-scratch-rust-      │   │  calculations                │
+  │                         │   │  library (D-1)               │   │                              │
   └───────────┬─────────────┘   └──────────────┬───────────────┘   └──────────────┬───────────────┘
               │                                │                                  │
               │ defines behaviour              │ must match reference             │ calls, never defines
@@ -40,13 +41,13 @@ Purpose: define the three layers, who has authority, what each layer produces, a
 - **Modules:**
   - TypeScript: `src/data-scratch-node-library`
   - C++: `src/data-scratch-cpp-library`
-  - Rust: new algorithm crate (decision D-1)
+  - Rust: `src/data-scratch-rust-library` (new library crate, decided in D-1)
 - **Role:** fast, reusable implementations. Keep each one usable as a normal library from its own language. Browser adapters are thin wrappers.
 - **Authority:** none. Ports match the reference through `contracts/v1/`.
 - **Build outputs:**
   - TypeScript: ES modules (npm package) and a browser ES module bundle. **TypeScript is not compiled to WASM.**
   - C++: native shared library plus an Emscripten WASM build with JS bindings.
-  - Rust: native library/crate plus a `wasm-bindgen`/`wasm-pack` build with JS bindings.
+  - Rust: `src/data-scratch-rust-library`. A library crate that builds natively with cargo and to WebAssembly with `wasm-bindgen`/`wasm-pack`.
 - **Coverage:** defined by an explicit capability matrix. A port is complete only after native tests, shared contract tests and browser-runtime tests pass.
 
 ### Layer 3: Presentation (static browser pages)
@@ -91,7 +92,7 @@ Purpose: define the three layers, who has authority, what each layer produces, a
 
 First release covers exactly three browser demos:
 
-| Algorithm | Python dsl | TypeScript | C++ | Rust | Browser demo |
+| Algorithm | Python dsl | TypeScript | C++ | Rust (`data-scratch-rust-library`) | Browser demo |
 | --- | --- | --- | --- | --- | --- |
 | k-Nearest Neighbors | Reference | Yes | Yes | Target | Yes (first) |
 | Gradient Descent | Reference | Yes | Partial / disabled today | Target | Yes |
@@ -99,11 +100,13 @@ First release covers exactly three browser demos:
 
 Other chapters in `dsl` stay as the learning library. They are not required for browser release or for every port. The full capability matrix is maintained in `contracts/v1/` and must match real test coverage.
 
+The Rust crate is one execution-layer engine in the capability matrix, next to TypeScript and C++. Its browser output is WebAssembly. It has no server role.
+
 Current state (baseline, Phase 0 will confirm by running tests):
 - Python `dsl`: broad chapter coverage, with known edge-case gaps (R10, R11).
 - TypeScript: broad coverage.
 - C++: five modules enabled in `CMakeLists.txt`; `TEST_SUMMARY.md` records 6 failing tests and a segfault.
-- Rust: no algorithm source crate yet; `src/rest-scratch-rust` holds a generated REST server only.
+- Rust: no library crate yet. The new crate `src/data-scratch-rust-library` is the Rust port (D-1). `src/rest-scratch-rust` is a deprecated generated REST server.
 
 ---
 
@@ -114,7 +117,7 @@ Current state (baseline, Phase 0 will confirm by running tests):
 | Python `dsl` | `uv build` | wheel `dsl-*.whl` (used by Pyodide reference mode) |
 | TypeScript | `npm run build:web` | ES module bundle in `dist/` |
 | C++ | CMake + Emscripten toolchain | `dscpp.wasm` + JS loader |
-| Rust | `wasm-pack build --target web` | `.wasm` + JS bindings |
+| Rust `src/data-scratch-rust-library` | `cargo build --release` (native); `wasm-pack build --target web` (browser) | Native crate plus `.wasm` + JS bindings |
 | Site | static build/copy | `site/dist/` ready to host |
 
 ### Deployment modes
@@ -130,7 +133,7 @@ Current state (baseline, Phase 0 will confirm by running tests):
 
 ### Legacy services (to retire)
 
-- `src/rest-scratch-node-express`, `src/rest-scratch-pistache`, `src/rest-scratch-flask`, `src/rest-scratch-rust`: REST servers.
+- `src/rest-scratch-rust` (generated, deprecated by D-1; replaced by the Rust library crate and static demos), `src/rest-scratch-node-express`, `src/rest-scratch-pistache`, `src/rest-scratch-flask`: REST servers.
 - `src/data-scratch-mqtt`, `src/data-scratch-amqp`: messaging services.
 - `src/rest-client-ts-node`: client; candidate for retirement.
 - See Section 5 of `docs/adoption-plan.md` for paths, order and replacements.

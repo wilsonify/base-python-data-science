@@ -22,7 +22,7 @@ Each project has its own phase. Each phase has a measurable milestone. Durations
 3. Keep the ports as the **execution layer / fast paths**:
    - `src/data-scratch-node-library` (TypeScript)
    - `src/data-scratch-cpp-library` (C++)
-   - a new Rust algorithm crate (see decision D-1; today no Rust source crate exists)
+   - `src/data-scratch-rust-library` (Rust library crate, decided in D-1). It builds natively and to WebAssembly for the browser.
 4. Deliver **static browser pages** as the presentation layer. Run them from static files. No long-lived server.
 5. Deprecate long-lived servers and messaging services. See Section 5.
 6. Preserve the repo's **dual identity**: a learning platform and a reusable engineering platform. Do not remove reusable examples just to make deployment simpler.
@@ -55,7 +55,7 @@ Rules:
 | Goal | Proof |
 | --- | --- |
 | uv adopted | One root `uv.lock`. Every Python package has `pyproject.toml`. CI runs `uv sync --frozen` and `uv run pytest`. Legacy install files removed after a clean-clone compatibility period. |
-| Reference is source of truth | `contracts/v1/` holds golden vectors, reference-generated vectors and property invariants. Python, TS, C++ and Rust consume them. |
+| Reference is source of truth | `contracts/v1/` holds golden vectors, reference-generated vectors and property invariants. Python, TS, C++, and the Rust crate `src/data-scratch-rust-library` consume them. |
 | Ports match where supported | Capability matrix defines supported pairs. Parity CI job fails on a mismatch beyond the per-algorithm tolerance. |
 | Browser delivery works | Three demos (kNN, Gradient Descent, Neural Networks) publish to GitHub Pages. They load from static files under the real base path. |
 | Servers and messaging retired | No deployed server or broker service. Deployment assets removed only in Phase 5. |
@@ -232,7 +232,7 @@ Existing `dsl` tests stay valid as each fix lands. New vectors are additive.
 | Layer | What it produces | Browser output | Notes |
 | --- | --- | --- | --- |
 | TypeScript (`src/data-scratch-node-library`) | ES modules. **Not WASM.** | ES module bundle (esbuild or Vite) | Pure TS, no Node APIs at runtime. Primary engine for simple demos. Smallest and fastest to load. |
-| Rust | Algorithm crate + `wasm-bindgen` / `wasm-pack` | `.wasm` + JS bindings | Create a new library crate (decision D-1). `wasm32-unknown-unknown` target is installed; `wasm-pack` is not. |
+| Rust (`src/data-scratch-rust-library`) | Library crate built natively with cargo + `wasm-bindgen` / `wasm-pack` for the browser | `.wasm` + JS bindings (and a native crate) | New crate, decided in D-1. It is the Rust execution-layer port. It is not a server. `wasm32-unknown-unknown` target is installed; `wasm-pack` is not. |
 | C++ (`src/data-scratch-cpp-library`) | C++ library + Emscripten build, `extern "C"` or embind exports | `.wasm` + JS loader | `emcc` is not installed. CI-first install (decision D-8). |
 | Python (`dsl`) | Pyodide runtime + built wheel | Optional lazy-loaded reference runtime | Tens of MB. Only used in "reference mode" pages (decision D-5). |
 
@@ -245,7 +245,9 @@ Existing `dsl` tests stay valid as each fix lands. New vectors are additive.
   1. Native tests in its own language.
   2. Shared contract tests from `contracts/v1/`.
   3. Browser-runtime tests (its browser build runs the same contract cases in a real browser or WASM runtime).
-- Start the matrix with one algorithm: kNN (or the first algorithm from Phase 2) across Python, TypeScript, C++ and Rust. Grow it by decision.
+- Start the matrix with one algorithm: kNN (or the first algorithm from Phase 2) across Python, TypeScript, C++, and Rust (`src/data-scratch-rust-library`). Grow it by decision.
+- The Rust crate is one execution-layer engine in the matrix, next to TypeScript and C++. Its browser output is WebAssembly. It has no server role, so no REST entry.
+- Naming: the folder is `src/data-scratch-rust-library`, the same pattern as `src/data-scratch-node-library` and `src/data-scratch-cpp-library`. The Cargo package name is `data-scratch-rust-library` and the Rust library name is `data_scratch_rust_library`. It is a normal library crate, not a uv workspace member (it is not Python).
 
 ### WASM use rule
 
@@ -291,7 +293,7 @@ All added chapters come after these three are polished and published. The earlie
 - **Establish the C++ baseline first.** `src/data-scratch-cpp-library` has failing tests and a segfault recorded in `TEST_SUMMARY.md`. Record current results, then fix failures before parity work. This blocks Milestone B.
 - R19: fix C++ README/TEST_SUMMARY claims (C++11 -> C++20; real module status; remove "production-ready").
 - R20: fix CMake (explicit source lists, target flags, remove disabled module noise, fix coverage guard).
-- New: create the Rust algorithm crate with native tests, contract tests and WASM build.
+- New (D-1): create `src/data-scratch-rust-library` with native tests (`cargo test`), contract tests and a WASM build (`wasm-pack`). It builds natively and for the browser.
 - R21: align Node README exports with real modules; one TypeScript version.
 - R22: fix or remove Node Makefile fake targets; add a real `build:web` target.
 - R24: remove stale submodule entries; keep the shared OpenAPI spec copies in sync only while the generated servers still exist (Phase 5 deletes them).
@@ -308,7 +310,7 @@ All added chapters come after these three are polished and published. The earlie
 
 ### Keep working meanwhile
 
-The TS and C++ libraries keep their existing builds during the move. Build the Rust crate from scratch in parallel. Generated server code and deployment assets stay untouched until Phase 5.
+The TS and C++ libraries keep their existing builds during the move. Build `src/data-scratch-rust-library` from scratch in parallel. `src/rest-scratch-rust` and the other generated server code stay untouched until Phase 5.
 
 ---
 
@@ -318,17 +320,16 @@ This section covers both HTTP servers and messaging services. "Optional local to
 
 ### Long-lived servers and services to deprecate (full paths)
 
-All five are deprecated. Each ends with no deploy path.
+All six are deprecated. Each ends with no deploy path.
 
 | Service | Full path | Kind | Status |
 | --- | --- | --- | --- |
+| Rust REST server (generated) | `C:\Users\toman\repos\wilsonify\base-python-data-science\src\rest-scratch-rust` | REST server (generated from OpenAPI) | Deprecate (D-1) |
 | Node Express REST server | `C:\Users\toman\repos\wilsonify\base-python-data-science\src\rest-scratch-node-express` | REST server | Deprecate |
 | Pistache C++ REST server | `C:\Users\toman\repos\wilsonify\base-python-data-science\src\rest-scratch-pistache` | REST server | Deprecate |
 | Flask REST server | `C:\Users\toman\repos\wilsonify\base-python-data-science\src\rest-scratch-flask` | REST server | Deprecate |
 | MQTT strategy service | `C:\Users\toman\repos\wilsonify\base-python-data-science\src\data-scratch-mqtt` | Messaging service | Deprecate |
 | AMQP strategy service | `C:\Users\toman\repos\wilsonify\base-python-data-science\src\data-scratch-amqp` | Messaging service | Deprecate |
-
-Also deprecated in this plan: the generated Rust REST server at `src/rest-scratch-rust` (see decision D-1).
 
 ### Candidate for deprecation: TypeScript client
 
@@ -343,10 +344,12 @@ Also deprecated in this plan: the generated Rust REST server at `src/rest-scratc
 
 1. **Rust REST server (generated): retire first.**
    - Path: `C:\Users\toman\repos\wilsonify\base-python-data-science\src\rest-scratch-rust`.
-   - It has no maintained source, only generator scripts and deployment assets.
-   - Replacement: the Rust algorithm crate (WASM) and browser demos.
-   - Delete the OpenAPI server and its Dockerfiles/makefile.
-   - This also resolves D-1.
+   - It has no maintained source, only generator scripts and deployment assets. Rust compiles to WebAssembly, like Python and C++.
+   - Why it goes: the Rust code belongs in a library that builds for the browser, not in a generated server.
+   - Replacement for algorithm behaviour: `src/data-scratch-rust-library` (native crate and WASM build) and the static browser demos.
+   - No replacement server is needed. The REST API use case ends. If a caller still needs a Rust HTTP endpoint, start a local process that calls the crate; do not deploy a server.
+   - Check first that no documented example calls this server over HTTP. Move any useful case to a contract test.
+   - Delete the OpenAPI server, its Dockerfiles and its makefile.
 
 2. **Node Express REST server + Helm chart: retire second.**
    - Path: `C:\Users\toman\repos\wilsonify\base-python-data-science\src\rest-scratch-node-express`.
@@ -384,7 +387,7 @@ Also deprecated in this plan: the generated Rust REST server at `src/rest-scratc
 
 - Milestone E: legacy services can be retired without breaking documented functionality.
 - No workflow deploys a server. No Helm chart, no broker service, no service image.
-- Each of the five paths is gone or marked legacy with no deploy path.
+- Each of the six paths is gone or marked legacy with no deploy path.
 - Repo-wide search finds no references to deleted folders in README links, CI or docs.
 - Static demos, libraries, and port tests still pass after each deletion.
 
@@ -402,7 +405,7 @@ Quick wins first. Each phase leaves the repo usable. No time estimates.
 
 - Create `docs/ARCHITECTURE.md` (three layers, dependencies, supported algorithms, build outputs, deployment model).
 - Create `contracts/` skeleton and `contracts/v1/` schema rules (no vectors yet).
-- Baseline tests: record current results for Python, Node, C++, Rust (none yet), and C++ failures/segfault from `TEST_SUMMARY.md`.
+- Baseline tests: record current results for Python, Node, C++, and the C++ failures/segfault from `TEST_SUMMARY.md`. Rust has no library crate yet (`src/rest-scratch-rust` is a deprecated generated server), so the baseline is "none".
 - **Security review of `.env.enc`** before any changes: check for credentials, whether they are active, document the encryption, and decide delete or keep. Never print decrypted contents in CI logs.
 - Quick doc fixes:
   - R4 docs half: README/AGENTS.md commands (correct on Windows).
@@ -440,7 +443,7 @@ Quick wins first. Each phase leaves the repo usable. No time estimates.
 ### Phase 3 — Port correctness, native tests, WASM builds
 
 - C++ baseline and fixes first (R19 remainder, R20). Fix the failing tests and segfault.
-- New Rust algorithm crate (D-1) with native tests, contract tests, WASM build.
+- Create `src/data-scratch-rust-library` (D-1): the Rust execution-layer port. It builds natively and to WASM. Add native tests, contract tests and WASM build.
 - Node browser build and Makefile fixes (R21 remainder, R22).
 - Capability matrix; parity CI for supported pairs only.
 - Browser-runtime tests for WASM builds.
@@ -461,7 +464,7 @@ Quick wins first. Each phase leaves the repo usable. No time estimates.
 ### Phase 5 — Service and Server Retirement
 
 - Decide `rest-client-ts-node` (D-9).
-- Retire in order: Rust REST server -> Node Express + Helm -> AMQP + MQTT -> Pistache -> Flask.
+- Retire in order: `src/rest-scratch-rust` -> Node Express + Helm -> AMQP + MQTT -> Pistache -> Flask.
 - Delete service Dockerfiles, Makefiles, Helm chart, OpenAPI generators, dynamic strategy shared code (R14, R15, R18), stale submodule entries (R24 part 2), and retire root Dockerfile publishing unless a consumer remains (D-3).
 - Mark spec sections 7-8 deprecated.
 - **Milestone E:** legacy services can be retired without breaking documented functionality.
@@ -478,7 +481,7 @@ Separate jobs, one per concern. Pin uv, Python 3.12, Node, Rust and Emscripten v
 | **Python** | `uv sync --frozen`, `uv run ruff check .`, `uv run pytest` with coverage. Coverage kept per language. Test Python 3.12 (pinned) and 3.13. |
 | **TypeScript** | `npm ci`, `npm test`, browser build. Coverage from Jest. Upload browser build artifact. |
 | **C++** | `cmake` configure/build, `ctest`, sanitizers (ASan/UBSan). Establish baseline first; failures block parity. |
-| **Rust** | `cargo test`, WASM build (`wasm-pack`/`cargo build --target wasm32-unknown-unknown`). |
+| **Rust** | In `src/data-scratch-rust-library`: `cargo test` for the native crate, WASM build (`wasm-pack` / `cargo build --target wasm32-unknown-unknown`). |
 | **Contracts** | Cross-language parity only for capability-matrix pairs, with per-algorithm tolerances. |
 | **Browser** | Playwright smoke: pages load from static files under the real GitHub Pages base path; a known input gives a known result. |
 | **Deployment** | Check static artifact contains all needed files; enforce WASM/Pyodide size budgets; deploy to GitHub Pages. Upload build artifacts. |
@@ -497,7 +500,7 @@ Release / clean-install checks:
 
 | ID | Decision | Recommendation |
 | --- | --- | --- |
-| D-1 | Rust library | Create a **separate algorithm crate**. Treat `rest-scratch-rust` as a generated server to retire. |
+| D-1 | Rust library | **Decided by Thomas.** Create the new Rust library crate `src/data-scratch-rust-library`. It builds natively and to WebAssembly for the browser. Retire `src/rest-scratch-rust` as a generated server. Rationale: Rust can compile to WebAssembly just like Python and C++. |
 | D-2 | Flask | Retire after browser parity is proven. Optional local-only tool only if Thomas wants it. |
 | D-3 | Docker publishing | Retire publishing unless a real consumer remains. |
 | D-4 | Hosting | GitHub Pages first. Test the real base path. |
@@ -507,18 +510,21 @@ Release / clean-install checks:
 | D-8 | Emscripten / wasm-pack install | CI-first install; local install optional. Pin versions. |
 | D-9 | `rest-client-ts-node` | Retire unless independently useful. Check tests/callers first. |
 
+### Decided
+
+- **D-1 (Phase 3 and Phase 5): decided by Thomas.** Create `src/data-scratch-rust-library` as the new Rust library crate. It builds natively and to WebAssembly for the browser. Retire `src/rest-scratch-rust`. His reason: Rust can compile to WebAssembly just like Python and C++. No Rust source crate exists today (`src/rest-scratch-rust` has no `Cargo.toml`).
+
 ### Decisions that need Thomas before the dependent phase
 
-1. **D-1 (Phase 3):** confirm a new Rust algorithm crate (for example `src/data-scratch-rust`) and retire `src/rest-scratch-rust` as generated-only. Today it has no `Cargo.toml`.
-2. **D-2 (Phase 5):** keep Flask as an optional local-only tool, or delete it entirely?
-3. **D-3 (Phase 5):** is there any real consumer for the `dsl` container image? If not, drop publishing.
-4. **D-4 (Phase 4):** GitHub Pages under `/base-python-data-science`, or a custom domain?
-5. **D-5 (Phase 4):** confirm lazy-loaded Pyodide reference mode is worth the bundle size, or show precomputed reference values instead.
-6. **D-6 / D-7:** per-algorithm tolerances and the initial capability matrix. Which algorithm goes first? (Recommend kNN.)
-7. **D-9 (Phase 5):** keep or retire `rest-client-ts-node`.
-8. **Data provenance:** confirm small samples of the spam corpus and `The_Bible.txt` can ship in the repo and browser pages.
-9. **D-8 local tooling:** approve installing Emscripten and `wasm-pack` on this Windows machine, or keep those builds CI-only?
-10. **`.env.enc`:** after the security review, delete it or document how it is decrypted and who needs it.
+1. **D-2 (Phase 5):** keep Flask as an optional local-only tool, or delete it entirely?
+2. **D-3 (Phase 5):** is there any real consumer for the `dsl` container image? If not, drop publishing.
+3. **D-4 (Phase 4):** GitHub Pages under `/base-python-data-science`, or a custom domain?
+4. **D-5 (Phase 4):** confirm lazy-loaded Pyodide reference mode is worth the bundle size, or show precomputed reference values instead.
+5. **D-6 / D-7:** per-algorithm tolerances and the initial capability matrix. Which algorithm goes first? (Recommend kNN.)
+6. **D-9 (Phase 5):** keep or retire `rest-client-ts-node`.
+7. **Data provenance:** confirm small samples of the spam corpus and `The_Bible.txt` can ship in the repo and browser pages.
+8. **D-8 local tooling:** approve installing Emscripten and `wasm-pack` on this Windows machine, or keep those builds CI-only?
+9. **`.env.enc`:** after the security review, delete it or document how it is decrypted and who needs it.
 
 ### Detail tasks (traceability to R1-R25)
 
@@ -549,6 +555,7 @@ Release / clean-install checks:
 | R23 | Flask README/packaging | 0, 5 |
 | R24 | submodules/OpenAPI sync | 0, 3, 5 |
 | R25 | test data fixtures/provenance | 2 |
+| D-1 | new Rust crate `src/data-scratch-rust-library` (native + WASM); retire `src/rest-scratch-rust` | 0, 3, 5 |
 
 ### Known unknowns from review
 
