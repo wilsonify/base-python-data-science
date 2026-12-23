@@ -11,20 +11,12 @@
 static std::random_device rd;
 static std::mt19937 gen(rd());
 
-// Error function and normal distribution
-double erf(double x) {
-    const double a1 = 0.254829592;
-    const double a2 = -0.284496736;
-    const double a3 = 1.421413741;
-    const double a4 = -1.453152027;
-    const double a5 = 1.061405429;
-    const double p = 0.3275911;
-    const double sign = (x < 0) ? -1.0 : 1.0;
-    x = std::abs(x);
-    double t = 1.0 / (1.0 + p * x);
-    double y = 1.0 - (((((a5 * t + a4) * t) + a3) * t + a2) * t + a1) * t * std::exp(-x * x);
-    return sign * y;
-}
+#include <stdexcept>
+
+// Error function and normal distribution.
+// Note: the library no longer defines its own global erf(). That definition
+// recursed through std::erf (libstdc++ imports ::erf into namespace std).
+// math.erf from the C++ standard library is used instead (double erf(double)).
 
 double uniform_pdf(double x, double a, double b) {
     return (a <= x && x < b) ? 1.0 / (b - a) : 0.0;
@@ -45,16 +37,26 @@ double uniform_cdf(double x, double a, double b) {
 }
 
 double normal_pdf(double x, double mu, double sigma) {
+    if (sigma == 0.0) {
+        throw std::invalid_argument("normal_pdf: sigma must not be zero");
+    }
     double sqrt_two_pi = std::sqrt(2.0 * M_PI);
     return std::exp(-std::pow(x - mu, 2.0) / 2.0 / std::pow(sigma, 2.0)) / (sqrt_two_pi * sigma);
 }
 
 double normal_cdf(double x, double mu, double sigma) {
-    return (1.0 + erf((x - mu) / std::sqrt(2.0) / sigma)) / 2.0;
+    if (sigma == 0.0) {
+        throw std::invalid_argument("normal_cdf: sigma must not be zero");
+    }
+    return (1.0 + std::erf((x - mu) / std::sqrt(2.0) / sigma)) / 2.0;
 }
 
-double inverse_normal_cdf(double p, [[maybe_unused]] double mu, [[maybe_unused]] double sigma, double tolerance) {
+double inverse_normal_cdf(double p, double mu, double sigma, double tolerance) {
     /* find approximate inverse using binary search */
+    // if not standard, compute standard and rescale (same as the Python reference)
+    if (mu != 0.0 || sigma != 1.0) {
+        return mu + sigma * inverse_normal_cdf(p, 0.0, 1.0, tolerance);
+    }
     double low_z = -10.0;
     double hi_z = 10.0;
     double mid_z = (low_z + hi_z) / 2.0;

@@ -161,3 +161,7 @@ node_modules/
 *.dec*
 
 *coverage*
+# Port build outputs
+src/data-scratch-rust-library/pkg/
+src/data-scratch-cpp-library/wasm/dist/
+site/dist/

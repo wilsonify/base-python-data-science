@@ -21,11 +21,24 @@ from dsl.c25_mapreduce import e01_mapreduce
 
 current_dir = abspath(dirname(__file__))
 
-data_dir = abspath(f"{current_dir}/../../../data")
+data_dir = abspath(f"{current_dir}/data")
 
 
 def test_smoke():
-    logging.info("is anything on fire")
+    """Smoke test: the public reference API works end to end."""
+    import math
+
+    import dsl
+
+    assert dsl.vector_add([1, 2], [3, 4]) == [4, 6]
+    assert dsl.dot([1, 2, 3], [4, 5, 6]) == 32
+    assert math.isclose(dsl.mean([1, 2, 3, 4]), 2.5)
+    assert dsl.median([3, 1, 2]) == 2.0
+    assert dsl.quantile([1, 2, 3, 4, 5], 1.0) == 5
+    assert dsl.mode([1, 2, 2, 3]) == [2]
+    points = [([1, 1], "A"), ([5, 5], "B")]
+    assert dsl.knn_classify(1, points, [1.2, 1.1]) == "A"
+    logging.info("smoke test ok")
 
 
 def test_databases():

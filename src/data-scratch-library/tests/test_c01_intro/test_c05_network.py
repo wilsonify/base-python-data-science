@@ -9,7 +9,7 @@ from dsl.c01_intro import User, Friendship, Interest, Network
 from dsl.c01_intro.c04_salary_from_tenure import SalaryTenure
 
 FIXTURE_DIR = Path(__file__).parent
-DATA_DIR = Path(abspath(f"{dirname(__file__)}/../../../../data"))
+DATA_DIR = Path(abspath(f"{dirname(__file__)}/../data"))
 
 
 def network01():

@@ -20,7 +20,7 @@ def test_main():
         "root":{"handlers": ["console"], "level": logging.DEBUG},
     })
 
-    user_data = UserData.from_json(abspath(f"{dirname(__file__)}/../../../../data/user_minutes_and_friends.json"))
+    user_data = UserData.from_json(abspath(f"{dirname(__file__)}/../data/user_minutes_and_friends.json"))
     num_points = len(user_data.num_friends)  # 204
 
     largest_value = max(user_data.num_friends)  # 100

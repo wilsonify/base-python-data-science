@@ -40,7 +40,7 @@ Top-level directories:
 | `src/` | All implementation modules and services |
 | `docs/` | Documentation site content and posts |
 | `.github/workflows/` | CI/CD workflows |
-| `data/` | Input/reference data files |
+| `src/data-scratch-library/tests/data/` | Input/reference data files (source and licence in `PROVENANCE.md`) |
 
 Key modules inside `src/`:
 

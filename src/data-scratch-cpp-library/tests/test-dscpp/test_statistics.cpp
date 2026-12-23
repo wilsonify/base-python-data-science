@@ -40,7 +40,7 @@ TEST_F(StatisticsTest, Bucketize) {
     EXPECT_DOUBLE_EQ(bucketize(2.9, 1.0), 2.0);
     EXPECT_DOUBLE_EQ(bucketize(3.0, 1.0), 3.0);
     EXPECT_DOUBLE_EQ(bucketize(-1.5, 1.0), -2.0);
-    EXPECT_DOUBLE_EQ(bucketize(0.5, 0.5), 0.0);
+    EXPECT_DOUBLE_EQ(bucketize(0.5, 0.5), 0.5);  // floor(0.5 / 0.5) * 0.5 = 0.5 (same as Python)
 }
 
 TEST_F(StatisticsTest, Counter) {
@@ -92,8 +92,8 @@ TEST_F(StatisticsTest, Mean) {
 }
 
 TEST_F(StatisticsTest, MeanEmpty) {
-    double result = mean(empty_data);
-    EXPECT_TRUE(std::isnan(result));
+    // Python reference raises ValueError for empty input.
+    EXPECT_THROW(mean(empty_data), std::invalid_argument);
 }
 
 TEST_F(StatisticsTest, MedianOdd) {
@@ -107,8 +107,8 @@ TEST_F(StatisticsTest, MedianEven) {
 }
 
 TEST_F(StatisticsTest, MedianEmpty) {
-    double result = median(empty_data);
-    EXPECT_TRUE(std::isnan(result));
+    // Python reference raises ValueError for empty input.
+    EXPECT_THROW(median(empty_data), std::invalid_argument);
 }
 
 TEST_F(StatisticsTest, MedianNegative) {
@@ -128,8 +128,10 @@ TEST_F(StatisticsTest, Quantile) {
 }
 
 TEST_F(StatisticsTest, QuantileEmpty) {
-    double result = quantile(empty_data, 0.5);
-    EXPECT_TRUE(std::isnan(result));
+    // Python reference raises ValueError for empty input or p outside [0, 1].
+    EXPECT_THROW(quantile(empty_data, 0.5), std::invalid_argument);
+    EXPECT_THROW(quantile(simple_data, -0.1), std::invalid_argument);
+    EXPECT_THROW(quantile(simple_data, 1.1), std::invalid_argument);
 }
 
 TEST_F(StatisticsTest, Mode) {
@@ -144,8 +146,16 @@ TEST_F(StatisticsTest, Mode) {
 }
 
 TEST_F(StatisticsTest, ModeEmpty) {
-    auto result = mode(empty_data);
-    EXPECT_TRUE(result.empty());
+    // Python reference raises ValueError for empty input.
+    EXPECT_THROW(mode(empty_data), std::invalid_argument);
+}
+
+TEST_F(StatisticsTest, ModeFirstSeenOrder) {
+    // Same as the Python reference: all modes, in first-seen input order.
+    auto result = mode({2.0, 2.0, 1.0, 1.0, 3.0});
+    ASSERT_EQ(result.size(), 2);
+    EXPECT_DOUBLE_EQ(result[0], 2.0);
+    EXPECT_DOUBLE_EQ(result[1], 1.0);
 }
 
 TEST_F(StatisticsTest, DataRange) {

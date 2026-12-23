@@ -13,7 +13,7 @@ from dsl.c05_statistics.e0501_central_tendancy import mean, median, quantile, mo
 
 
 def main():
-    user_data = UserData.from_json(abspath(f"{dirname(__file__)}/../../../../data/user_minutes_and_friends.json"))
+    user_data = UserData.from_json(abspath(f"{dirname(__file__)}/../../tests/data/user_minutes_and_friends.json"))
     num_points = len(user_data.num_friends)  # 204
 
     largest_value = max(user_data.num_friends)  # 100

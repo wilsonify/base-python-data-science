@@ -114,6 +114,48 @@ jobs:
       - name: Run tests (includes contracts/v1 parity)
         run: npm test
 
+      - name: Build browser bundle
+        run: npm run build:web
+
+  test_cpp:
+    name: C++ tests and WASM build
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: src/data-scratch-cpp-library
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Configure
+        run: cmake -S tests -B tests/build -DCMAKE_BUILD_TYPE=Release
+
+      - name: Build
+        run: cmake --build tests/build -j 4
+
+      - name: Run tests (includes contracts/v1 parity)
+        run: ctest --test-dir tests/build --output-on-failure
+
+      - name: Set up Emscripten 3.1.74
+        uses: mymindstorm/setup-emsdk@v14
+        with:
+          version: 3.1.74
+
+      - name: Build C++ WASM module
+        run: |
+          mkdir -p wasm/dist
+          em++ -O2 -std=c++20 -fexceptions -I dscpp \
+            dscpp/c04_linear_algebra/linear_algebra.cpp \
+            dscpp/c05_statistics/stats.cpp \
+            dscpp/c06_probability/probability.cpp \
+            dscpp/c11_machine_learning/machine_learning.cpp \
+            dscpp/c12_k_nearest_neighbors/nearest_neighbors.cpp \
+            wasm/exports.cpp \
+            -lembind -sMODULARIZE=1 -sEXPORT_ES6=1 -sEXPORT_NAME=createDscppModule \
+            -sALLOW_MEMORY_GROWTH=1 -sDISABLE_EXCEPTION_CATCHING=0 -o wasm/dist/dscpp.js
+
   test_rust:
     name: Rust tests and WASM build
     runs-on: ubuntu-latest
@@ -142,6 +184,11 @@ jobs:
 
       - name: Build WASM package
         run: wasm-pack build --target web --release
+
+      - name: Copy WASM package into site assets
+        run: |
+          mkdir -p ../../site/assets/wasm/rust
+          cp -r pkg/* ../../site/assets/wasm/rust/
 
   build_image:
     name: Build and Validate Docker Image

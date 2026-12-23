@@ -248,11 +248,12 @@ dscpp/
 - `findOptimalK(data, max_k, folds)` - Find optimal k value
 
 ### Probability
-- `normal_pdf(x, mu, sigma)` - Normal distribution PDF
-- `normal_cdf(x, mu, sigma)` - Normal distribution CDF
-- `inverse_normal_cdf(p, mu, sigma)` - Inverse normal CDF
+- `normal_pdf(x, mu, sigma)` - Normal distribution PDF (throws if `sigma == 0`)
+- `normal_cdf(x, mu, sigma)` - Normal distribution CDF (uses `std::erf`; throws if `sigma == 0`)
+- `inverse_normal_cdf(p, mu, sigma)` - Inverse normal CDF (supports non-standard `mu`, `sigma`)
 - `random_normal()` - Sample from standard normal
 - `binomial(p, n)` - Binomial distribution sample
+- `erf(x)` - Standard `erf` from `<cmath>` (the library does not define its own)
 
 ## Performance
 
@@ -276,7 +277,20 @@ MIT License - see LICENSE file for details.
 
 ## Status
 
-The C++ library is an early port. The five modules in `CMakeLists.txt` (linear algebra, statistics, probability, machine learning utilities, k-nearest neighbors) compile on Linux. `tests/TEST_SUMMARY.md` records known failures and a segmentation fault that are not fixed yet. It is not production-ready.
+The C++ library is an early port. The five modules in `CMakeLists.txt` (linear algebra, statistics, probability, machine learning utilities, k-nearest neighbors) compile and pass all 153 tests on Linux (g++ 13.3): 151 unit tests plus 2 shared contract tests for `contracts/v1` (8 algorithms and a commutativity property). Windows MSVC is not verified. It is not production-ready.
+
+## Tests
+
+```bash
+cd tests
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Debug
+cmake --build build -j 4
+cd build
+ctest --output-on-failure
+```
+
+See `tests/TEST_SUMMARY.md` for the current results and the Python-reference rules
+(empty input and length mismatch throw `std::invalid_argument`).
 
 ## Roadmap
 

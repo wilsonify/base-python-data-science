@@ -72,5 +72,5 @@ if __name__ == "__main__":
             "root": {"handlers": ["console"], "level": logging.DEBUG},
         }
     )
-    repo_root = Path(__file__).resolve().parents[4]
-    main(str(repo_root / "data" / "spam" / "*"))
+    tests_dir = Path(__file__).resolve().parents[2] / "tests"
+    main(str(tests_dir / "data" / "spam" / "*"))

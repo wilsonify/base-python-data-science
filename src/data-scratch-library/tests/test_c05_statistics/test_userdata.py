@@ -7,7 +7,7 @@ import pytest
 from dsl.c05_statistics.c01_userdata import UserData
 
 FIXTURE_DIR = Path(__file__).parent
-DATA_DIR = Path(abspath(FIXTURE_DIR / ".." / ".." / ".." / ".." / "data"))
+DATA_DIR = Path(abspath(FIXTURE_DIR / ".." / "data"))
 
 
 @pytest.fixture(name="ud01")

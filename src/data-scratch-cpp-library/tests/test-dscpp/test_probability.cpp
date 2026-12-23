@@ -90,7 +90,8 @@ TEST_F(ProbabilityTest, NormalPDF) {
     
     // Custom normal N(2,3)
     EXPECT_NEAR(normal_pdf(2.0, 2.0, 3.0), 0.13298076, 1e-8);  // 1/(3*sqrt(2π))
-    EXPECT_NEAR(normal_pdf(5.0, 2.0, 3.0), 0.10648267, 1e-8);
+    // exp(-(5-2)^2/(2*3^2)) / (sqrt(2*pi)*3) = 0.0806569... (same as Python reference)
+    EXPECT_NEAR(normal_pdf(5.0, 2.0, 3.0), 0.08065690817304778, 1e-8);
     
     // Symmetry
     EXPECT_NEAR(normal_pdf(1.0, 0.0, 1.0), normal_pdf(-1.0, 0.0, 1.0), 1e-10);
@@ -236,16 +237,18 @@ TEST_F(ProbabilityTest, Binomial) {
 
 // Edge cases and special values
 TEST_F(ProbabilityTest, HandlesZeroVariance) {
-    // Normal distribution with zero variance
-    EXPECT_NEAR(normal_pdf(5.0, 5.0, 0.0), std::numeric_limits<double>::infinity(), 1e-10);
-    EXPECT_NEAR(normal_cdf(4.0, 5.0, 0.0), 0.0, 1e-10);
-    EXPECT_NEAR(normal_cdf(5.0, 5.0, 0.0), 0.5, 1e-10);
-    EXPECT_NEAR(normal_cdf(6.0, 5.0, 0.0), 1.0, 1e-10);
+    // The Python reference divides by sigma and raises for sigma = 0.
+    // The C++ port throws std::invalid_argument instead of returning NaN.
+    EXPECT_THROW(normal_pdf(5.0, 5.0, 0.0), std::invalid_argument);
+    EXPECT_THROW(normal_cdf(4.0, 5.0, 0.0), std::invalid_argument);
+    EXPECT_THROW(normal_cdf(5.0, 5.0, 0.0), std::invalid_argument);
+    EXPECT_THROW(normal_cdf(6.0, 5.0, 0.0), std::invalid_argument);
 }
 
 TEST_F(ProbabilityTest, HandlesNegativeParameters) {
-    // Standard deviation should be positive
-    EXPECT_DOUBLE_EQ(normal_pdf(0.0, 0.0, -1.0), normal_pdf(0.0, 0.0, 1.0));
+    // Same as the Python reference: sigma is squared in the exponent, so a
+    // negative sigma flips the sign of the PDF. The CDF at x == mu is 0.5.
+    EXPECT_DOUBLE_EQ(normal_pdf(0.0, 0.0, -1.0), -normal_pdf(0.0, 0.0, 1.0));
     EXPECT_DOUBLE_EQ(normal_cdf(0.0, 0.0, -1.0), normal_cdf(0.0, 0.0, 1.0));
     
     // Uniform distribution should handle negative ranges

@@ -292,7 +292,7 @@ def main4():
     """Main function for PCA analysis."""
     logging.info("Performing PCA...")
 
-    data_path = abspath(f"{dirname(__file__)}/../../../../data/x_matrix.json")
+    data_path = abspath(f"{dirname(__file__)}/../../tests/data/x_matrix.json")
 
     with open(data_path, "r") as f:
         x_matrix_list = json.load(f)
@@ -315,7 +315,7 @@ if __name__ == "__main__":
     })
 
     current_dir = abspath(dirname(__file__))
-    data_dir = os.path.join(current_dir, "../../../../data")
+    data_dir = os.path.join(current_dir, "../../tests/data")
 
     main1(path_to_csv_data=os.path.join(data_dir, "comma_delimited_stock_prices.csv"))
     main2(path_to_stocks=os.path.join(data_dir, "stocks.txt"))

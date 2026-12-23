@@ -26,7 +26,29 @@
 
 ---
 
+## Document Status and Compliance
+
+This specification describes both the current state and the target state.
+Each section carries a **Status** line. Where this document and the code disagree,
+the code and `docs/adoption-plan.md` win unless Thomas decides otherwise.
+
+| Area | Spec section | Current state | Evidence / gap |
+| --- | --- | --- | --- |
+| Reference library | 3 | Implemented in Python `dsl` | `src/data-scratch-library/dsl`, contract tests in `tests/test_contracts.py` |
+| Contracts | 3, 9 | `contracts/v1/` for 8 algorithms | `contracts/v1/vectors/` |
+| Dependencies | 4 | uv workspace, one `uv.lock` | `pyproject.toml`, `uv.lock` |
+| Build | 5 | uv for Python; CMake for C++; cargo for Rust; npm for TS | `docs/ARCHITECTURE.md` |
+| Tests | 6 | Python, plots, TypeScript, C++, Rust pass locally | CI jobs in `.github/workflows/ci-cd.yaml` |
+| REST servers | 7 | Deprecated, retired in Phase 5 | `docs/adoption-plan.md` Section 5 |
+| Messaging services | 8 | Deprecated, retired in Phase 5 | `docs/adoption-plan.md` Section 5 |
+| Ports | 9 | Python, TypeScript, C++, Rust for 8 contract algorithms | `contracts/v1/capability-matrix.json` |
+| Browser demos | 9 | Planned (Phase 4): kNN, Gradient Descent, Neural Networks | `docs/adoption-plan.md` Phase 4 |
+
+---
+
 ## 1. Introduction
+
+**Status:** Current
 
 ### 1.1 Purpose
 
@@ -82,6 +104,8 @@ All implementations across all languages and transport layers SHALL adhere to:
 ---
 
 ## 2. Repository Architecture
+
+**Status:** Target: see `docs/ARCHITECTURE.md`. Long-lived servers are deprecated.
 
 ### 2.1 Folder Responsibilities
 
@@ -230,6 +254,8 @@ for equivalent failure conditions.
 ---
 
 ## 3. Core Library Specification
+
+**Status:** Current for the Python reference (`dsl`). Edge cases are fixed by `contracts/v1/`.
 
 The core library is organized into modules corresponding to chapters of study.
 Each module SHALL satisfy the contracts defined below.
@@ -600,6 +626,8 @@ The following contracts apply to ALL core library modules:
 
 ## 4. Dependency Policy
 
+**Status:** Current: uv workspace, one `uv.lock`; extras isolated.
+
 ### 4.1 Core Library Dependencies
 
 | Rule | Description |
@@ -636,6 +664,8 @@ The following contracts apply to ALL core library modules:
 ---
 
 ## 5. Build & Installation Specification
+
+**Status:** Current for the uv workspace. Legacy packaging notes are historical.
 
 ### 5.1 Installation Behavior
 
@@ -717,6 +747,8 @@ from dsl.c05_statistics import mean, standard_deviation, correlation
 
 ## 6. Testing Specification
 
+**Status:** Current: pytest with a coverage floor (84% at time of writing); `contracts/v1/` tests for Python and ports.
+
 ### 6.1 General Principles
 
 | Rule | Description |
@@ -754,7 +786,7 @@ Mathematical invariants SHALL be verified via property-based testing:
 #### 6.2.3 Cross-Language Behavioral Equivalence Tests
 
 - A shared set of **test vectors** SHALL be maintained in a language-agnostic
-  serialization format in the repository root `data/` directory.
+  serialization format in `src/data-scratch-library/tests/data/`.
 - Each test vector SHALL specify: function name, input values, expected output
   values, and floating-point tolerance.
 - Every language port SHALL execute all shared test vectors and verify output
@@ -812,6 +844,8 @@ tests/
 ---
 
 ## 7. REST API Specification
+
+**Status:** Deprecated: servers retire in Phase 5 of `docs/adoption-plan.md`.
 
 ### 7.1 Endpoint Naming Conventions
 
@@ -936,6 +970,8 @@ All error responses SHALL use the following structure:
 
 ## 8. Messaging Consumer Specification
 
+**Status:** Deprecated: MQTT and AMQP services retire in Phase 5.
+
 ### 8.1 Architecture Overview
 
 ```txt
@@ -1036,6 +1072,8 @@ All error responses SHALL use the following structure:
 
 ## 9. Cross-Language Port Specification
 
+**Status:** Target: Python, TypeScript, C++, Rust in `contracts/v1/capability-matrix.json`.
+
 ### 9.1 Behavioral Equivalence Requirements
 
 Each language port SHALL implement the full public API defined in §3 for the
@@ -1132,6 +1170,8 @@ The following table defines which modules each port category SHALL implement:
 
 ## 10. Coding Standards
 
+**Status:** Current.
+
 ### 10.1 Style Consistency
 
 | Rule | Description |
@@ -1187,6 +1227,8 @@ The following patterns are PROHIBITED in all core library code:
 
 ## 11. CI/CD Requirements
 
+**Status:** Target: see the CI jobs in `docs/adoption-plan.md` Section 7.
+
 ### 11.1 Multi-Language Test Matrix
 
 The CI pipeline SHALL execute the following matrix on every commit to a
@@ -1236,6 +1278,8 @@ protected branch and on every pull/merge request:
 ---
 
 ## 12. Non-Functional Requirements
+
+**Status:** Current.
 
 ### 12.1 Determinism
 
@@ -1295,6 +1339,8 @@ SHALL be preferred with the optimization documented as a comment.
 ---
 
 ## 13. Roadmap
+
+**Status:** Target: superseded by `docs/adoption-plan.md`.
 
 ### Phase 1: Core Mathematical Foundation
 
