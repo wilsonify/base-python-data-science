@@ -1,0 +1,146 @@
+# Architecture
+
+Status: Phase 0 deliverable for [`docs/adoption-plan.md`](adoption-plan.md). Plan only. Code is not changed yet.
+Purpose: define the three layers, who has authority, what each layer produces, and how pages are deployed.
+
+---
+
+## 1. Three layers
+
+```
+        Reference layer                 Execution layer                    Presentation layer
+  ┌─────────────────────────┐   ┌──────────────────────────────┐   ┌──────────────────────────────┐
+  │  Python dsl             │   │  TypeScript library          │   │  Static pages (HTML/CSS/JS)  │
+  │  src/data-scratch-      │   │  src/data-scratch-node-      │   │  site/ (built to site/dist)  │
+  │  library                │   │  library                     │   │  - kNN demo                  │
+  │                         │   │                              │   │  - Gradient Descent demo     │
+  │  Source of algorithmic  │   │  C++ library                 │   │  - Neural Networks demo      │
+  │  truth. Textbook maths. │   │  src/data-scratch-cpp-       │   │                              │
+  │                         │   │  library                     │   │  Plain HTML controls         │
+  │                         │   │                              │   │  SVG / Canvas visuals        │
+  │                         │   │  Rust algorithm crate        │   │  Pseudocode + intermediate   │
+  │                         │   │  (new, see D-1)              │   │  calculations                │
+  └───────────┬─────────────┘   └──────────────┬───────────────┘   └──────────────┬───────────────┘
+              │                                │                                  │
+              │ defines behaviour              │ must match reference             │ calls, never defines
+              ▼                                ▼                                  ▼
+        contracts/v1/  ───────────────►  shared contract tests  ◄──────────  browser adapters
+```
+
+### Layer 1: Reference (Python `dsl`)
+
+- **Module:** `src/data-scratch-library`.
+- **Role:** correct algorithms implemented from first principles. Follows the textbook and literature.
+- **Authority:** **defines behaviour.** Every expected result comes from here or from hand-verified maths.
+- **Dependencies:** core is standard library only. Optional extras (`ml` for numpy/matplotlib in `c19_deep_learning`) stay isolated from the baseline install.
+- **Usable from:** Python directly (`uv run python -c "from dsl ..."`). Also via optional Pyodide in the browser (reference mode).
+
+### Layer 2: Execution (ports)
+
+- **Modules:**
+  - TypeScript: `src/data-scratch-node-library`
+  - C++: `src/data-scratch-cpp-library`
+  - Rust: new algorithm crate (decision D-1)
+- **Role:** fast, reusable implementations. Keep each one usable as a normal library from its own language. Browser adapters are thin wrappers.
+- **Authority:** none. Ports match the reference through `contracts/v1/`.
+- **Build outputs:**
+  - TypeScript: ES modules (npm package) and a browser ES module bundle. **TypeScript is not compiled to WASM.**
+  - C++: native shared library plus an Emscripten WASM build with JS bindings.
+  - Rust: native library/crate plus a `wasm-bindgen`/`wasm-pack` build with JS bindings.
+- **Coverage:** defined by an explicit capability matrix. A port is complete only after native tests, shared contract tests and browser-runtime tests pass.
+
+### Layer 3: Presentation (static browser pages)
+
+- **Location:** `site/` (source), `site/dist/` (built static files).
+- **Role:** interactive learning.
+- **Authority:** **never the source of algorithmic truth.** It displays results from the reference or execution layers.
+- **Tech:** plain HTML, CSS and JavaScript first. No UI framework in the first release. SVG and Canvas for visuals.
+- **Rules:**
+  - Simple demos call TypeScript ES modules directly. Do not add WASM without a measurable benefit or a systems lesson.
+  - Show pseudocode and intermediate calculations.
+  - Predefined datasets and reset controls.
+  - Keyboard accessible and responsive.
+  - The same page can run several engines and show a parity badge.
+
+---
+
+## 2. Dependency rules
+
+1. Presentation may depend on Execution (TypeScript bundle, WASM bindings) and, in reference mode only, on the Python reference (Pyodide + `dsl` wheel). It must not contain algorithm logic.
+2. Execution depends only on the language runtime and standard library (plus build tools). Execution does not depend on the reference at runtime. It is checked against `contracts/v1/` at test time.
+3. The Reference does not depend on any port, service or browser code.
+4. The contract (`contracts/v1/`) is data, not code. All layers can read it in tests.
+5. Messaging services and REST servers are legacy. They stay unchanged until Phase 5 and are not part of the target architecture.
+6. **The browser layer must never define algorithmic truth.**
+
+---
+
+## 3. Contracts
+
+- Folder: `contracts/v1/`.
+- Sources of cases:
+  1. Golden vectors — hand-verified from textbook maths.
+  2. Reference-generated vectors — generated by `dsl`, reviewed, committed.
+  3. Property invariants — for example commutativity, probability sums to 1, metric consistency, k-means objective non-increasing.
+- Tolerances are per algorithm. Edge cases are explicit: NaN, infinity, signed zero, empty input, invalid input, dimension mismatch, deterministic seeds, output ordering, JSON conventions.
+- Error cases are part of the contract.
+
+---
+
+## 4. Supported algorithms (initial scope)
+
+First release covers exactly three browser demos:
+
+| Algorithm | Python dsl | TypeScript | C++ | Rust | Browser demo |
+| --- | --- | --- | --- | --- | --- |
+| k-Nearest Neighbors | Reference | Yes | Yes | Target | Yes (first) |
+| Gradient Descent | Reference | Yes | Partial / disabled today | Target | Yes |
+| Neural Networks (forward/backprop) | Reference | Yes | Not yet | Target | Yes |
+
+Other chapters in `dsl` stay as the learning library. They are not required for browser release or for every port. The full capability matrix is maintained in `contracts/v1/` and must match real test coverage.
+
+Current state (baseline, Phase 0 will confirm by running tests):
+- Python `dsl`: broad chapter coverage, with known edge-case gaps (R10, R11).
+- TypeScript: broad coverage.
+- C++: five modules enabled in `CMakeLists.txt`; `TEST_SUMMARY.md` records 6 failing tests and a segfault.
+- Rust: no algorithm source crate yet; `src/rest-scratch-rust` holds a generated REST server only.
+
+---
+
+## 5. Build outputs and deployment model
+
+| Layer | Build command (target) | Output |
+| --- | --- | --- |
+| Python `dsl` | `uv build` | wheel `dsl-*.whl` (used by Pyodide reference mode) |
+| TypeScript | `npm run build:web` | ES module bundle in `dist/` |
+| C++ | CMake + Emscripten toolchain | `dscpp.wasm` + JS loader |
+| Rust | `wasm-pack build --target web` | `.wasm` + JS bindings |
+| Site | static build/copy | `site/dist/` ready to host |
+
+### Deployment modes
+
+1. **Standard mode (default):** every asset is self-hosted in `site/dist/`. No third-party runtime downloads. Works from any static host.
+2. **Reference mode (optional):** lazy-loads the Pyodide runtime and the `dsl` wheel after showing download size and network use. Never loaded by default.
+
+### Hosting
+
+- GitHub Pages first, deployed from CI from `site/dist/`.
+- Test under the real base path (`/base-python-data-science`) or the chosen custom domain.
+- Enforce size budgets for WASM files and the Pyodide bundle in CI.
+
+### Legacy services (to retire)
+
+- `src/rest-scratch-node-express`, `src/rest-scratch-pistache`, `src/rest-scratch-flask`, `src/rest-scratch-rust`: REST servers.
+- `src/data-scratch-mqtt`, `src/data-scratch-amqp`: messaging services.
+- `src/rest-client-ts-node`: client; candidate for retirement.
+- See Section 5 of `docs/adoption-plan.md` for paths, order and replacements.
+
+---
+
+## 6. Dual identity
+
+The repository is both:
+1. A **learning platform**: textbook algorithms in Python, explained chapter by chapter, with interactive browser demos.
+2. A **reusable engineering platform**: installable libraries in Python, TypeScript, C++ and Rust, shared contract vectors, and buildable browser assets.
+
+Do not remove reusable examples or library APIs just to simplify deployment. Browser demos are one way to use the algorithms, not the only way.
