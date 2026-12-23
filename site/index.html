@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Data Science from Scratch — Interactive Demos</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="top">
+    <h1>Data Science from Scratch — Interactive Demos</h1>
+    <span class="spacer"></span>
+    <span class="note">Runs from static files. No external requests.</span>
+  </header>
+
+  <main class="home">
+    <section class="hero">
+      <h2>See the algorithms work.</h2>
+      <p>
+        Each demo shows the mathematics step by step. The Python reference
+        defines correct behaviour. TypeScript, Rust and C++ run the same
+        algorithm for speed. All numbers come from a library, never from the page.
+      </p>
+    </section>
+
+    <nav class="cards" aria-label="Demos">
+      <a class="card" href="demos/knn/index.html">
+        <h3>k-Nearest Neighbors</h3>
+        <p>Place a query point, change k, and watch the decision boundary redraw. Neighbor distances are listed live.</p>
+        <span class="tag">TypeScript · Rust WASM · C++ WASM · Python</span>
+      </a>
+      <a class="card" href="demos/gradient-descent/index.html">
+        <h3>Gradient Descent</h3>
+        <p>Click a start point on a 2D loss surface. Watch each step and see the gradient and loss values.</p>
+        <span class="tag">TypeScript · Python</span>
+      </a>
+      <a class="card" href="demos/neural-networks/index.html">
+        <h3>Neural Networks</h3>
+        <p>Train a small network on XOR. Loss curve, predictions and decision boundary update as it learns.</p>
+        <span class="tag">TypeScript · Python</span>
+      </a>
+    </nav>
+
+    <section class="samples">
+      <h2>Small data samples</h2>
+      <p class="note">
+        Small samples ship with this site for learning. Sources are in
+        <a href="assets/data/PROVENANCE.md">PROVENANCE.md</a>.
+      </p>
+      <ul>
+        <li><a href="assets/data/spam-sample.txt">spam-sample.txt</a> — one email subject from the spam corpus (first 600 bytes).</li>
+        <li><a href="assets/data/bible-sample.txt">bible-sample.txt</a> — the first 1500 bytes of the King James Bible text (public domain).</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    Static build from <code>site/</code>. Python reference mode loads Pyodide and the
+    <code>dsl</code> wheel from this site only, after you choose it.
+  </footer>
+</body>
+</html>

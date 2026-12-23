@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>k-Nearest Neighbors — Demo</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+  <header class="top">
+    <a class="back" href="../../index.html">&larr; All demos</a>
+    <h1>k-Nearest Neighbors</h1>
+    <span class="spacer"></span>
+    <label class="control">Engine
+      <select id="engine" aria-label="Execution engine">
+        <option value="ts">TypeScript</option>
+        <option value="rust">Rust WASM</option>
+        <option value="cpp">C++ WASM</option>
+        <option value="python">Python (Pyodide, local)</option>
+      </select>
+    </label>
+  </header>
+
+  <main>
+    <div class="controls">
+      <label class="control">k <input id="k" type="range" min="1" max="7" value="3"> <output id="kOut">3</output></label>
+      <label class="control">Data set
+        <select id="dataset">
+          <option value="clusters">Two clusters</option>
+          <option value="overlap">Overlapping groups</option>
+        </select>
+      </label>
+      <label class="control"><input id="queryLabel" type="checkbox"> Add a point (as selected label)</label>
+      <label class="control">Label for new points
+        <select id="labelChoice"><option value="A">A</option><option value="B">B</option></select>
+      </label>
+      <button id="reset" class="primary">Reset</button>
+    </div>
+
+    <div class="layout">
+      <section class="panel">
+        <h2>Decision boundary</h2>
+        <div class="canvas-wrap">
+          <canvas id="plot" width="520" height="400" tabindex="0" aria-label="kNN plot. Click or use arrow keys and Enter to place the query point."></canvas>
+        </div>
+        <p class="note">Click the plot to move the query point. Use arrow keys to nudge it.</p>
+      </section>
+
+      <section class="panel">
+        <h2>How it works</h2>
+        <pre class="code"><span class="dim"># kNN classification</span>
+by_distance = sort(labeled_points,
+    key=<span class="hl">distance(point, new_point)</span>)
+neighbors = first <span class="hl">k</span> labels
+return <span class="hl">majority_vote(neighbors)</span>
+<span class="dim"># tie: drop the farthest label, vote again</span></pre>
+        <h2 style="margin-top:1rem">Result</h2>
+        <p>Prediction: <strong id="prediction">—</strong></p>
+        <p>Parity: <span id="parity" class="badge idle">not checked</span></p>
+        <p id="status" class="status" role="status"></p>
+        <table class="data" aria-label="Nearest neighbors">
+          <thead><tr><th>#</th><th>Label</th><th>Distance</th></tr></thead>
+          <tbody id="neighbors"></tbody>
+        </table>
+      </section>
+    </div>
+  </main>
+
+  <footer>Neighbors and distances come from the TypeScript library. The prediction comes from the selected engine.</footer>
+  <script type="module" src="./knn.js"></script>
+</body>
+</html>

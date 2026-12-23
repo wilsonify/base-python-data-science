@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Neural Networks — Demo</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+  <header class="top">
+    <a class="back" href="../../index.html">&larr; All demos</a>
+    <h1>Neural Networks — XOR</h1>
+    <span class="spacer"></span>
+    <label class="control">Engine
+      <select id="engine" aria-label="Execution engine">
+        <option value="ts">TypeScript</option>
+        <option value="python">Python (Pyodide, local)</option>
+      </select>
+    </label>
+  </header>
+
+  <main>
+    <div class="controls">
+      <label class="control">Epochs
+        <select id="epochs">
+          <option value="3000">3000</option>
+          <option value="5000" selected>5000</option>
+          <option value="8000">8000</option>
+        </select>
+      </label>
+      <label class="control">Learning rate (TypeScript) <input id="lr" type="range" min="0.1" max="1" step="0.05" value="0.30"> <output id="lrOut">0.30</output></label>
+      <button id="train" class="primary">Train</button>
+      <button id="reset">Reset</button>
+    </div>
+
+    <div class="layout">
+      <section class="panel">
+        <h2>Loss curve and decision boundary</h2>
+        <div class="canvas-wrap" style="gap:0.8rem; flex-wrap:wrap">
+          <canvas id="lossPlot" width="360" height="240" aria-label="Training loss curve"></canvas>
+          <canvas id="boundaryPlot" width="360" height="300" aria-label="Decision boundary for XOR inputs"></canvas>
+        </div>
+        <p class="note">Left: loss per epoch (log scale). Right: network output for inputs in [0, 1] × [0, 1]. Blue means output &lt; 0.5 (class 0), orange means output ≥ 0.5 (class 1).</p>
+      </section>
+
+      <section class="panel">
+        <h2>How it works</h2>
+        <pre class="code"><span class="dim"># one training step</span>
+outputs = <span class="hl">feed_forward(network, x)</span>
+deltas = output_error * sigmoid'
+update = <span class="hl">backpropagation(network, x, target)</span>
+<span class="dim"># repeat for XOR: 00→0, 01→1, 10→1, 11→0</span></pre>
+        <h2 style="margin-top:1rem">Training result</h2>
+        <p>Parity: <span id="parity" class="badge idle">not trained</span></p>
+        <p id="status" class="status" role="status"></p>
+        <table class="data" aria-label="XOR truth table">
+          <thead><tr><th>Input</th><th>Target</th><th>Network output</th><th>Match</th></tr></thead>
+          <tbody id="xorBody"></tbody>
+        </table>
+        <p id="epochsNote" class="note"></p>
+      </section>
+    </div>
+  </main>
+
+  <footer>The network has 2 inputs, 2 hidden neurons and 1 output, trained with backpropagation. Training runs inside the selected library engine.</footer>
+  <script type="module" src="./demo.js"></script>
+</body>
+</html>
