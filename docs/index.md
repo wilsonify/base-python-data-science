@@ -8,7 +8,7 @@ title: Home
 This repository is both:
 
 1. a **learning platform** for understanding data science fundamentals from first principles
-2. an **engineering platform** with reusable libraries, APIs, messaging services, OpenAPI specs, Docker assets, Helm charts, and CI/CD automation
+2. an **engineering platform** with reusable libraries in Python, TypeScript, C++, and Rust, shared contracts, and a static demos site
 
 ## Audience
 
@@ -19,22 +19,17 @@ Explore examples, run algorithms locally, and call functionality via API or mess
 Extend the core libraries, maintain multi-language implementations, and evolve OpenAPI-driven services and clients.
 
 ### Administrators / Operators
-Build container images, deploy service workloads (including Helm-based deployment for Node Express), and follow CI/CD release workflows.
+Run tests and lint locally, build the static demos site, and follow the CI/CD workflow.
 
 ## Repository structure
 
 - `src/data-scratch-library`: core Python data science package (`dsl`)
 - `src/data-scratch-matplotlib`: visualization examples
 - `src/data-scratch-scrape`: scraping/data collection examples
-- `src/data-scratch-amqp`: AMQP execution service
-- `src/data-scratch-mqtt`: MQTT execution service
 - `src/data-scratch-node-library`: TypeScript/Node implementation
 - `src/data-scratch-cpp-library`: C++ implementation
-- `src/rest-scratch-flask`: Flask REST API
-- `src/rest-scratch-node-express`: OpenAPI-driven Node Express REST server + Helm chart
-- `src/rest-scratch-pistache`: OpenAPI-driven C++ Pistache server
-- `src/rest-scratch-rust`: OpenAPI-driven Rust server
-- `src/rest-client-ts-node`: OpenAPI-driven TypeScript Node client
+- `src/data-scratch-rust-library`: Rust implementation
+- `site/`: static browser demos
 
 ## Start here
 

@@ -17,7 +17,7 @@ Plan of record: `docs/adoption-plan.md`. Architecture: `docs/ARCHITECTURE.md`.
 Use this repo if you want to:
 - study data science algorithms without heavy abstractions
 - run examples locally
-- call algorithms through REST, AMQP, or MQTT interfaces
+- run the static browser demos (kNN, Gradient Descent, Neural Networks)
 
 ### Developers (contributors and extenders)
 Use this repo if you want to:
@@ -27,9 +27,8 @@ Use this repo if you want to:
 
 ### Administrators / Operators
 Use this repo if you want to:
-- build and run containerized services
-- deploy Node REST components with Helm
-- understand CI/CD and release flow
+- understand the CI/CD flow
+- build the static demos site and publish it to GitHub Pages
 
 ## Monorepo layout
 
@@ -46,19 +45,17 @@ Key modules inside `src/`:
 
 | Module | Type | Notes |
 | --- | --- | --- |
-| `data-scratch-library` | Python package (`dsl`) | Core data science algorithms from scratch |
+| `data-scratch-library` | Python package (`dsl`) | Reference implementation of the algorithms |
 | `data-scratch-matplotlib` | Python package | Visualization examples |
 | `data-scratch-scrape` | Python package | Data collection and scraping examples |
-| `data-scratch-amqp` | Python service | AMQP strategy execution service |
-| `data-scratch-mqtt` | Python service | MQTT strategy execution service |
-| `data-scratch-node-library` | Node/TypeScript library | JavaScript/TypeScript implementations |
-| `data-scratch-cpp-library` | C++ library | C++ implementations and tests |
-| `rest-scratch-flask` | Python REST API | Flask implementation + OpenAPI docs |
-| `rest-scratch-node-express` | OpenAPI-driven Node REST server | Includes Helm chart and Docker assets |
-| `rest-scratch-pistache` | OpenAPI-driven C++ REST server | Generator-based workflow |
-| `rest-scratch-rust` | OpenAPI-driven Rust REST server | Deprecated (D-1); replaced by `data-scratch-rust-library` |
-| `data-scratch-rust-library` | Rust library crate | Native and WebAssembly port (D-1) |
-| `rest-client-ts-node` | OpenAPI-driven TypeScript client | Generated client workflow |
+| `data-scratch-node-library` | Node/TypeScript library | TypeScript port and browser bundle |
+| `data-scratch-cpp-library` | C++ library | C++ port and WASM module |
+| `data-scratch-rust-library` | Rust library crate | Rust port, native and WASM |
+| `site/` | Static demos site | kNN, Gradient Descent, Neural Networks |
+
+The legacy REST servers and messaging services were retired in Phase 5 of
+`docs/adoption-plan.md`. Their API is replaced by the shared contracts
+(`contracts/v1/`) and the static browser demos (`site/`).
 
 ## Quick start (new to this repo)
 
@@ -102,35 +99,25 @@ uv run python -c "from dsl.c05_statistics.e0501_central_tendancy import mean; pr
 
 ## Common workflows
 
-### Run the Flask REST API (legacy, to be retired)
-
-The Flask server is a legacy service. It has its own setup notes in `src/rest-scratch-flask/README.md`. See `docs/adoption-plan.md` Section 5.
-
-API endpoint: `http://127.0.0.1:5000`
-
-Useful docs:
-- `src/rest-scratch-flask/README.md`
-- `src/rest-scratch-flask/OPENAPI_SUMMARY.md`
-- `src/rest-scratch-flask/OPENAPI_GUIDE.md`
-
-### Run the MQTT strategy service (legacy, to be retired)
-
-The MQTT and AMQP strategy services are legacy services. See `docs/adoption-plan.md` Section 5. Their setup notes stay in their own READMEs until retirement.
-
-### Generate OpenAPI-based artifacts
-
-Each OpenAPI module contains `openapi/openapi.yaml` and a generator script.
-
-Examples:
+### Build and preview the static demos
 
 ```bash
-cd src/rest-client-ts-node && ./generate.sh
-cd src/rest-scratch-node-express && ./generate.sh
-cd src/rest-scratch-rust && ./generate.sh
-cd src/rest-scratch-pistache && ./generate.sh
+npm ci --prefix site
+(cd src/data-scratch-node-library && npm ci && npm run build:web)
+(cd src/data-scratch-rust-library && wasm-pack build --target web --release)
+# C++ WASM: compile with Emscripten into src/data-scratch-cpp-library/wasm/dist (see CI)
+uv run python site/build.py
+uv run python -m http.server 8765 --directory site/dist
 ```
 
-> Generated folders are intentionally not committed in this repository. Regenerate them locally as needed.
+Open `http://127.0.0.1:8765/`. The site has no external requests. The Python
+reference engine loads a local Pyodide runtime only when selected.
+
+### Run the reference Python library
+
+```bash
+uv run python -c "from dsl.c05_statistics.e0501_central_tendancy import mean; print(mean([1,2,3,4]))"
+```
 
 ## Developer guide
 
@@ -148,27 +135,22 @@ Use uv: `uv sync`, `uv run pytest`, `uv run ruff check .`. See `AGENTS.md`.
 
 ## Operator guide
 
-### Docker assets
+### Static site and hosting
 
-- Root `Dockerfile` builds a runtime image with the core `dsl` package installed.
-- Several modules include dedicated Dockerfiles (base/builder/run patterns in some services).
-
-### Helm chart
-
-A Helm chart is available for the Node Express REST service:
-
-- `src/rest-scratch-node-express/chart/node/Chart.yaml`
-- `src/rest-scratch-node-express/chart/node/values.yaml`
+- `site/` holds the source for the demos. `uv run python site/build.py` builds
+  `site/dist/`.
+- The build is self-contained: TypeScript bundle, Rust WASM, C++ WASM, the `dsl`
+  wheel and the Pyodide runtime all live under `site/dist/`.
+- GitHub Pages publishes `site/dist/` from `.github/workflows/pages.yaml`. The
+  site works under the repository base path, `/base-python-data-science/`.
 
 ### CI/CD workflow
 
-Main workflow:
-- `.github/workflows/ci-cd.yaml`
+Main workflow: `.github/workflows/ci-cd.yaml`.
 
-Current pipeline responsibilities:
-- build and smoke-test container image
-- run SonarQube scan and quality gate
-- publish tagged images to GHCR on release tags
+Jobs: Python tests (3.12, 3.13), plots tests, TypeScript tests and browser
+bundle, C++ tests and WASM build, Rust tests and WASM package, SonarQube scan.
+There is no Docker build and no image publishing (decision D-3).
 
 ## Documentation map
 

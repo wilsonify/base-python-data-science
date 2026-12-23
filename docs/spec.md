@@ -39,10 +39,10 @@ the code and `docs/adoption-plan.md` win unless Thomas decides otherwise.
 | Dependencies | 4 | uv workspace, one `uv.lock` | `pyproject.toml`, `uv.lock` |
 | Build | 5 | uv for Python; CMake for C++; cargo for Rust; npm for TS | `docs/ARCHITECTURE.md` |
 | Tests | 6 | Python, plots, TypeScript, C++, Rust pass locally | CI jobs in `.github/workflows/ci-cd.yaml` |
-| REST servers | 7 | Deprecated, retired in Phase 5 | `docs/adoption-plan.md` Section 5 |
-| Messaging services | 8 | Deprecated, retired in Phase 5 | `docs/adoption-plan.md` Section 5 |
+| REST servers | 7 | Retired (removed) | `docs/adoption-plan.md` Section 5 |
+| Messaging services | 8 | Retired (removed) | `docs/adoption-plan.md` Section 5 |
 | Ports | 9 | Python, TypeScript, C++, Rust for 8 contract algorithms | `contracts/v1/capability-matrix.json` |
-| Browser demos | 9 | Planned (Phase 4): kNN, Gradient Descent, Neural Networks | `docs/adoption-plan.md` Phase 4 |
+| Browser demos | 9 | Built: kNN, Gradient Descent, Neural Networks in `site/` | `site/index.html`, `.github/workflows/pages.yaml` |
 
 ---
 
@@ -116,13 +116,13 @@ All implementations across all languages and transport layers SHALL adhere to:
 | `data-scratch-scrape` | **Extension — Ingestion** | Data acquisition layer. Depends on core. MAY depend on HTTP and HTML parsing libraries. SHALL NOT contain algorithmic logic. |
 | `data-scratch-cpp-library` | **Port — Systems Language** | Behavioral port of core algorithms to a statically-typed, compiled systems language. |
 | `data-scratch-node-library` | **Port — Typed Scripting** | Behavioral port of core algorithms to a typed scripting language runtime. |
-| `data-scratch-amqp` | **Transport — Message Queue** | Message-queue consumer that dispatches incoming messages to core library functions and publishes results. |
-| `data-scratch-mqtt` | **Transport — Pub/Sub** | Pub/sub consumer that dispatches incoming messages to core library functions and publishes results. |
-| `rest-scratch-flask` | **Transport — REST (Dynamic)** | REST API server implemented in the primary dynamic language. |
-| `rest-scratch-node-express` | **Transport — REST (Scripting)** | REST API server implemented in a scripting language runtime. |
-| `rest-scratch-pistache` | **Transport — REST (Systems)** | REST API server implemented in a compiled systems language. |
-| `rest-scratch-rust` | **Transport — REST (Memory-Safe Systems)** | REST API server implemented in a memory-safe compiled systems language. |
-| `rest-client-ts-node` | **Client** | Typed REST client implementation generated from the shared API contract. |
+| `data-scratch-amqp` (retired) | **Transport — Message Queue** | Message-queue consumer that dispatches incoming messages to core library functions and publishes results. |
+| `data-scratch-mqtt` (retired) | **Transport — Pub/Sub** | Pub/sub consumer that dispatches incoming messages to core library functions and publishes results. |
+| `rest-scratch-flask` (retired) | **Transport — REST (Dynamic)** | REST API server implemented in the primary dynamic language. |
+| `rest-scratch-node-express` (retired) | **Transport — REST (Scripting)** | REST API server implemented in a scripting language runtime. |
+| `rest-scratch-pistache` (retired) | **Transport — REST (Systems)** | REST API server implemented in a compiled systems language. |
+| `rest-scratch-rust` (retired) | **Transport — REST (Memory-Safe Systems)** | REST API server implemented in a memory-safe compiled systems language. |
+| `rest-client-ts-node` (retired) | **Client** | Typed REST client implementation generated from the shared API contract. |
 
 ### 2.2 Core vs. Extension Boundary
 

@@ -165,3 +165,5 @@ node_modules/
 src/data-scratch-rust-library/pkg/
 src/data-scratch-cpp-library/wasm/dist/
 site/dist/
+
+site/node_modules/

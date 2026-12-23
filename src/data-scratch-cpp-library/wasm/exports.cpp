@@ -1,5 +1,6 @@
 // Browser (WebAssembly) exports for the C++ execution-layer library.
 // Thin wrappers around the pure library functions. No demo code here.
+// Inputs and outputs use emscripten::val (plain JS arrays) so pages stay simple.
 
 #include <emscripten/bind.h>
 #include <emscripten/val.h>
@@ -12,15 +13,52 @@
 #include "c05_statistics/stats.h"
 #include "c12_k_nearest_neighbors/nearest_neighbors.h"
 
-using namespace emscripten;
+using emscripten::val;
 
 namespace {
 
+std::vector<double> toVec(const val& arr) {
+    const unsigned n = arr["length"].as<unsigned>();
+    std::vector<double> out;
+    out.reserve(n);
+    for (unsigned i = 0; i < n; ++i) {
+        out.push_back(arr[i].as<double>());
+    }
+    return out;
+}
+
+std::vector<std::string> toStringVec(const val& arr) {
+    const unsigned n = arr["length"].as<unsigned>();
+    std::vector<std::string> out;
+    out.reserve(n);
+    for (unsigned i = 0; i < n; ++i) {
+        out.push_back(arr[i].as<std::string>());
+    }
+    return out;
+}
+
+val fromVec(const std::vector<double>& v) {
+    val out = val::array();
+    for (size_t i = 0; i < v.size(); ++i) {
+        out.set(i, v[i]);
+    }
+    return out;
+}
+
+val vectorAddJs(const val& v, const val& w) { return fromVec(vector_add(toVec(v), toVec(w))); }
+val vectorSubtractJs(const val& v, const val& w) { return fromVec(vector_subtract(toVec(v), toVec(w))); }
+double dotJs(const val& v, const val& w) { return dot(toVec(v), toVec(w)); }
+
+double meanJs(const val& x) { return mean(toVec(x)); }
+double medianJs(const val& x) { return median(toVec(x)); }
+double quantileJs(const val& x, double p) { return quantile(toVec(x), p); }
+val modeJs(const val& x) { return fromVec(mode(toVec(x))); }
+
 // JS passes points as a flat array (dims numbers per point) and one label per point.
-std::string knnClassifyFlat(int k,
-                            const std::vector<double>& flatPoints,
-                            const std::vector<std::string>& labels,
-                            const std::vector<double>& newPoint) {
+std::string knnClassifyFlat(int k, const val& flatPointsVal, const val& labelsVal, const val& newPointVal) {
+    const std::vector<double> flatPoints = toVec(flatPointsVal);
+    const std::vector<std::string> labels = toStringVec(labelsVal);
+    const std::vector<double> newPoint = toVec(newPointVal);
     if (labels.empty()) {
         throw std::invalid_argument("knn_classify: no labeled points");
     }
@@ -41,17 +79,14 @@ std::string knnClassifyFlat(int k,
 }  // namespace
 
 EMSCRIPTEN_BINDINGS(dscpp) {
-    register_vector<double>("Vector");
-    register_vector<std::string>("StringVector");
+    function("vector_add", &vectorAddJs);
+    function("vector_subtract", &vectorSubtractJs);
+    function("dot", &dotJs);
 
-    function("vector_add", &vector_add);
-    function("vector_subtract", &vector_subtract);
-    function("dot", &dot);
-
-    function("mean", &mean);
-    function("median", &median);
-    function("quantile", &quantile);
-    function("mode", &mode);
+    function("mean", &meanJs);
+    function("median", &medianJs);
+    function("quantile", &quantileJs);
+    function("mode", &modeJs);
 
     function("knn_classify", &knnClassifyFlat);
 }

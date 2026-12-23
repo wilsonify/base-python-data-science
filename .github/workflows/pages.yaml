@@ -1,0 +1,104 @@
+name: Deploy demos to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build static demos site
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          version: "0.13.1"
+          enable-cache: true
+          cache-dependency-glob: uv.lock
+
+      - name: Set up Python 3.12
+        run: uv python install 3.12
+
+      - name: Install Python workspace
+        run: uv sync --frozen --python 3.12
+
+      - name: Set up Node 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+
+      - name: Install site build tools (Pyodide)
+        run: npm ci --prefix site
+
+      - name: Install and build TypeScript library
+        working-directory: src/data-scratch-node-library
+        run: |
+          npm ci
+          npm test
+          npm run build:web
+
+      - name: Set up Rust 1.99.0
+        uses: dtolnay/rust-toolchain@1.99.0
+        with:
+          targets: wasm32-unknown-unknown
+
+      - name: Build Rust WASM package
+        working-directory: src/data-scratch-rust-library
+        run: |
+          cargo test --locked
+          cargo install wasm-pack --version 0.13.1 --locked
+          wasm-pack build --target web --release
+
+      - name: Set up Emscripten 3.1.74
+        uses: mymindstorm/setup-emsdk@v14
+        with:
+          version: 3.1.74
+
+      - name: Build C++ WASM module
+        working-directory: src/data-scratch-cpp-library
+        run: |
+          mkdir -p wasm/dist
+          em++ -O2 -std=c++20 -fexceptions -I dscpp \
+            dscpp/c04_linear_algebra/linear_algebra.cpp \
+            dscpp/c05_statistics/stats.cpp \
+            dscpp/c06_probability/probability.cpp \
+            dscpp/c11_machine_learning/machine_learning.cpp \
+            dscpp/c12_k_nearest_neighbors/nearest_neighbors.cpp \
+            wasm/exports.cpp \
+            -lembind -sMODULARIZE=1 -sEXPORT_ES6=1 -sEXPORT_NAME=createDscppModule \
+            -sALLOW_MEMORY_GROWTH=1 -sDISABLE_EXCEPTION_CATCHING=0 -o wasm/dist/dscpp.js
+
+      - name: Build site (self-contained, size budgets, no external URLs)
+        run: uv run python site/build.py
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site/dist
+
+  deploy:
+    name: Deploy to GitHub Pages
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4

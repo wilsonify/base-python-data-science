@@ -40,10 +40,10 @@ dev = [
 ]
 
 [tool.pytest.ini_options]
+# Baseline install runs the reference tests only. The plots and scrape
+# packages have their own optional extras and CI jobs.
 testpaths = [
     "src/data-scratch-library/tests",
-    "src/data-scratch-matplotlib/tests",
-    "src/data-scratch-scrape/tests",
 ]
 addopts = "--cov=dsl --cov-report=term-missing --cov-branch --cov-fail-under=84"
 
@@ -68,14 +68,6 @@ exclude = [
     "node_modules",
     "htmlcov",
     "*.egg-info",
-    "src/rest-scratch-node-express",
-    "src/rest-scratch-pistache",
-    "src/rest-scratch-rust",
-    "src/rest-client-ts-node",
-    "src/rest-scratch-flask",
-    "src/data-scratch-mqtt",
-    "src/data-scratch-amqp",
-    "src/common",
 ]
 
 [tool.ruff.lint.per-file-ignores]

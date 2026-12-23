@@ -108,7 +108,7 @@ export function backpropagation(
     
     for (let i = 0; i < finalOutput.length; i++) {
         const error = target[i] - finalOutput[i];
-        const delta = error * sigmoidDerivative(finalOutput[i]);
+        const delta = error * finalOutput[i] * (1 - finalOutput[i]);
         outputDelta.push(delta);
     }
     
@@ -148,7 +148,7 @@ export function backpropagation(
                 const flatWeightIndex = o * currentSize + h;
                 error += currentDelta[o] * nextLayerWeights[flatWeightIndex];
             }
-            const delta = error * sigmoidDerivative(layerOutput[h]);
+            const delta = error * layerOutput[h] * (1 - layerOutput[h]);
             layerDelta.push(delta);
         }
         
