@@ -1,0 +1,17 @@
+{
+  "name": "data-scratch-rust-library",
+  "type": "module",
+  "description": "Rust execution-layer port of the Data Science from Scratch algorithms. Builds natively and to WebAssembly.",
+  "version": "0.1.0",
+  "license": "MIT",
+  "files": [
+    "data_scratch_rust_library_bg.wasm",
+    "data_scratch_rust_library.js",
+    "data_scratch_rust_library.d.ts"
+  ],
+  "main": "data_scratch_rust_library.js",
+  "types": "data_scratch_rust_library.d.ts",
+  "sideEffects": [
+    "./snippets/*"
+  ]
+}
