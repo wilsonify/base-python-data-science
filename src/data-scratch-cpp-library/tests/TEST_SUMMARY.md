@@ -15,7 +15,7 @@ This document provides a comprehensive summary of the test suite for the C++ Dat
 
 ### Test Framework
 - **Framework**: GoogleTest (gtest)
-- **C++ Standard**: C++17
+- **C++ Standard**: C++20
 - **Build System**: CMake with FetchContent for GoogleTest
 - **Coverage**: Optional code coverage with lcov
 
@@ -101,6 +101,8 @@ This document provides a comprehensive summary of the test suite for the C++ Dat
 2. **Segmentation fault**: In `FindOptimalKEdgeCases` test - needs investigation
 
 ## Test Results Summary
+
+Note: these numbers came from a Linux GCC run. On Windows MSVC the library did not compile at the Phase 0 baseline (template instantiation errors in `c12_k_nearest_neighbors/nearest_neighbors.cpp`). See `docs/baseline.md`.
 
 | Module | Total Tests | Passing | Failing | Issues |
 |--------|-------------|---------|---------|---------|
@@ -203,4 +205,4 @@ The test suite provides:
 - ✅ **Extensibility**: Easy to add new tests
 - ⚠️ **Robustness**: Some edge cases need improvement
 
-This foundation ensures the library is production-ready for most use cases while providing clear areas for continued improvement.
+This is not production-ready. Fix the known failures and the segmentation fault before parity work (see `docs/adoption-plan.md`, Phase 3).

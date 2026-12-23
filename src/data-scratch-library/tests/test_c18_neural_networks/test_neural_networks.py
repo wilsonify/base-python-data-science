@@ -116,8 +116,8 @@ def test_feed_forward_multi_hidden():
     
     # All outputs should be valid sigmoid values
     for layer_output in outputs:
-        for neuron_output in layer_output:
-            assert 0 <= neuron_output <= 1
+        for value in layer_output:
+            assert 0 <= value <= 1
 
 
 def test_backpropagation():

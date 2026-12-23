@@ -2,14 +2,14 @@
 k-Nearest Neighbors classification algorithm.
 """
 
+from dsl.c12_k_nearest_neighbors.data import cities  # noqa: F401 (re-exported for callers and examples)
 import logging
 import random
 from collections import Counter
-from typing import List, Tuple, Any
+from typing import List, Tuple
 
 from dsl.c04_linear_algebra.e0401_vectors import distance
 from dsl.c05_statistics.e0501_central_tendancy import mean
-from dsl.c12_k_nearest_neighbors.data import cities
 
 LabeledPoint = Tuple[List[float], str]
 

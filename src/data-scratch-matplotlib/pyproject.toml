@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=74.0.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "data-plots-from-scratch"
+version = "0.0.0"
+description = "Plotting examples from Data Science from Scratch."
+requires-python = ">=3.12"
+dependencies = []
+
+[project.optional-dependencies]
+plots = [
+    "matplotlib>=3.9.2",
+    "python-dateutil>=2.9.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["data_plots_from_scratch*"]

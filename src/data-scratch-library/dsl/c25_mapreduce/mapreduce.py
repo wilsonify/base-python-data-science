@@ -13,7 +13,6 @@ from typing import (
     Iterable,
     Iterator,
     List,
-    Sequence,
     Tuple,
     TypeVar,
 )

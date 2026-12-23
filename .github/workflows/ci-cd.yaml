@@ -24,7 +24,48 @@ env:
 
 jobs:
   test:
-    name: Run Python Tests
+    name: Python tests (${{ matrix.python-version }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.12", "3.13"]
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          version: "0.13.1"
+          enable-cache: true
+          cache-dependency-glob: uv.lock
+
+      - name: Set up Python ${{ matrix.python-version }}
+        run: uv python install ${{ matrix.python-version }}
+
+      - name: Install workspace
+        run: uv sync --frozen --python ${{ matrix.python-version }}
+
+      - name: Lint
+        run: uv run ruff check .
+
+      - name: Run tests
+        run: uv run pytest src/data-scratch-library/tests --cov=dsl --cov-report=xml:src/data-scratch-library/coverage.xml
+
+      - name: Upload coverage report
+        if: matrix.python-version == '3.12'
+        uses: actions/upload-artifact@v4
+        with:
+          name: python-coverage-report
+          path: src/data-scratch-library/coverage.xml
+          if-no-files-found: error
+          retention-days: 1
+
+  test_plots:
+    name: Python plots tests
     runs-on: ubuntu-latest
     timeout-minutes: 15
 
@@ -32,38 +73,21 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Set up Python
-        uses: actions/setup-python@v5
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v5
         with:
-          python-version: "3.12"
+          version: "0.13.1"
+          enable-cache: true
+          cache-dependency-glob: uv.lock
 
-      - name: Cache project virtualenv
-        id: cache-venv
-        uses: actions/cache@v4
-        with:
-          path: .venv
-          key: ${{ runner.os }}-py312-venv-${{ hashFiles('requirements.txt', 'test-requirements.txt', 'src/data-scratch-library/pyproject.toml') }}
+      - name: Set up Python 3.12
+        run: uv python install 3.12
 
-      - name: Install dependencies
-        if: steps.cache-venv.outputs.cache-hit != 'true'
-        run: |
-          python -m venv .venv
-          .venv/bin/python -m pip install --upgrade pip
-          .venv/bin/pip install -r test-requirements.txt
-          .venv/bin/pip install -r requirements.txt
-          .venv/bin/pip install -e src/data-scratch-library
+      - name: Install plots extra and dev tools
+        run: uv sync --frozen --python 3.12 --package data-plots-from-scratch --extra plots --group dev
 
-      - name: Run tests
-        working-directory: src/data-scratch-library
-        run: ../../.venv/bin/pytest --cov=dsl --cov-report=xml:coverage.xml
-
-      - name: Upload coverage report
-        uses: actions/upload-artifact@v4
-        with:
-          name: python-coverage-report
-          path: src/data-scratch-library/coverage.xml
-          if-no-files-found: error
-          retention-days: 1
+      - name: Run plots tests
+        run: uv run --no-sync pytest src/data-scratch-matplotlib/tests
 
   build_image:
     name: Build and Validate Docker Image

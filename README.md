@@ -54,48 +54,55 @@ Key modules inside `src/`:
 | `rest-scratch-flask` | Python REST API | Flask implementation + OpenAPI docs |
 | `rest-scratch-node-express` | OpenAPI-driven Node REST server | Includes Helm chart and Docker assets |
 | `rest-scratch-pistache` | OpenAPI-driven C++ REST server | Generator-based workflow |
-| `rest-scratch-rust` | OpenAPI-driven Rust REST server | Generator-based workflow |
+| `rest-scratch-rust` | OpenAPI-driven Rust REST server | Deprecated (D-1); replaced by `data-scratch-rust-library` |
+| `data-scratch-rust-library` | Rust library crate (planned) | Native and WebAssembly port (D-1) |
 | `rest-client-ts-node` | OpenAPI-driven TypeScript client | Generated client workflow |
 
 ## Quick start (new to this repo)
 
-### 1) Clone and install base dependencies
+uv is the Python package manager for this repository. See `AGENTS.md` for the commands.
+
+### 1) Clone and install the workspace
 
 ```bash
 git clone https://github.com/wilsonify/base-python-data-science.git
 cd base-python-data-science
-python -m pip install -r test-requirements.txt
-python -m pip install -r requirements.txt
+uv sync
 ```
 
-### 2) Install the core library in editable mode
+`uv sync` installs the workspace packages (stdlib-only baseline) and the dev tools (pytest, pytest-cov, ruff). It creates `.venv/` for you.
+
+Optional extras are isolated. Install one only when you need it:
 
 ```bash
-python -m pip install -e src/data-scratch-library
+uv sync --package dsl --extra ml
+uv sync --package data-plots-from-scratch --extra plots
+uv sync --package data-scrape-from-scratch --extra scrape
 ```
 
-### 3) Run the core test suite
+### 2) Run the core test suite
 
 ```bash
-cd src/data-scratch-library
-python -m pytest tests/ --cov=dsl --cov-report=term-missing --cov-report=html --cov-branch --cov-fail-under=90
+uv run pytest src/data-scratch-library/tests
+```
+
+### 3) Lint
+
+```bash
+uv run ruff check .
 ```
 
 ### 4) Try the Python package
 
 ```bash
-python -c "from dsl.c05_statistics.e0501_central_tendancy import mean; print(mean([1,2,3,4]))"
+uv run python -c "from dsl.c05_statistics.e0501_central_tendancy import mean; print(mean([1,2,3,4]))"
 ```
 
 ## Common workflows
 
-### Run the Flask REST API
+### Run the Flask REST API (legacy, to be retired)
 
-```bash
-cd src/rest-scratch-flask
-python -m pip install -r requirements.txt
-python run.py
-```
+The Flask server is a legacy service. It has its own setup notes in `src/rest-scratch-flask/README.md`. See `docs/adoption-plan.md` Section 5.
 
 API endpoint: `http://127.0.0.1:5000`
 
@@ -104,25 +111,9 @@ Useful docs:
 - `src/rest-scratch-flask/OPENAPI_SUMMARY.md`
 - `src/rest-scratch-flask/OPENAPI_GUIDE.md`
 
-### Run the MQTT strategy service
+### Run the MQTT strategy service (legacy, to be retired)
 
-```bash
-cd src/data-scratch-mqtt
-python -m pip install -r requirements.txt
-python -m pip install -e ../data-scratch-library
-python -m pip install -e .
-python -m data_scratch_mqtt
-```
-
-### Run the AMQP strategy service
-
-```bash
-cd src/data-scratch-amqp
-python -m pip install -r requirements.txt
-python -m pip install -e ../data-scratch-library
-python -m pip install -e .
-python -m data_scratch_amqp
-```
+The MQTT and AMQP strategy services are legacy services. See `docs/adoption-plan.md` Section 5. Their setup notes stay in their own READMEs until retirement.
 
 ### Generate OpenAPI-based artifacts
 
@@ -149,15 +140,9 @@ cd src/rest-scratch-pistache && ./generate.sh
 4. Run tests for that module before and after your change.
 5. If your change affects OpenAPI, regenerate the related artifacts.
 
-### Build orchestration script
+### Package manager
 
-A repository-level build pipeline exists:
-
-```bash
-python build.py --help
-```
-
-It builds the shared library first, then dependent services in sequence.
+Use uv: `uv sync`, `uv run pytest`, `uv run ruff check .`. See `AGENTS.md`.
 
 ## Operator guide
 

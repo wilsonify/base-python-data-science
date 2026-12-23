@@ -9,10 +9,10 @@ import random
 import tqdm
 import matplotlib.pyplot as plt
 import mnist
-from typing import List, Tuple
+from typing import List
 from .layer import Sequential, Linear, Tanh, Dropout
 from .metrics import Momentum, SoftmaxCrossEntropy
-from .deep_learning import Tensor, shape, tensor_sum
+from .deep_learning import Tensor, tensor_sum
 
 # Import helper functions from scratch
 from dsl.c10_working_with_data.e01_working_with_data import argmax

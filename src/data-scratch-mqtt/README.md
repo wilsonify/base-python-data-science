@@ -63,12 +63,13 @@ Publish a JSON message to the configured topic (default: `dsfs`):
 ## Configuration
 
 Environment variables:
-- `MQMQ_HOST` - MQTT broker host (default: `localhost`)
-- `mqtt_PORT` - MQTT broker port (default: `1883`)
-- `mqtt_KEEPALIVE` - MQTT keepalive interval (default: `60`)
-- `mqtt_USER` - MQTT username (default: `thom`)
-- `mqtt_PASS` - MQTT password (default: `examplepassword`)
-- `mqtt_TOPIC` - MQTT topic to subscribe to (default: `dsfs`)
+- `MQTT_HOST` - MQTT broker host (default: `localhost`)
+- `MQTT_PORT` - MQTT broker port (default: `1883`)
+- `MQTT_KEEPALIVE` - MQTT keepalive interval (default: `60`)
+- `MQTT_USER` - MQTT username (default: empty)
+- `MQTT_PASS` - MQTT password (default: empty)
+- `MQTT_TOPIC` - MQTT topic to subscribe to (default: `dsfs`)
+- `LOCAL_DATA_DIR` - local data directory for dynamic strategies (default: `data_scratch_mqtt/data`)
 
 ## Response Format
 

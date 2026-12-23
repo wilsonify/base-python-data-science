@@ -10,8 +10,7 @@ from os.path import abspath, dirname
 from dsl.c05_statistics.e0503_correlation import correlation
 from dsl.c06_probability.e0603_normal import random_normal
 from dsl.c10_working_with_data.e1007_manipulation import (
-    day_over_day_changes, max_stock_price, max_prices_by_symbol, 
-    find_largest_and_smallest_changes, average_daily_change_by_month
+    day_over_day_changes
 )
 from dsl.c10_working_with_data.e1004_named_tuples import StockPrice
 from dsl.c10_working_with_data.e1008_rescaling import scale, rescale

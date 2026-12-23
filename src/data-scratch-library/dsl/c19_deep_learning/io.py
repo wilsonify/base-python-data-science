@@ -3,9 +3,8 @@ Model serialization: save / load neural-network weights as JSON.
 """
 
 import json
-from typing import List
 
-from .deep_learning import Tensor, shape
+from .deep_learning import shape
 from .layer import Layer
 
 

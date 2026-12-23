@@ -12,8 +12,6 @@ from optuna.trial import Trial
 
 from dsl import (
     BUCKET,
-    S02_INPUT_PREFIX,
-    S03_OUTPUT_PREFIX,
     S06_INPUT_PREFIX,
     S06_OUTPUT_PREFIX,
     logging_config_dict,

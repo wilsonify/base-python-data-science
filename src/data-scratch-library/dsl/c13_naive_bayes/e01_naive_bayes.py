@@ -6,6 +6,7 @@ import logging
 import random
 from collections import Counter
 from logging.config import dictConfig
+from pathlib import Path
 
 from dsl.c11_machine_learning.machine_learning import split_data
 from dsl.c13_naive_bayes.naive_bayes import (
@@ -71,4 +72,5 @@ if __name__ == "__main__":
             "root": {"handlers": ["console"], "level": logging.DEBUG},
         }
     )
-    main(r"/home/thom/repos/base-python-data-science/tests/data/spam/*")
+    repo_root = Path(__file__).resolve().parents[4]
+    main(str(repo_root / "data" / "spam" / "*"))

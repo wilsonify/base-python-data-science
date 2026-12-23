@@ -2,7 +2,7 @@
 Sample data for database examples.
 """
 
-from typing import Any, List, Tuple
+from typing import Any, List
 
 users_data: List[List[Any]] = [
     [0, "Hero", 0],

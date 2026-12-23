@@ -6,10 +6,10 @@ A comprehensive C++ implementation of machine learning algorithms from scratch. 
 
 ### 🤖 Machine Learning Algorithms
 - **K-Nearest Neighbors (KNN)**: Classification with distance-based voting, weighted voting, and cross-validation
-- **Naive Bayes**: Spam detection and text classification (coming soon)
-- **Decision Trees**: ID3 algorithm with random forest support (coming soon)
-- **Clustering**: K-means with quality analysis and optimal k detection (coming soon)
-- **Neural Networks**: Feed-forward networks with backpropagation (coming soon)
+- **Naive Bayes**: Not ported yet
+- **Decision Trees**: Not ported yet
+- **Clustering**: Not ported yet
+- **Neural Networks**: Not ported yet
 
 ### 📊 Mathematical Foundations
 - **Linear Algebra**: Vector operations, matrices, dot products, distance calculations
@@ -21,12 +21,12 @@ A comprehensive C++ implementation of machine learning algorithms from scratch. 
 - **Type Safety**: Full C++ template support with strong typing
 - **Performance**: Optimized C++ implementations with modern C++ features
 - **Modular Design**: Clean separation of concerns with well-defined interfaces
-- **Cross-Platform**: Standard C++11 compatible code
+- **Cross-Platform**: Requires a C++20 compiler
 
 ## Building the Library
 
 ### Prerequisites
-- C++11 compatible compiler (GCC 4.8+, Clang 3.4+, MSVC 2015+)
+- C++20 compatible compiler
 - CMake 3.14 or higher
 - Make (or your preferred build system)
 
@@ -273,6 +273,10 @@ The library is designed for performance:
 ## License
 
 MIT License - see LICENSE file for details.
+
+## Status
+
+The C++ library is an early port. The five modules in `CMakeLists.txt` (linear algebra, statistics, probability, machine learning utilities, k-nearest neighbors) compile on Linux. `tests/TEST_SUMMARY.md` records known failures and a segmentation fault that are not fixed yet. It is not production-ready.
 
 ## Roadmap
 
