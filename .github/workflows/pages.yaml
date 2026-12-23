@@ -6,17 +6,15 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
-  pages: write
-  id-token: write
+  contents: write
 
 concurrency:
   group: pages-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
-  build:
-    name: Build static demos site
+  deploy:
+    name: Build demos site and publish gh-pages
     runs-on: ubuntu-latest
     timeout-minutes: 30
 
@@ -86,19 +84,22 @@ jobs:
       - name: Build site (self-contained, size budgets, no external URLs)
         run: uv run python site/build.py
 
-      - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@v3
+      - name: Checkout gh-pages branch
+        uses: actions/checkout@v4
         with:
-          path: site/dist
+          ref: gh-pages
+          path: gh-pages
 
-  deploy:
-    name: Deploy to GitHub Pages
-    needs: build
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - name: Deploy
-        id: deployment
-        uses: actions/deploy-pages@v4
+      - name: Commit site into gh-pages
+        run: |
+          cp -r site/dist/. gh-pages/
+          cd gh-pages
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No site changes to publish."
+          else
+            git commit -m "Deploy demos site from ${GITHUB_SHA}"
+            git push origin HEAD:gh-pages
+          fi
