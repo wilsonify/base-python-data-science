@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Probability Distributions — Demo</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+  <header class="top">
+    <a class="back" href="../../index.html">&larr; All demos</a>
+    <h1>Probability Distributions</h1>
+    <span class="spacer"></span>
+    <label class="control">Engine
+      <select id="engine" aria-label="Execution engine">
+        <option value="ts">TypeScript</option>
+        <option value="python">Python (Pyodide, local)</option>
+      </select>
+    </label>
+  </header>
+
+  <main>
+    <div class="controls">
+      <label class="control">Distribution
+        <select id="dist">
+          <option value="normal">Normal</option>
+          <option value="uniform">Uniform</option>
+          <option value="binom">Binomial</option>
+        </select>
+      </label>
+      <label class="control" id="muGroup">μ <input id="mu" type="range" min="-3" max="3" step="0.1" value="0"> <output id="muOut">0.0</output></label>
+      <label class="control" id="sigmaGroup">σ <input id="sigma" type="range" min="0.3" max="3" step="0.1" value="1"> <output id="sigmaOut">1.0</output></label>
+      <label class="control" id="aGroup">a <input id="a" type="number" step="0.1" value="0"></label>
+      <label class="control" id="bGroup">b <input id="b" type="number" step="0.1" value="1"></label>
+      <label class="control" id="nGroup">n <input id="n" type="range" min="1" max="30" step="1" value="10"> <output id="nOut">10</output></label>
+      <label class="control" id="bpGroup">p <input id="bp" type="range" min="0.05" max="0.95" step="0.05" value="0.5"> <output id="bpOut">0.50</output></label>
+      <label class="control" id="xGroup">at x <input id="x" type="range" min="-4" max="4" step="0.1" value="1"> <output id="xOut">1.0</output></label>
+      <label class="control">inverse CDF p <input id="ip" type="range" min="0.05" max="0.95" step="0.05" value="0.8"> <output id="ipOut">0.80</output></label>
+      <button id="reset" class="primary">Reset</button>
+    </div>
+
+    <div class="layout">
+      <section class="panel">
+        <h2>Density and cumulative probability</h2>
+        <div class="canvas-wrap">
+          <canvas id="plot" width="520" height="380" aria-label="Probability density curve with shaded cumulative area"></canvas>
+        </div>
+        <p class="note">The curve is the PDF. The shaded region is the CDF up to the chosen value.</p>
+      </section>
+
+      <section class="panel">
+        <h2>How it works</h2>
+        <pre class="code"><span class="dim"># normal distribution</span>
+pdf(x) = <span class="hl">exp(-(x-μ)² / (2σ²)) / (σ√(2π))</span>
+cdf(x) = <span class="hl">(1 + erf((x-μ)/(σ√2))) / 2</span>
+inverse_cdf(p) = <span class="dim">binary search for cdf(x) = p</span>
+<span class="dim"># uniform: pdf = 1/(b-a), cdf = (x-a)/(b-a)</span>
+<span class="dim"># binomial: pdf(k) = C(n,k) pᵏ (1-p)^(n-k)</span></pre>
+        <p class="formula" id="formula">N(μ, σ²): pdf and cdf from the selected engine</p>
+        <h2 style="margin-top:1rem">Result</h2>
+        <p>Parity: <span id="parity" class="badge idle">not checked</span></p>
+        <p id="status" class="status" role="status"></p>
+        <div id="headline" class="big">—</div>
+        <table class="data" aria-label="Distribution values">
+          <thead><tr><th>Value</th><th>PDF</th><th>CDF</th></tr></thead>
+          <tbody id="body"></tbody>
+        </table>
+      </section>
+    </div>
+  </main>
+
+  <footer>PDF values, CDF values and the inverse CDF come from the selected engine.</footer>
+  <script type="module" src="./demo.js"></script>
+</body>
+</html>

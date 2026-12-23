@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MapReduce Word Count — Demo</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+  <header class="top">
+    <a class="back" href="../../index.html">&larr; All demos</a>
+    <h1>MapReduce — Word Count</h1>
+    <span class="spacer"></span>
+    <label class="control">Engine
+      <select id="engine" aria-label="Execution engine">
+        <option value="ts">TypeScript</option>
+        <option value="python">Python (Pyodide, local)</option>
+      </select>
+    </label>
+  </header>
+
+  <main>
+    <div class="controls">
+      <button id="reset" class="primary">Reset</button>
+    </div>
+    <div class="controls">
+      <label class="control" style="flex:1">Documents (one document per line)
+        <textarea id="data" rows="5">the quick brown fox jumps over the lazy dog
+the dog barks and the fox runs
+quick quick brown fox</textarea>
+      </label>
+    </div>
+
+    <div class="layout">
+      <section class="panel">
+        <h2>Top words</h2>
+        <div class="canvas-wrap">
+          <canvas id="plot" width="520" height="300" aria-label="Bar chart of most frequent words"></canvas>
+        </div>
+        <p class="note">The mapper emits (word, 1) pairs. The reducer sums counts per word.</p>
+      </section>
+
+      <section class="panel">
+        <h2>How it works</h2>
+        <pre class="code"><span class="dim"># MapReduce word count</span>
+for word in tokenize(document):
+  emit (word, 1)            <span class="dim"># map</span>
+group values by word        <span class="dim"># shuffle</span>
+for word, counts:
+  emit <span class="hl">(word, sum(counts))</span>  <span class="dim"># reduce</span></pre>
+        <p class="formula">count(w) = Σ<sub>documents d</sub> Σ<sub>tokens in d</sub> [token = w]</p>
+        <h2 style="margin-top:1rem">Result</h2>
+        <p>Parity: <span id="parity" class="badge idle">not checked</span></p>
+        <p id="status" class="status" role="status"></p>
+        <div id="headline" class="big">—</div>
+        <table class="data" aria-label="Word counts">
+          <thead><tr><th>Word</th><th>Count</th></tr></thead>
+          <tbody id="body"></tbody>
+        </table>
+      </section>
+    </div>
+  </main>
+
+  <footer>Word counts come from the selected engine.</footer>
+  <script type="module" src="./demo.js"></script>
+</body>
+</html>

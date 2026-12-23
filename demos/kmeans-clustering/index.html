@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>K-Means Clustering — Demo</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+  <header class="top">
+    <a class="back" href="../../index.html">&larr; All demos</a>
+    <h1>K-Means Clustering</h1>
+    <span class="spacer"></span>
+    <label class="control">Engine
+      <select id="engine" aria-label="Execution engine">
+        <option value="ts">TypeScript</option>
+        <option value="python">Python (Pyodide, local)</option>
+      </select>
+    </label>
+  </header>
+
+  <main>
+    <div class="controls">
+      <label class="control">Data set
+        <select id="preset">
+          <option value="two">Two clusters</option>
+          <option value="three">Three clusters</option>
+          <option value="elongated">Elongated clusters</option>
+        </select>
+      </label>
+      <label class="control">k <input id="k" type="range" min="1" max="5" step="1" value="3"> <output id="kOut">3</output></label>
+      <button id="resetCenters">Reset centers</button>
+      <button id="reset" class="primary">Reset</button>
+    </div>
+    <div class="controls">
+      <label class="control" style="flex:1">Points (one per line: x, y)
+        <textarea id="data" rows="4"></textarea>
+      </label>
+    </div>
+
+    <div class="layout">
+      <section class="panel">
+        <h2>Clusters and centroids</h2>
+        <div class="canvas-wrap">
+          <canvas id="plot" width="520" height="420" tabindex="0" aria-label="K-means cluster plot. Click to add initial centers."></canvas>
+        </div>
+        <p class="note">Click the plot to add an initial center (up to k). Diamonds are the learned centroids.</p>
+      </section>
+
+      <section class="panel">
+        <h2>How it works</h2>
+        <pre class="code"><span class="dim"># Lloyd's k-means from fixed initial centers</span>
+repeat:
+  assign each point to <span class="hl">nearest mean</span> (squared distance)
+  if assignments did not change: stop
+  mean[i] = <span class="hl">vector_mean(points assigned to i)</span>
+error = Σ squared_distance(point, its mean)</pre>
+        <p class="formula">centroid cⱼ = (1/|Sⱼ|) Σ<sub>x∈Sⱼ</sub> x &nbsp;&nbsp; SSE = Σ‖x − c<sub>a(x)</sub>‖²</p>
+        <h2 style="margin-top:1rem">Result</h2>
+        <p>Parity: <span id="parity" class="badge idle">not checked</span></p>
+        <p id="status" class="status" role="status"></p>
+        <div id="headline" class="big">—</div>
+        <table class="data" aria-label="Cluster centroids">
+          <thead><tr><th>Cluster</th><th>Centroid</th><th>Points</th></tr></thead>
+          <tbody id="body"></tbody>
+        </table>
+      </section>
+    </div>
+  </main>
+
+  <footer>Assignments, centroids and squared error come from the selected engine. Initial centers come from the plot clicks or the automatic spread.</footer>
+  <script type="module" src="./demo.js"></script>
+</body>
+</html>

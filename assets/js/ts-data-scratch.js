@@ -305,13 +305,16 @@ function inverse_normal_cdf(p, mu = 0, sigma = 1, tolerance = 1e-5) {
   if (sigma <= 0) {
     throw new Error("Standard deviation must be positive");
   }
+  if (mu !== 0 || sigma !== 1) {
+    return mu + sigma * inverse_normal_cdf(p, 0, 1, tolerance);
+  }
   let hi_z, low_z, mid_z, mid_p;
   low_z = -10;
   hi_z = 10;
   mid_z = (low_z + hi_z) / 2;
   while (hi_z - low_z > tolerance) {
     mid_z = (low_z + hi_z) / 2;
-    mid_p = normal_cdf(mid_z, mu, sigma);
+    mid_p = normal_cdf(mid_z);
     if (mid_p < p) {
       low_z = mid_z;
     } else if (mid_p > p) {
@@ -423,9 +426,16 @@ function train_test_split(x, y, test_pct) {
     "x_test": [],
     "y_test": []
   };
+  const testCount = Math.round(x.length * normalizedPct);
+  const indices = Array.from({ length: x.length }, (_, i) => i);
+  for (let i = indices.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [indices[i], indices[j]] = [indices[j], indices[i]];
+  }
+  const testSet = new Set(indices.slice(0, testCount));
   for (const [i, x_i] of x.entries()) {
     const y_i = y[i];
-    if (Math.random() < normalizedPct) {
+    if (testSet.has(i)) {
       results["x_test"].push(x_i);
       results["y_test"].push(y_i);
     } else {
@@ -1431,20 +1441,31 @@ function updateWeights(network, gradients, learningRate) {
   }
   return updatedNetwork;
 }
-function trainSimpleNetwork(trainingData, hiddenNeurons = 2, learningRate = 0.1, epochs = 1e3) {
+function seededRandom(seed) {
+  let state = seed >>> 0;
+  return () => {
+    state = state + 1831565813 >>> 0;
+    let t = state;
+    t = Math.imul(t ^ t >>> 15, t | 1);
+    t ^= t + Math.imul(t ^ t >>> 7, t | 61);
+    return ((t ^ t >>> 14) >>> 0) / 4294967296;
+  };
+}
+function trainSimpleNetwork(trainingData, hiddenNeurons = 2, learningRate = 0.1, epochs = 1e3, seed) {
   if (trainingData.length === 0) {
     throw new Error("Training data cannot be empty");
   }
   const outputSize = trainingData[0].target.length;
   const inputSize = trainingData[0].inputs.length;
+  const rand = seed === void 0 ? Math.random : seededRandom(seed);
   const network = [
     [
-      Array.from({ length: hiddenNeurons * inputSize }, () => Math.random() * 2 - 1),
-      Math.random() * 2 - 1
+      Array.from({ length: hiddenNeurons * inputSize }, () => rand() * 2 - 1),
+      rand() * 2 - 1
     ],
     [
-      Array.from({ length: outputSize * hiddenNeurons }, () => Math.random() * 2 - 1),
-      Math.random() * 2 - 1
+      Array.from({ length: outputSize * hiddenNeurons }, () => rand() * 2 - 1),
+      rand() * 2 - 1
     ]
   ];
   const errors = [];
@@ -1581,64 +1602,690 @@ var DefaultMap = class extends Map {
     return super.get(key);
   };
 };
+
+// ts-data-scratch/extensions.ts
+function choose2(n, k) {
+  if (k < 0 || k > n) return 0;
+  if (k === 0 || k === n) return 1;
+  let numerator = 1;
+  let denominator = 1;
+  for (let i = 1; i <= k; i += 1) {
+    numerator *= n - (k - i);
+    denominator *= i;
+  }
+  return numerator / denominator;
+}
+function binom_pdf(k, n, p) {
+  if (k < 0 || k > n) return 0;
+  return choose2(n, k) * Math.pow(p, k) * Math.pow(1 - p, n - k);
+}
+function normal_approximation_to_binomial(n, p) {
+  return [p * n, Math.sqrt(p * (1 - p) * n)];
+}
+function two_sided_p_value(x, mu = 0, sigma = 1) {
+  if (x >= mu) return 2 * normal_probability_above(x, mu, sigma);
+  return 2 * normal_probability_below(x, mu, sigma);
+}
+function upper_p_value(x, mu = 0, sigma = 1) {
+  return normal_probability_above(x, mu, sigma);
+}
+function estimated_parameters(n_matrix, n) {
+  const p = n / n_matrix;
+  const sigma = Math.sqrt(p * (1 - p) / n_matrix);
+  return [p, sigma];
+}
+function a_b_test_statistic(a_matrix, a_weight, b_matrix, b_weight) {
+  const [densityA, sigmaA] = estimated_parameters(a_matrix, a_weight);
+  const [densityB, sigmaB] = estimated_parameters(b_matrix, b_weight);
+  return (densityB - densityA) / Math.sqrt(sigmaA * sigmaA + sigmaB * sigmaB);
+}
+function gammaFn(z) {
+  const g = 7;
+  const coef = [
+    0.9999999999998099,
+    676.5203681218851,
+    -1259.1392167224028,
+    771.3234287776531,
+    -176.6150291621406,
+    12.507343278686905,
+    -0.13857109526572012,
+    9984369578019572e-21,
+    15056327351493116e-23
+  ];
+  if (z < 0.5) return Math.PI / (Math.sin(Math.PI * z) * gammaFn(1 - z));
+  const zz = z - 1;
+  let x = coef[0];
+  for (let i = 1; i < g + 2; i += 1) x += coef[i] / (zz + i);
+  const t = zz + g + 0.5;
+  return Math.sqrt(2 * Math.PI) * Math.pow(t, zz + 0.5) * Math.exp(-t) * x;
+}
+function beta_pdf(x, alpha, beta) {
+  if (x < 0 || x > 1) return 0;
+  const normalizer = gammaFn(alpha) * gammaFn(beta) / gammaFn(alpha + beta);
+  return Math.pow(x, alpha - 1) * Math.pow(1 - x, beta - 1) / normalizer;
+}
+function correlation_ref(x, y) {
+  const stdevX = standard_deviation(x);
+  const stdevY = standard_deviation(y);
+  if (stdevX > 0 && stdevY > 0) {
+    const n = x.length;
+    const cov = dot(deMean(x), deMean(y)) / (n - 1);
+    return cov / stdevX / stdevY;
+  }
+  return 0;
+}
+function least_squares_fit(x, y) {
+  const beta = correlation_ref(x, y) * standard_deviation(y) / standard_deviation(x);
+  const alpha = mean(y) - beta * mean(x);
+  return [alpha, beta];
+}
+function linear_predict(alpha, beta, x_i) {
+  return beta * x_i + alpha;
+}
+function r_squared(alpha, beta, x, y) {
+  const sse = x.reduce((total, x_i, i) => {
+    const err = y[i] - (alpha + beta * x_i);
+    return total + err * err;
+  }, 0);
+  const tss = sum_of_squares(deMean(y));
+  return 1 - sse / tss;
+}
+function deMean(x) {
+  const m = mean(x);
+  return x.map((v) => v - m);
+}
+function multiple_predict(x_i, beta) {
+  return dot(x_i, beta);
+}
+function multiple_regression_gradient(x_i, y_i, beta) {
+  const err = y_i - multiple_predict(x_i, beta);
+  return x_i.map((x_ij) => -2 * x_ij * err);
+}
+function multiple_r_squared(x, y, beta) {
+  const sse = x.reduce((total, x_i, i) => {
+    const err = y[i] - multiple_predict(x_i, beta);
+    return total + err * err;
+  }, 0);
+  return 1 - sse / sum_of_squares(deMean(y));
+}
+function logistic(x) {
+  if (x > 709) return 1;
+  if (x < -709) return 0;
+  return 1 / (1 + Math.exp(-x));
+}
+function logistic_prime(x) {
+  return logistic(x) * (1 - logistic(x));
+}
+function logistic_log_likelihood_i(x_i, y_i, beta) {
+  const p = logistic(dot(x_i, beta));
+  return y_i === 1 ? Math.log(p) : Math.log(1 - p);
+}
+function logistic_log_likelihood(x, y, beta) {
+  return x.reduce((total, x_i, i) => total + logistic_log_likelihood_i(x_i, y[i], beta), 0);
+}
+function logistic_log_gradient_i(x_i, y_i, beta, j) {
+  return (y_i - logistic(dot(x_i, beta))) * x_i[j];
+}
+function logistic_log_gradient(x, y, beta) {
+  return x.reduce(
+    (total, x_i, i) => vector_add(total, x_i.map((_, j) => logistic_log_gradient_i(x_i, y[i], beta, j))),
+    beta.map(() => 0)
+  );
+}
+function score_logistic(beta_hat, x_test, y_test) {
+  let tp = 0;
+  let fp = 0;
+  let fn = 0;
+  x_test.forEach((x_i, i) => {
+    const pred = logistic(dot(beta_hat, x_i));
+    const y_i = y_test[i];
+    if (y_i === 1 && pred >= 0.5) tp += 1;
+    else if (y_i === 1) fn += 1;
+    else if (pred >= 0.5) fp += 1;
+  });
+  const precision2 = tp + fp ? tp / (tp + fp) : 0;
+  const recall2 = tp + fn ? tp / (tp + fn) : 0;
+  return [precision2, recall2];
+}
+function tokenizeRef(message) {
+  const matches = message.toLowerCase().match(/[a-z0-9']+/g);
+  return new Set(matches || []);
+}
+function naive_bayes_count_words(training) {
+  const counts = /* @__PURE__ */ new Map();
+  for (const [message, isSpam] of training) {
+    for (const word of tokenizeRef(message)) {
+      let entry = counts.get(word);
+      if (!entry) {
+        entry = [0, 0];
+        counts.set(word, entry);
+      }
+      entry[isSpam ? 0 : 1] += 1;
+    }
+  }
+  return Array.from(counts.entries());
+}
+function naive_bayes_word_probabilities(counts, total_spams, total_non_spams, k = 0.5) {
+  return counts.map(([word, [spam, nonSpam]]) => [
+    word,
+    (spam + k) / (total_spams + 2 * k),
+    (nonSpam + k) / (total_non_spams + 2 * k)
+  ]);
+}
+function get_spam_probability(word_probs, message) {
+  const words = tokenizeRef(message);
+  let log_if_spam = 0;
+  let log_if_not_spam = 0;
+  for (const [word, prob_if_spam, prob_if_not_spam] of word_probs) {
+    if (words.has(word)) {
+      log_if_spam += Math.log(prob_if_spam);
+      log_if_not_spam += Math.log(prob_if_not_spam);
+    } else {
+      log_if_spam += Math.log(1 - prob_if_spam);
+      log_if_not_spam += Math.log(1 - prob_if_not_spam);
+    }
+  }
+  const a = Math.exp(log_if_spam);
+  const b = Math.exp(log_if_not_spam);
+  return a / (a + b);
+}
+function data_entropy(labeled_data) {
+  return entropyOfLabels(labeled_data.map((pair) => pair[1]));
+}
+function entropyOfLabels(labels) {
+  const total = labels.length;
+  if (total === 0) return 0;
+  const counts = /* @__PURE__ */ new Map();
+  for (const label of labels) counts.set(label, (counts.get(label) || 0) + 1);
+  let result = 0;
+  counts.forEach((count) => {
+    const p = count / total;
+    if (p) result += -p * Math.log2(p);
+  });
+  return result;
+}
+function partitionBy(inputs, attribute) {
+  const groups = /* @__PURE__ */ new Map();
+  for (const item of inputs) {
+    const key = item[0][attribute];
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push(item);
+  }
+  return groups;
+}
+function partition_entropy_by(inputs, attribute) {
+  const groups = Array.from(partitionBy(inputs, attribute).values());
+  const total = inputs.length;
+  return groups.reduce((sum, group) => sum + entropyOfLabels(group.map((item) => item[1])) * (group.length / total), 0);
+}
+function build_tree_id3(inputs, split_candidates) {
+  const candidates = split_candidates || Object.keys(inputs[0][0]);
+  const numTrues = inputs.filter((pair) => pair[1]).length;
+  const numFalses = inputs.length - numTrues;
+  if (numTrues === 0) return false;
+  if (numFalses === 0) return true;
+  if (candidates.length === 0) return numTrues >= numFalses;
+  let best = candidates[0];
+  let bestEntropy = Number.POSITIVE_INFINITY;
+  for (const candidate of candidates) {
+    const value = partition_entropy_by(inputs, candidate);
+    if (value < bestEntropy) {
+      bestEntropy = value;
+      best = candidate;
+    }
+  }
+  const newCandidates = candidates.filter((c) => c !== best);
+  const subtrees = {};
+  partitionBy(inputs, best).forEach((subset, key) => {
+    subtrees[String(key)] = build_tree_id3(subset, newCandidates);
+  });
+  subtrees["null"] = numTrues > numFalses;
+  return [best, subtrees];
+}
+function treeKey(value) {
+  return value === void 0 || value === null ? "null" : String(value);
+}
+function classify_tree(tree, inputs) {
+  if (typeof tree === "boolean") return tree;
+  const [attribute, subtreeDict] = tree;
+  let key = treeKey(inputs[attribute]);
+  if (!(key in subtreeDict)) key = "null";
+  return classify_tree(subtreeDict[key], inputs);
+}
+function kmeans_lloyd(inputs, initial_means, maxIterations = 1e3) {
+  if (inputs.length === 0) throw new Error("kmeans_lloyd: inputs must not be empty");
+  if (initial_means.length === 0) throw new Error("kmeans_lloyd: initial_means must not be empty");
+  const means = initial_means.map((m) => [...m]);
+  const k = means.length;
+  let assignments = null;
+  for (let iter = 0; iter < maxIterations; iter += 1) {
+    const nextAssignments = inputs.map((x) => {
+      let best = 0;
+      let bestDist = squared_distance(x, means[0]);
+      for (let i = 1; i < k; i += 1) {
+        const d = squared_distance(x, means[i]);
+        if (d < bestDist) {
+          bestDist = d;
+          best = i;
+        }
+      }
+      return best;
+    });
+    if (assignments && nextAssignments.every((a, i) => a === assignments[i])) break;
+    assignments = nextAssignments;
+    for (let i = 0; i < k; i += 1) {
+      const points = inputs.filter((_, idx) => assignments[idx] === i);
+      if (points.length > 0) means[i] = vector_mean(points);
+    }
+  }
+  return { means, assignments: assignments || inputs.map(() => 0) };
+}
+function bottom_up_cluster(inputs) {
+  let clusters = inputs.map((p) => [p]);
+  const getValues = (cluster) => {
+    if (cluster.length === 1) return [cluster[0]];
+    return [...getValues(cluster[1][0]), ...getValues(cluster[1][1])];
+  };
+  const clusterDistance = (c1, c2) => {
+    let best = Number.POSITIVE_INFINITY;
+    for (const v1 of getValues(c1)) {
+      for (const v2 of getValues(c2)) {
+        const d = distance(v1, v2);
+        if (d < best) best = d;
+      }
+    }
+    return best;
+  };
+  while (clusters.length > 1) {
+    let bestI = 0;
+    let bestJ = 0;
+    let bestDist = Number.POSITIVE_INFINITY;
+    for (let i = 0; i < clusters.length; i += 1) {
+      for (let j = 0; j < i; j += 1) {
+        const d = clusterDistance(clusters[i], clusters[j]);
+        if (d < bestDist) {
+          bestDist = d;
+          bestI = i;
+          bestJ = j;
+        }
+      }
+    }
+    const c1 = clusters[bestI];
+    const c2 = clusters[bestJ];
+    clusters = clusters.filter((c, idx) => idx !== bestI && idx !== bestJ);
+    const merged = [clusters.length, [c1, c2]];
+    clusters.push(merged);
+  }
+  return clusters[0];
+}
+function matrix_operate(a, v) {
+  return a.map((row) => dot(row, v));
+}
+function find_eigenvector(a, tolerance = 1e-5) {
+  let guess = a.map(() => 1);
+  for (let iter = 0; iter < 1e5; iter += 1) {
+    const result = matrix_operate(a, guess);
+    const length = magnitude(result);
+    const nextGuess = scalar_multiply(1 / length, result);
+    if (distance(guess, nextGuess) < tolerance) return [nextGuess, length];
+    guess = nextGuess;
+  }
+  return [guess, magnitude(matrix_operate(a, guess))];
+}
+function undirectedAdjacency(n, edges) {
+  const adjacency = Array.from({ length: n }, () => []);
+  for (const [i, j] of edges) {
+    adjacency[i].push(j);
+    adjacency[j].push(i);
+  }
+  return adjacency;
+}
+function shortestPathsFromEdges(adjacency, source) {
+  const shortest = /* @__PURE__ */ new Map();
+  shortest.set(source, [[]]);
+  const frontier = adjacency[source].map((friend) => [source, friend]);
+  while (frontier.length > 0) {
+    const [prev, cur] = frontier.shift();
+    const pathsToPrev = shortest.get(prev);
+    const oldPaths = shortest.get(cur) || [];
+    const newPaths = pathsToPrev.map((p) => [...p, cur]);
+    const minLen = oldPaths.length ? oldPaths[0].length : Number.POSITIVE_INFINITY;
+    const filtered = newPaths.filter(
+      (p) => p.length <= minLen && !oldPaths.some((old) => old.length === p.length && old.every((v, i) => v === p[i]))
+    );
+    shortest.set(cur, [...oldPaths, ...filtered]);
+    for (const friend of adjacency[cur]) {
+      if (!shortest.has(friend)) frontier.push([cur, friend]);
+    }
+  }
+  return shortest;
+}
+function closeness_centrality_from_edges(n, edges, eps = 1e-3) {
+  const adjacency = undirectedAdjacency(n, edges);
+  const result = [];
+  for (let source = 0; source < n; source += 1) {
+    const shortest = shortestPathsFromEdges(adjacency, source);
+    let farness = 0;
+    shortest.forEach((paths) => {
+      farness += paths[0].length;
+    });
+    result.push(1 / (farness + eps));
+  }
+  return result;
+}
+function betweenness_centrality_from_edges(n, edges) {
+  const adjacency = undirectedAdjacency(n, edges);
+  const centrality = new Array(n).fill(0);
+  for (let source = 0; source < n; source += 1) {
+    const shortest = shortestPathsFromEdges(adjacency, source);
+    shortest.forEach((paths, target) => {
+      if (source < target) {
+        const contribution = 1 / paths.length;
+        for (const path of paths) {
+          for (const uid of path) {
+            if (uid !== source && uid !== target) centrality[uid] += contribution;
+          }
+        }
+      }
+    });
+  }
+  return centrality;
+}
+function page_rank_from_edges(n, edges, damping = 0.85, num_iters = 100) {
+  if (n <= 0) throw new Error("page_rank_from_edges: n must be positive");
+  const outgoing = Array.from({ length: n }, () => []);
+  for (const [source, target] of edges) outgoing[source].push(target);
+  let pr = new Array(n).fill(1 / n);
+  const base = (1 - damping) / n;
+  for (let iter = 0; iter < num_iters; iter += 1) {
+    const nextPr = new Array(n).fill(base);
+    for (let source = 0; source < n; source += 1) {
+      if (outgoing[source].length > 0) {
+        const share = pr[source] * damping;
+        for (const target of outgoing[source]) {
+          nextPr[target] += share / outgoing[source].length;
+        }
+      }
+    }
+    pr = nextPr;
+  }
+  return pr;
+}
+var USERS_INTERESTS = [
+  ["Hadoop", "Big Data", "HBase", "Java", "Spark", "Storm", "Cassandra"],
+  ["NoSQL", "MongoDB", "Cassandra", "HBase", "Postgres"],
+  ["Python", "scikit-learn", "scipy", "numpy", "statsmodels", "pandas"],
+  ["R", "Python", "statistics", "regression", "probability"],
+  ["machine learning", "regression", "decision trees", "libsvm"],
+  ["Python", "R", "Java", "C++", "Haskell", "programming languages"],
+  ["statistics", "probability", "mathematics", "theory"],
+  ["machine learning", "scikit-learn", "Mahout", "neural networks"],
+  ["neural networks", "deep learning", "Big Data", "artificial intelligence"],
+  ["Hadoop", "Java", "MapReduce", "Big Data"],
+  ["statistics", "R", "statsmodels"],
+  ["C++", "deep learning", "artificial intelligence", "probability"],
+  ["pandas", "R", "Python"],
+  ["databases", "HBase", "Postgres", "MySQL", "MongoDB"],
+  ["libsvm", "regression", "support vector machines"]
+];
+function cosine_similarity(v, w) {
+  return dot(v, w) / Math.sqrt(dot(v, v) * dot(w, w));
+}
+var UNIQUE_INTERESTS = Array.from(new Set(USERS_INTERESTS.flat())).sort();
+function make_user_interest_vector(user_interests) {
+  return UNIQUE_INTERESTS.map((interest) => user_interests.includes(interest) ? 1 : 0);
+}
+function userSimilarities() {
+  const matrix = USERS_INTERESTS.map(make_user_interest_vector);
+  return matrix.map((a) => matrix.map((b) => cosine_similarity(a, b)));
+}
+function most_similar_users_to(user_id) {
+  const sims = userSimilarities()[user_id];
+  const pairs = [];
+  sims.forEach((sim, otherId) => {
+    if (otherId !== user_id && sim > 0) pairs.push([otherId, sim]);
+  });
+  return pairs.sort((a, b) => b[1] - a[1]);
+}
+function user_based_suggestions(user_id, include_current_interests = false) {
+  const suggestions = /* @__PURE__ */ new Map();
+  for (const [otherId, similarity] of most_similar_users_to(user_id)) {
+    for (const interest of USERS_INTERESTS[otherId]) {
+      suggestions.set(interest, (suggestions.get(interest) || 0) + similarity);
+    }
+  }
+  const ranked = Array.from(suggestions.entries()).sort((a, b) => b[1] - a[1]);
+  if (include_current_interests) return ranked;
+  return ranked.filter(([interest]) => !USERS_INTERESTS[user_id].includes(interest));
+}
+function interestSimilarities() {
+  const uim = USERS_INTERESTS.map(make_user_interest_vector);
+  const ium = UNIQUE_INTERESTS.map((_, j) => uim.map((row) => row[j]));
+  return ium.map((a) => ium.map((b) => cosine_similarity(a, b)));
+}
+function most_similar_interests_to(interest_id) {
+  const sims = interestSimilarities()[interest_id];
+  const pairs = [];
+  sims.forEach((sim, otherId) => {
+    if (interest_id !== otherId && sim > 0) pairs.push([UNIQUE_INTERESTS[otherId], sim]);
+  });
+  return pairs.sort((a, b) => b[1] - a[1]);
+}
+function item_based_suggestions(user_id, include_current_interests = false) {
+  const suggestions = /* @__PURE__ */ new Map();
+  const uiv = make_user_interest_vector(USERS_INTERESTS[user_id]);
+  uiv.forEach((isInterested, interestId) => {
+    if (isInterested) {
+      for (const [interest, sim] of most_similar_interests_to(interestId)) {
+        suggestions.set(interest, (suggestions.get(interest) || 0) + sim);
+      }
+    }
+  });
+  const ranked = Array.from(suggestions.entries()).sort((a, b) => b[1] - a[1]);
+  if (include_current_interests) return ranked;
+  return ranked.filter(([interest]) => !USERS_INTERESTS[user_id].includes(interest));
+}
+function covarianceMatrix(matrix) {
+  const numRows = matrix.length;
+  const numCols = matrix[0].length;
+  const means = Array.from(
+    { length: numCols },
+    (_, j) => matrix.reduce((total, row) => total + row[j], 0) / numRows
+  );
+  const cov = Array.from({ length: numCols }, () => new Array(numCols).fill(0));
+  for (let i = 0; i < numCols; i += 1) {
+    for (let j = 0; j < numCols; j += 1) {
+      cov[i][j] = matrix.reduce((total, row) => total + (row[i] - means[i]) * (row[j] - means[j]), 0) / (numRows - 1);
+    }
+  }
+  return cov;
+}
+function argmax(values) {
+  if (values.length === 0) throw new Error("Cannot compute argmax of an empty list.");
+  let maxIndex = 0;
+  let maxValue = values[0];
+  for (let i = 0; i < values.length; i += 1) {
+    if (values[i] > maxValue) {
+      maxValue = values[i];
+      maxIndex = i;
+    }
+  }
+  return maxIndex;
+}
+function eig(matrix, maxIterations = 1e3, tolerance = 1e-10) {
+  const numCols = matrix.length;
+  const eigenvectors = Array.from({ length: numCols }, () => new Array(numCols).fill(0));
+  const eigenvalues = new Array(numCols).fill(0);
+  for (let col = 0; col < numCols; col += 1) {
+    let v = new Array(numCols).fill(1);
+    let lambda = Math.max(...matrix.flat());
+    for (let iter = 0; iter < maxIterations; iter += 1) {
+      const w = matrix.map((row) => dot(row, v));
+      lambda = Math.max(...w.map((x) => Math.abs(x)));
+      if (lambda === 0) break;
+      v = w.map((x) => x / lambda);
+      if (Math.max(...w.map((x, i) => Math.abs(x - lambda * v[i]))) < tolerance) break;
+    }
+    eigenvalues[col] = lambda;
+    eigenvectors[col] = v;
+  }
+  return [eigenvalues, eigenvectors];
+}
+function project(v, w) {
+  return scalar_multiply(dot(v, w) / dot(w, w), w);
+}
+function principal_component_analysis(matrix, num_components) {
+  const components = [];
+  let current = matrix.map((row) => [...row]);
+  for (let c = 0; c < num_components; c += 1) {
+    const numRows = current.length;
+    const numCols = current[0].length;
+    const meanVector = Array.from(
+      { length: numCols },
+      (_, i) => current.reduce((total, row) => total + row[i], 0) / numRows
+    );
+    const demeaned = current.map((row) => row.map((value, i) => value - meanVector[i]));
+    const covariance2 = covarianceMatrix(demeaned);
+    const [eigenvalues, eigenvectors] = eig(covariance2);
+    const best = argmax(eigenvalues);
+    const principalComponent = eigenvectors.map((row) => row[best]);
+    components.push(principalComponent);
+    current = current.map((row) => row.map((value, i) => value - project(row, principalComponent)[i]));
+  }
+  return components;
+}
+function word_count(documents) {
+  const collector = /* @__PURE__ */ new Map();
+  for (const document of documents) {
+    for (const word of tokenizeRef(document)) {
+      if (!collector.has(word)) collector.set(word, []);
+      collector.get(word).push(1);
+    }
+  }
+  const result = [];
+  collector.forEach((counts, word) => {
+    result.push([word, counts.reduce((a, b) => a + b, 0)]);
+  });
+  return result;
+}
+function word_count_map(documents) {
+  const out = {};
+  for (const document of documents) {
+    for (const word of tokenizeRef(document)) {
+      out[word] = (out[word] || 0) + 1;
+    }
+  }
+  return out;
+}
+function gradient_step(v, gradient, step_size) {
+  return vector_add(v, scalar_multiply(step_size, gradient));
+}
+function feed_forward(neural_network, input_vector) {
+  const outputs = [];
+  let currentInput = input_vector;
+  for (const layer of neural_network) {
+    const inputWithBias = [...currentInput, 1];
+    const output = layer.map((neuron2) => logistic(dot(neuron2, inputWithBias)));
+    outputs.push(output);
+    currentInput = output;
+  }
+  return outputs;
+}
 export {
   Counter,
   DefaultMap,
   NaiveBayesClassifier,
   RandomForest,
+  USERS_INTERESTS,
+  a_b_test_statistic,
   accuracy,
   analyzeClustering,
   backpropagation,
   bernoulli_trial,
+  beta_pdf,
+  betweenness_centrality_from_edges,
+  binom_pdf,
   binomial,
   binomial_distribution,
+  bottom_up_cluster,
   bucketize,
   buildDecisionTree,
+  build_tree_id3,
   candidateAttributes,
   cities,
   classify,
   classifyMessage,
+  classify_tree,
+  closeness_centrality_from_edges,
   exampleUsage2 as clusteringExampleUsage,
   correlation,
   correlation_matrix,
+  correlation_ref,
+  cosine_similarity,
   covariance,
   createNetwork,
+  data_entropy,
   data_range,
   de_mean,
   distance,
   dot,
   erf,
+  estimated_parameters,
   exampleData,
   exampleMessages,
   examplePoints,
   exampleUsage,
   f1_score,
   feedForward,
+  feed_forward,
   findOptimalK,
   findOptimalK2 as findOptimalKClustering,
+  find_eigenvector,
   getNetworkInfo,
   get_column,
   get_row,
+  get_spam_probability,
+  gradient_step,
   interquartile_range,
   inverse_normal_cdf,
   is_diagonal,
+  item_based_suggestions,
   kMeans,
   kMeansMultipleRuns,
+  kmeans_lloyd,
   knnClassify,
   knnClassifyWithDistance,
   knnCrossValidate,
   kurtosis,
+  least_squares_fit,
+  linear_predict,
+  logistic,
+  logistic_log_gradient,
+  logistic_log_gradient_i,
+  logistic_log_likelihood,
+  logistic_log_likelihood_i,
+  logistic_prime,
   magnitude,
   majorityVote,
   make_histogram,
   make_matrix,
+  make_user_interest_vector,
   matrix_add,
+  matrix_operate,
   mean,
   median,
   mode,
+  most_similar_interests_to,
+  most_similar_users_to,
+  multiple_predict,
+  multiple_r_squared,
+  multiple_regression_gradient,
   naiveBayesCrossValidate,
+  naive_bayes_count_words,
+  naive_bayes_word_probabilities,
   exampleUsage3 as neuralNetworksExampleUsage,
   neuron,
+  normal_approximation_to_binomial,
   normal_cdf,
   normal_lower_bound,
   normal_pdf,
@@ -1647,12 +2294,16 @@ export {
   normal_probability_between,
   normal_two_sided_bounds,
   normal_upper_bound,
+  page_rank_from_edges,
+  partition_entropy_by,
   perceptron,
   precision,
   predict,
   predictLanguageForCity,
+  principal_component_analysis,
   printTree,
   quantile,
+  r_squared,
   random_choice,
   random_kid,
   random_normal,
@@ -1663,6 +2314,7 @@ export {
   reluDerivative,
   scalar_add,
   scalar_multiply,
+  score_logistic,
   shape,
   sigmoid,
   sigmoidDerivative,
@@ -1680,15 +2332,20 @@ export {
   trainSimpleNetwork,
   train_test_split,
   treeAccuracy,
+  two_sided_p_value,
   uniform_cdf,
   uniform_pdf,
   updateWeights,
+  upper_p_value,
+  user_based_suggestions,
   variance,
   vector_add,
   vector_mean,
   vector_subtract,
   vector_sum,
   weightedKnnClassify,
+  word_count,
+  word_count_map,
   xorExample
 };
 //# sourceMappingURL=ts-data-scratch.js.map

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Network Centrality — Demo</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+  <header class="top">
+    <a class="back" href="../../index.html">&larr; All demos</a>
+    <h1>Network Centrality</h1>
+    <span class="spacer"></span>
+    <label class="control">Engine
+      <select id="engine" aria-label="Execution engine">
+        <option value="ts">TypeScript</option>
+        <option value="python">Python (Pyodide, local)</option>
+      </select>
+    </label>
+  </header>
+
+  <main>
+    <div class="controls">
+      <label class="control">Graph
+        <select id="preset">
+          <option value="triangle">Triangle with tail</option>
+          <option value="star">Star</option>
+          <option value="path">Path</option>
+        </select>
+      </label>
+      <label class="control">Nodes <input id="n" type="number" min="2" max="8" value="6"></label>
+      <button id="reset" class="primary">Reset</button>
+    </div>
+    <div class="controls">
+      <label class="control" style="flex:1">Edges (one per line: u, v — undirected, 0-based node numbers)
+        <textarea id="data" rows="4"></textarea>
+      </label>
+    </div>
+
+    <div class="layout">
+      <section class="panel">
+        <h2>Graph</h2>
+        <div class="canvas-wrap">
+          <canvas id="plot" width="520" height="420" aria-label="Graph with node size showing eigenvector centrality"></canvas>
+        </div>
+        <p class="note">Bigger nodes have a larger eigenvector centrality.</p>
+      </section>
+
+      <section class="panel">
+        <h2>How it works</h2>
+        <pre class="code"><span class="dim"># eigenvector centrality by power iteration</span>
+A = adjacency matrix (undirected edges)
+start with any nonzero vector w
+repeat until convergence:
+  Aw = A * w
+  <span class="hl">w = Aw / max(Aw)</span>
+closeness(v) = 1 / Σ distance(v, u)
+betweenness(v) = Σ shortest paths through v</pre>
+        <p class="formula">A w = λ w &nbsp;&nbsp; c<sub>v</sub> = 1 / Σ<sub>u</sub> d(v,u)</p>
+        <h2 style="margin-top:1rem">Result</h2>
+        <p>Parity: <span id="parity" class="badge idle">not checked</span></p>
+        <p id="status" class="status" role="status"></p>
+        <div id="headline" class="big">—</div>
+        <table class="data" aria-label="Centrality values per node">
+          <thead><tr><th>Node</th><th>Eigenvector</th><th>Closeness</th><th>Betweenness</th></tr></thead>
+          <tbody id="body"></tbody>
+        </table>
+      </section>
+    </div>
+  </main>
+
+  <footer>Eigenvector, closeness and betweenness values come from the selected engine.</footer>
+  <script type="module" src="./demo.js"></script>
+</body>
+</html>

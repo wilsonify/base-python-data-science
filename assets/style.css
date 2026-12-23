@@ -149,3 +149,48 @@ table.data th { color: var(--muted); font-weight: 500; }
 .samples li { margin-bottom: 0.4rem; }
 footer { color: var(--muted); font-size: 0.82rem; padding: 1.5rem 1.25rem 2rem; max-width: 1280px; margin: 0 auto; }
 code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.88em; }
+
+input[type="text"], input[type="number"], textarea {
+  font: inherit;
+  color: var(--text);
+  background: #0b0f14;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.4rem 0.55rem;
+}
+input[type="number"] { width: 5.5rem; }
+input[type="text"] { min-width: 12rem; }
+textarea {
+  width: 100%;
+  min-height: 5.5rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.82rem;
+  resize: vertical;
+}
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; }
+@media (max-width: 700px) { .grid-2 { grid-template-columns: 1fr; } }
+.formula {
+  margin: 0.6rem 0 0;
+  padding: 0.55rem 0.7rem;
+  background: var(--panel-2);
+  border-left: 3px solid var(--accent);
+  border-radius: 6px;
+  color: var(--text);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.86rem;
+}
+pre.tree {
+  margin: 0.4rem 0 0;
+  padding: 0.7rem 0.8rem;
+  background: #0b0f14;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: auto;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  white-space: pre;
+}
+.chips { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+.chip { border: 1px solid var(--border); border-radius: 999px; padding: 0.05rem 0.55rem; font-size: 0.8rem; color: var(--muted); }
+.big { font-size: 1.5rem; font-weight: 650; font-variant-numeric: tabular-nums; }

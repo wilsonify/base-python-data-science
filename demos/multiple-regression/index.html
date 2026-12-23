@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Multiple Regression — Demo</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+  <header class="top">
+    <a class="back" href="../../index.html">&larr; All demos</a>
+    <h1>Multiple Regression</h1>
+    <span class="spacer"></span>
+    <label class="control">Engine
+      <select id="engine" aria-label="Execution engine">
+        <option value="ts">TypeScript</option>
+        <option value="python">Python (Pyodide, local)</option>
+      </select>
+    </label>
+  </header>
+
+  <main>
+    <div class="controls">
+      <label class="control">Learning rate <input id="lr" type="range" min="0.0005" max="0.004" step="0.0005" value="0.002"> <output id="lrOut">0.0020</output></label>
+      <label class="control">Steps <input id="steps" type="range" min="20" max="800" step="20" value="400"> <output id="stepsOut">400</output></label>
+      <button id="reset" class="primary">Reset</button>
+    </div>
+    <div class="controls">
+      <label class="control" style="flex:1">Data (one row per line: x₁, x₂, y)
+        <textarea id="data" rows="5">1.0, 2, 2.1
+1.2, 2, 2.4
+1.5, 3, 3.0
+1.8, 3, 3.4
+2.0, 3, 3.6
+2.2, 4, 4.1
+2.5, 4, 4.5
+2.8, 4, 4.9
+3.0, 5, 5.4
+3.2, 5, 5.8</textarea>
+      </label>
+    </div>
+
+    <div class="layout">
+      <section class="panel">
+        <h2>Loss during gradient descent</h2>
+        <div class="canvas-wrap">
+          <canvas id="plot" width="520" height="380" aria-label="Training loss curve for multiple regression"></canvas>
+        </div>
+        <p class="note">Each step uses the gradient of squared error in the selected engine. The loss axis uses a log scale.</p>
+      </section>
+
+      <section class="panel">
+        <h2>How it works</h2>
+        <pre class="code"><span class="dim"># multiple regression with gradient descent</span>
+predict(x) = <span class="hl">dot(x, beta)</span>
+grad = [-2 * x_j * (y - predict(x)) for x_j in x]
+beta = <span class="hl">beta - lr * sum(grad over data)</span>
+<span class="dim"># x includes the intercept feature 1</span></pre>
+        <p class="formula">β ← β − η · Σᵢ 2 xᵢ (xᵢ·β − yᵢ)</p>
+        <h2 style="margin-top:1rem">Result</h2>
+        <p>Parity: <span id="parity" class="badge idle">not checked</span></p>
+        <p id="status" class="status" role="status"></p>
+        <div id="headline" class="big">—</div>
+        <table class="data" aria-label="Multiple regression coefficients">
+          <thead><tr><th>Coefficient</th><th>Value</th></tr></thead>
+          <tbody id="body"></tbody>
+        </table>
+      </section>
+    </div>
+  </main>
+
+  <footer>Coefficients, loss values and R² come from the selected engine.</footer>
+  <script type="module" src="./demo.js"></script>
+</body>
+</html>

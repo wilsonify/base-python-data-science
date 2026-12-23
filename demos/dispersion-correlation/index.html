@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dispersion and Correlation — Demo</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+  <header class="top">
+    <a class="back" href="../../index.html">&larr; All demos</a>
+    <h1>Dispersion and Correlation</h1>
+    <span class="spacer"></span>
+    <label class="control">Engine
+      <select id="engine" aria-label="Execution engine">
+        <option value="ts">TypeScript</option>
+        <option value="python">Python (Pyodide, local)</option>
+      </select>
+    </label>
+  </header>
+
+  <main>
+    <div class="controls">
+      <label class="control">Data set
+        <select id="preset">
+          <option value="positive">Positive correlation</option>
+          <option value="negative">Negative correlation</option>
+          <option value="weak">Weak correlation</option>
+          <option value="flat">No spread in x</option>
+        </select>
+      </label>
+      <button id="reset" class="primary">Reset</button>
+    </div>
+    <div class="controls">
+      <label class="control">x <input id="xs" type="text" size="42" value="1, 2, 3, 4, 5, 6, 7, 8"></label>
+      <label class="control">y <input id="ys" type="text" size="42" value="2, 4, 5, 4, 5, 7, 8, 9"></label>
+    </div>
+
+    <div class="layout">
+      <section class="panel">
+        <h2>Scatter plot</h2>
+        <div class="canvas-wrap">
+          <canvas id="plot" width="520" height="400" aria-label="Scatter plot of x and y with their means"></canvas>
+        </div>
+        <p class="note">Dashed lines mark the mean of x and the mean of y.</p>
+      </section>
+
+      <section class="panel">
+        <h2>How it works</h2>
+        <pre class="code"><span class="dim"># dispersion and correlation</span>
+variance(x) = Σ(xᵢ - x̄)² / (n - 1)
+std(x) = <span class="hl">sqrt(variance(x))</span>
+cov(x, y) = Σ(xᵢ - x̄)(yᵢ - ȳ) / (n - 1)
+corr(x, y) = <span class="hl">cov(x, y) / (std(x) * std(y))</span>
+<span class="dim"># zero spread gives correlation 0</span></pre>
+        <p class="formula">r = cov(x, y) / (σₓ · σᵧ)&nbsp;&nbsp; IQR = Q₀.₇₅ − Q₀.₂₅</p>
+        <h2 style="margin-top:1rem">Result</h2>
+        <p>Parity: <span id="parity" class="badge idle">not checked</span></p>
+        <p id="status" class="status" role="status"></p>
+        <table class="data" aria-label="Dispersion and correlation">
+          <thead><tr><th>Measure</th><th>Value</th></tr></thead>
+          <tbody id="body"></tbody>
+        </table>
+      </section>
+    </div>
+  </main>
+
+  <footer>Variance, standard deviation, IQR, covariance and correlation come from the selected engine.</footer>
+  <script type="module" src="./demo.js"></script>
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Logistic Regression — Demo</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+  <header class="top">
+    <a class="back" href="../../index.html">&larr; All demos</a>
+    <h1>Logistic Regression</h1>
+    <span class="spacer"></span>
+    <label class="control">Engine
+      <select id="engine" aria-label="Execution engine">
+        <option value="ts">TypeScript</option>
+        <option value="python">Python (Pyodide, local)</option>
+      </select>
+    </label>
+  </header>
+
+  <main>
+    <div class="controls">
+      <label class="control">Learning rate <input id="lr" type="range" min="0.005" max="0.05" step="0.005" value="0.02"> <output id="lrOut">0.020</output></label>
+      <label class="control">Steps <input id="steps" type="range" min="20" max="400" step="20" value="200"> <output id="stepsOut">200</output></label>
+      <button id="reset" class="primary">Reset</button>
+    </div>
+    <div class="controls">
+      <label class="control" style="flex:1">Data (one row per line: hours studied, hours slept, passed 0/1)
+        <textarea id="data" rows="5">1, 4, 0
+2, 5, 0
+3, 5, 0
+2, 6, 0
+4, 5, 0
+5, 6, 0
+6, 6, 1
+7, 7, 1
+8, 6, 1
+9, 5, 1
+7, 5, 1
+8, 8, 1
+5, 8, 1
+6, 7, 1
+4, 8, 1
+3, 7, 0</textarea>
+      </label>
+    </div>
+
+    <div class="layout">
+      <section class="panel">
+        <h2>Decision boundary</h2>
+        <div class="canvas-wrap">
+          <canvas id="plot" width="520" height="400" aria-label="Logistic regression decision boundary and data points"></canvas>
+        </div>
+        <p class="note">Blue region: predicted probability below 0.5. Orange region: 0.5 or above. Circles are the data points.</p>
+      </section>
+
+      <section class="panel">
+        <h2>How it works</h2>
+        <pre class="code"><span class="dim"># logistic regression by gradient ascent</span>
+σ(z) = <span class="hl">1 / (1 + exp(-z))</span>
+p = σ(dot(x, beta))
+log L = Σ [y log p + (1-y) log(1-p)]
+grad = Σ <span class="hl">(y - p) * x</span>
+beta = beta + lr * grad</pre>
+        <p class="formula">P(y=1 | x) = σ(β₀ + β₁x₁ + β₂x₂)</p>
+        <h2 style="margin-top:1rem">Result</h2>
+        <p>Parity: <span id="parity" class="badge idle">not checked</span></p>
+        <p id="status" class="status" role="status"></p>
+        <div id="headline" class="big">—</div>
+        <table class="data" aria-label="Logistic regression coefficients">
+          <thead><tr><th>Coefficient</th><th>Value</th></tr></thead>
+          <tbody id="body"></tbody>
+        </table>
+      </section>
+    </div>
+  </main>
+
+  <footer>Coefficients, log-likelihood, accuracy and boundary probabilities come from the selected engine.</footer>
+  <script type="module" src="./demo.js"></script>
+</body>
+</html>

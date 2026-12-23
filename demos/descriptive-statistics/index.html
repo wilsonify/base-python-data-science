@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Descriptive Statistics — Demo</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+  <header class="top">
+    <a class="back" href="../../index.html">&larr; All demos</a>
+    <h1>Descriptive Statistics</h1>
+    <span class="spacer"></span>
+    <label class="control">Engine
+      <select id="engine" aria-label="Execution engine">
+        <option value="ts">TypeScript</option>
+        <option value="rust">Rust WASM</option>
+        <option value="cpp">C++ WASM</option>
+        <option value="python">Python (Pyodide, local)</option>
+      </select>
+    </label>
+  </header>
+
+  <main>
+    <div class="controls">
+      <label class="control">Data (numbers, comma or space separated)
+        <input id="data" type="text" size="48" value="2, 4, 4, 4, 5, 5, 7, 9, 10, 12, 12, 12, 15">
+      </label>
+      <label class="control">Quantile p <input id="p" type="range" min="0.05" max="0.95" step="0.05" value="0.25"> <output id="pOut">0.25</output></label>
+      <button id="reset" class="primary">Reset</button>
+    </div>
+
+    <div class="layout">
+      <section class="panel">
+        <h2>Value strip</h2>
+        <div class="canvas-wrap">
+          <canvas id="plot" width="520" height="360" aria-label="Strip plot of the values with mean, median, quantile and mode markers"></canvas>
+        </div>
+        <p class="note">Each dot is one value. Markers show mean, median, quantile and mode from the selected engine.</p>
+      </section>
+
+      <section class="panel">
+        <h2>How it works</h2>
+        <pre class="code"><span class="dim"># mean, median, quantile, mode</span>
+mean(x) = <span class="hl">sum(x) / len(x)</span>
+median(x) = middle of <span class="hl">sorted(x)</span>
+quantile(x, p) = sorted(x)[floor(p * len(x))]
+mode(x) = <span class="hl">most frequent</span> value(s)</pre>
+        <p class="formula">mean = (Σ xᵢ) / n &nbsp;&nbsp; quantile index = min(⌊p·n⌋, n−1)</p>
+        <h2 style="margin-top:1rem">Result</h2>
+        <p>Parity: <span id="parity" class="badge idle">not checked</span></p>
+        <p id="status" class="status" role="status"></p>
+        <table class="data" aria-label="Descriptive statistics">
+          <thead><tr><th>Statistic</th><th>Value</th></tr></thead>
+          <tbody id="statsBody"></tbody>
+        </table>
+      </section>
+    </div>
+  </main>
+
+  <footer>The four statistics come from the selected engine. Rust, C++ and Python results are compared with the TypeScript reference.</footer>
+  <script type="module" src="./demo.js"></script>
+</body>
+</html>
