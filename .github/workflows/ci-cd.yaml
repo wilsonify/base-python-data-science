@@ -86,6 +86,9 @@ jobs:
         run: uv sync --frozen --python 3.12 --package data-plots-from-scratch --extra plots --group dev
 
       - name: Run plots tests
+        env:
+          # The plots package imports dsl; sync above only installs the plots member.
+          PYTHONPATH: src/data-scratch-library
         run: uv run --no-sync pytest src/data-scratch-matplotlib/tests
 
   test_typescript:
@@ -184,10 +187,6 @@ jobs:
       - name: Build WASM package
         run: wasm-pack build --target web --release
 
-      - name: Copy WASM package into site assets
-        run: |
-          mkdir -p ../../site/assets/wasm/rust
-          cp -r pkg/* ../../site/assets/wasm/rust/
 
   sonarqube:
     name: SonarQube Scan and Quality Gate
