@@ -1,6 +1,7 @@
 import logging
 import random
 import re
+import secrets
 from collections import defaultdict, Counter
 from logging.config import dictConfig
 
@@ -60,7 +61,7 @@ def fix_unicode(text):
 
 
 def get_document():
-    url = "http://radar.oreilly.com/2010/06/what-is-data-science.html"
+    url = "https://radar.oreilly.com/2010/06/what-is-data-science.html"
     html = requests.get(url).text
     soup = BeautifulSoup(html, "html5lib")
 
@@ -114,7 +115,7 @@ def expand(_grammar, tokens):
             continue
 
         # choose a replacement at random
-        replacement = random.choice(_grammar[token])
+        replacement = secrets.choice(_grammar[token])
 
         if is_terminal(replacement):
             tokens[_i] = replacement

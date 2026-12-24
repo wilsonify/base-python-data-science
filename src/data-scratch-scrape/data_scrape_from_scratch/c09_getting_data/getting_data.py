@@ -45,7 +45,7 @@ def book_info(td):
 
 def scrape(num_pages=31):
     # BOOKS ABOUT DATA
-    base_url = "http://shop.oreilly.com/category/browse-subjects/data.do?sortby=publicationDate&page="
+    base_url = "https://shop.oreilly.com/category/browse-subjects/data.do?sortby=publicationDate&page="
     books = []
     for page_num in range(1, num_pages + 1):
         print("souping page", page_num)
@@ -114,8 +114,8 @@ def write_comma_delimited():
 
 def example_soup():
     print("BeautifulSoup")
-    html = requests.get("http://www.example.com").text
-    soup = BeautifulSoup(html)
+    html = requests.get("https://www.example.com").text
+    soup = BeautifulSoup(html, "html5lib")
     print(soup)
 
 

@@ -102,7 +102,6 @@ def test_try_several_k():
     # This function logs results, so we just test it runs without error
     try:
         try_several_k(cities)
-        assert True  # If it runs without error, test passes
     except Exception as e:
         pytest.fail(f"try_several_k raised an exception: {e}")
 
@@ -113,7 +112,6 @@ def test_get_distances():
     # We just test it runs without error
     try:
         get_distances()
-        assert True  # If it runs without error, test passes
     except Exception as e:
         pytest.fail(f"get_distances raised an exception: {e}")
 

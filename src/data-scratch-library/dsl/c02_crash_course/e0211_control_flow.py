@@ -2,10 +2,7 @@ def conditional_message(x):
     """Returns a message based on conditional checks."""
     if x > 2:
         return "if only 1 were greater than two..."
-    elif x > 3:
-        return "elif stands for 'else i'"
-    else:
-        return "when all else fails use else (if you want to)"
+    return "when all else fails use else (if you want to)"
 
 def get_parity(x):
     """Returns 'even' if x is even, otherwise 'odd'."""

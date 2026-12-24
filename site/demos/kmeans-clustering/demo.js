@@ -119,7 +119,7 @@ async function render() {
 function applyPreset() {
   dataInput.value = PRESETS[presetSel.value];
   userCenters = [];
-  render();
+  void render();
 }
 
 canvas.addEventListener('pointerdown', (ev) => {
@@ -130,12 +130,12 @@ canvas.addEventListener('pointerdown', (ev) => {
   const pt = fromPx(px, py);
   if (userCenters.length >= k) userCenters = [pt];
   else userCenters.push(pt);
-  render();
+  void render();
 });
-dataInput.addEventListener('input', debounce(() => { userCenters = []; render(); }, 220));
+dataInput.addEventListener('input', debounce(() => { userCenters = []; void render(); }, 220));
 presetSel.addEventListener('change', applyPreset);
-kInput.addEventListener('input', () => { userCenters = []; render(); });
-resetCentersBtn.addEventListener('click', () => { userCenters = []; render(); });
+kInput.addEventListener('input', () => { userCenters = []; void render(); });
+resetCentersBtn.addEventListener('click', () => { userCenters = []; void render(); });
 engineSel.addEventListener('change', render);
 resetBtn.addEventListener('click', () => { presetSel.value = 'three'; kInput.value = '3'; applyPreset(); });
 applyPreset();

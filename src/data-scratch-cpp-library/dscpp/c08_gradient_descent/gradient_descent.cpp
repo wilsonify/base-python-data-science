@@ -1,8 +1,10 @@
 #include "gradient_descent.h"
+#include "../secure_random.h"
 #include <cmath>
 #include <algorithm>
 #include <numeric>
 #include <random>
+#include <utility>
 
 double grad_sum_of_squares(const std::vector<double>& v) {
     double result = 0.0;
@@ -95,7 +97,7 @@ std::vector<double> minimize_stochastic(
     std::vector<double> theta_0,
     double alpha_0) {
 
-    std::mt19937 rng(42);
+    SecureRandom rng(42);
     std::vector<double> theta = theta_0;
     double alpha = alpha_0;
     std::vector<double> min_theta = theta;
@@ -120,7 +122,10 @@ std::vector<double> minimize_stochastic(
             alpha *= 0.9;
         }
 
-        std::shuffle(indices.begin(), indices.end(), rng);
+        for (size_t i = indices.size(); i > 1; --i) {
+            std::uniform_int_distribution<size_t> dist(0, i - 1);
+            std::swap(indices[i - 1], indices[dist(rng)]);
+        }
         for (size_t idx : indices) {
             auto gradient_i = gradient_fn(x[idx], y[idx], theta);
             theta = vector_subtract(theta, scalar_multiply(alpha, gradient_i));

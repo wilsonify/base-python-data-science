@@ -2,14 +2,14 @@
 // Port from TypeScript implementation
 
 #include "probability.h"
+#include "../secure_random.h"
 #include <cmath>
 #include <algorithm>
 #include <random>
 #include <chrono>
 
 // Random number generator
-static std::random_device rd;
-static std::mt19937 gen(rd());
+static SecureRandom gen;
 
 #include <stdexcept>
 

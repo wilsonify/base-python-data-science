@@ -15,7 +15,9 @@ def parse_html(html: str) -> BeautifulSoup:
 def get_first_paragraph(soup: BeautifulSoup) -> str:
     """Return the text content of the first <p> tag."""
     first_paragraph = soup.find('p')
-    return first_paragraph.text if first_paragraph else ""
+    if first_paragraph is None:
+        return ""
+    return first_paragraph.text
 
 def get_paragraph_text_and_words(soup: BeautifulSoup) -> Dict[str, List[str]]:
     """Return the text of the first <p> tag and a list of its words."""

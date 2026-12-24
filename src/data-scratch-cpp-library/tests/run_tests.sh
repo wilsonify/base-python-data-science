@@ -33,7 +33,7 @@ print_error() {
 }
 
 # Check if we're in the right directory
-if [ ! -f "CMakeLists.txt" ]; then
+if [[ ! -f "CMakeLists.txt" ]]; then
     print_error "CMakeLists.txt not found. Please run this script from the tests directory."
     exit 1
 fi
@@ -106,7 +106,7 @@ else
 fi
 
 # Generate coverage report if available
-if command -v lcov &> /dev/null && [ -f "../CMakeLists.txt" ] && grep -q "ENABLE_COVERAGE" ../CMakeLists.txt; then
+if command -v lcov &> /dev/null && [[ -f "../CMakeLists.txt" ]] && grep -q "ENABLE_COVERAGE" ../CMakeLists.txt; then
     print_status "Generating coverage report..."
     if make coverage 2>/dev/null; then
         print_success "Coverage report generated in build/coverage/"
@@ -123,7 +123,7 @@ echo "Passed suites: $total_passed"
 echo "Failed suites: $total_failed"
 echo "Total suites: $((total_passed + total_failed))"
 
-if [ $exit_code -eq 0 ]; then
+if [[ $exit_code -eq 0 ]]; then
     print_success "🎉 All tests passed! The C++ Data Science Library is ready for use."
 else
     print_error "❌ Some tests failed. Please review the failures above."

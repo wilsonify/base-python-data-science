@@ -14,7 +14,7 @@ def read_lines(file_path):
 
 
 def lines_to_segments(lines):
-    lat_long_regex = r"<point lat=\"(.*)\" lng=\"(.*)\""
+    lat_long_regex = r'<point lat="([^"]+)" lng="([^"]+)"'
     segments = []
     points = []
     for line in lines:

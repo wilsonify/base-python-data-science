@@ -20,10 +20,10 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
       - name: Set up uv
-        uses: astral-sh/setup-uv@v5
+        uses: astral-sh/setup-uv@d4b2f3b6ecc6e67c4457f6d3e41ec42d3d0fcb86 # v5
         with:
           version: "0.13.1"
           enable-cache: true
@@ -33,25 +33,25 @@ jobs:
         run: uv python install 3.12
 
       - name: Install Python workspace
-        run: uv sync --frozen --python 3.12
+        run: uv sync --frozen --no-build --python 3.12
 
       - name: Set up Node 24
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: "24"
 
       - name: Install site build tools (Pyodide)
-        run: npm ci --prefix site
+        run: npm ci --ignore-scripts --prefix site
 
       - name: Install and build TypeScript library
         working-directory: src/data-scratch-node-library
         run: |
-          npm ci
+          npm ci --ignore-scripts
           npm test
           npm run build:web
 
       - name: Set up Rust 1.99.0
-        uses: dtolnay/rust-toolchain@1.99.0
+        uses: dtolnay/rust-toolchain@c45f46d541e3dc26a86abfd256b18729ac90892f # 1.99.0
         with:
           targets: wasm32-unknown-unknown
 
@@ -63,7 +63,7 @@ jobs:
           wasm-pack build --target web --release
 
       - name: Set up Emscripten 3.1.74
-        uses: mymindstorm/setup-emsdk@v14
+        uses: mymindstorm/setup-emsdk@6ab9eb1bda2574c4ddb79809fc9247783eaf9021 # v14
         with:
           version: 3.1.74
 
@@ -82,10 +82,10 @@ jobs:
             -sALLOW_MEMORY_GROWTH=1 -sDISABLE_EXCEPTION_CATCHING=0 -o wasm/dist/dscpp.js
 
       - name: Build site (self-contained, size budgets, no external URLs)
-        run: uv run python site/build.py
+        run: uv run --frozen --no-build python site/build.py
 
       - name: Checkout gh-pages branch
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           ref: gh-pages
           path: gh-pages

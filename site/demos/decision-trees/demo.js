@@ -97,6 +97,6 @@ engineSel.addEventListener('change', render);
 resetBtn.addEventListener('click', () => {
   attrBoxes.forEach((b) => { b.checked = true; });
   querySel.level.value = 'Junior'; querySel.lang.value = 'Java'; querySel.tweets.value = 'yes'; querySel.phd.value = 'no';
-  render();
+  void render();
 });
-render();
+void render();

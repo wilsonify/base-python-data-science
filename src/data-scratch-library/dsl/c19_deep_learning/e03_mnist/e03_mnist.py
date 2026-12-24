@@ -6,6 +6,7 @@ using our layer-based architecture.
 """
 
 import random
+import tempfile
 import tqdm
 import matplotlib.pyplot as plt
 import mnist
@@ -22,7 +23,7 @@ from dsl.c10_working_with_data.e01_working_with_data import argmax
 # This will download the data; change this to where you want it.
 # (Yes, it's a 0-argument function, that's what the library expects.)
 # (Yes, I'm assigning a lambda to a variable, like I said never to do.)
-mnist.temporary_dir = lambda: '/tmp'
+mnist.temporary_dir = tempfile.gettempdir
 
 # Each of these functions first downloads the data and returns a numpy array.
 # We call .tolist() because our "tensors" are just lists.

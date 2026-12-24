@@ -94,5 +94,5 @@ async function render() {
 trainingInput.addEventListener('input', debounce(render, 200));
 messageInput.addEventListener('input', debounce(render, 180));
 engineSel.addEventListener('change', render);
-resetBtn.addEventListener('click', () => { trainingInput.value = DEFAULT_TRAINING; messageInput.value = 'buy cheap pills today'; render(); });
-render();
+resetBtn.addEventListener('click', () => { trainingInput.value = DEFAULT_TRAINING; messageInput.value = 'buy cheap pills today'; void render(); });
+void render();

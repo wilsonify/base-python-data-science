@@ -2,12 +2,12 @@
 // Port from TypeScript implementation
 
 #include "machine_learning.h"
+#include "../secure_random.h"
 #include <random>
 #include <stdexcept>
 
 // Random number generator
-static std::random_device rd;
-static std::mt19937 gen(rd());
+static SecureRandom gen;
 
 // Data splitting functions
 SplitData split_data(const std::vector<std::vector<double>>& data, double prob) {

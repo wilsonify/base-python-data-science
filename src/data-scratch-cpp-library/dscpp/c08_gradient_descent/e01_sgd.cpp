@@ -3,9 +3,10 @@
 #include <vector>
 #include "gradient_descent.h"
 #include "../c04_linear_algebra/linear_algebra.h"
+#include "../secure_random.h"
 
 int main() {
-    std::mt19937 rng(42);
+    SecureRandom rng(42);
     std::uniform_int_distribution<int> dist(-10, 10);
 
     std::vector<double> v = {

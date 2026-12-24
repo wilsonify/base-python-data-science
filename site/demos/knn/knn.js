@@ -42,7 +42,7 @@ function fromPx(px, py) {
 function reset() {
   points = DATASETS[datasetSel.value].map((p) => [...p]);
   query = [5, 5];
-  render();
+  void render();
 }
 
 async function render() {
@@ -137,7 +137,7 @@ function updateQueryFromEvent(ev) {
   if (queryLabel.checked) {
     points.push([query[0], query[1], labelChoice.value]);
   }
-  render();
+  void render();
 }
 
 canvas.addEventListener('pointerdown', (ev) => {
@@ -157,14 +157,14 @@ canvas.addEventListener('keydown', (ev) => {
   else moved = false;
   if (moved) {
     ev.preventDefault();
-    render();
+    void render();
   }
 });
 kInput.addEventListener('input', render);
 datasetSel.addEventListener('change', reset);
 engineSel.addEventListener('change', () => {
   setStatus(statusEl, 'Selected ' + engineSel.options[engineSel.selectedIndex].text, '');
-  render();
+  void render();
 });
 resetBtn.addEventListener('click', reset);
 

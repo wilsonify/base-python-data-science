@@ -127,7 +127,7 @@ async function render() {
 function applyPreset() {
   dataInput.value = PRESETS[presetSel.value].edges;
   nInput.value = String(PRESETS[presetSel.value].n);
-  render();
+  void render();
 }
 dataInput.addEventListener('input', debounce(render, 200));
 nInput.addEventListener('input', debounce(render, 200));

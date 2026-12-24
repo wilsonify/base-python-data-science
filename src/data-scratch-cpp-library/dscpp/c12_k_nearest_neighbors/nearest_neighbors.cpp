@@ -2,14 +2,14 @@
 // Port from TypeScript implementation
 
 #include "nearest_neighbors.h"
+#include "../secure_random.h"
 #include <algorithm>
 #include <random>
 #include <ranges>
 #include <stdexcept>
 
 // Random number generator
-static std::random_device rd;
-static std::mt19937 gen(rd());
+static SecureRandom gen;
 
 // Template implementations
 

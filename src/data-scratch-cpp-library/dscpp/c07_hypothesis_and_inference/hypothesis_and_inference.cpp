@@ -1,4 +1,5 @@
 #include "hypothesis_and_inference.h"
+#include "../secure_random.h"
 #include <cmath>
 #include <random>
 #include <algorithm>
@@ -57,7 +58,7 @@ double lower_p_value(double x, double mu, double sigma) {
 }
 
 double count_extreme_values() {
-    std::mt19937 rng(42);
+    SecureRandom rng(42);
     std::uniform_real_distribution<double> dist(0.0, 1.0);
     int extreme_value_count = 0;
     for (int i = 0; i < 100000; ++i) {
@@ -72,7 +73,7 @@ double count_extreme_values() {
 }
 
 std::vector<bool> run_experiment() {
-    static std::mt19937 rng(std::random_device{}());
+    static SecureRandom rng;
     std::uniform_real_distribution<double> dist(0.0, 1.0);
     std::vector<bool> flips(1000);
     for (int i = 0; i < 1000; ++i)

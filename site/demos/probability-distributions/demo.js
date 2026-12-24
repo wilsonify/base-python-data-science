@@ -166,6 +166,6 @@ els.reset.addEventListener('click', () => {
   els.dist.value = 'normal'; els.mu.value = '0'; els.sigma.value = '1';
   els.a.value = '0'; els.b.value = '1'; els.n.value = '10'; els.bp.value = '0.5';
   els.x.value = '1'; els.ip.value = '0.8';
-  render();
+  void render();
 });
-render();
+void render();
