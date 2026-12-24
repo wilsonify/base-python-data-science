@@ -142,12 +142,12 @@ canvas.addEventListener('pointerdown', (ev) => {
   startTheta = fromPx(px, py);
   trajectory = [startTheta];
   drawTrajectory();
-  run();
+  void run();
 });
 canvas.addEventListener('keydown', (ev) => {
   if (ev.key === 'Enter' || ev.key === ' ') {
     ev.preventDefault();
-    run();
+    void run();
   }
 });
 lrInput.addEventListener('input', () => { lrOut.textContent = Number(lrInput.value).toFixed(2); });

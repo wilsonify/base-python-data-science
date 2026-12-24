@@ -90,7 +90,7 @@ function applyPreset() {
   const p = PRESETS[presetSel.value];
   xsInput.value = p.x;
   ysInput.value = p.y;
-  render();
+  void render();
 }
 
 xsInput.addEventListener('input', debounce(render, 160));
@@ -98,4 +98,4 @@ ysInput.addEventListener('input', debounce(render, 160));
 presetSel.addEventListener('change', applyPreset);
 engineSel.addEventListener('change', render);
 resetBtn.addEventListener('click', applyPreset);
-render();
+void render();

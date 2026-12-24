@@ -76,5 +76,5 @@ async function render() {
 
 for (const el of [sInput, fInput, xInput]) el.addEventListener('input', render);
 engineSel.addEventListener('change', render);
-resetBtn.addEventListener('click', () => { sInput.value = '7'; fInput.value = '3'; xInput.value = '0.5'; render(); });
-render();
+resetBtn.addEventListener('click', () => { sInput.value = '7'; fInput.value = '3'; xInput.value = '0.5'; void render(); });
+void render();

@@ -55,5 +55,5 @@ async function render() {
 
 dataInput.addEventListener('input', debounce(render, 180));
 engineSel.addEventListener('change', render);
-resetBtn.addEventListener('click', () => { dataInput.value = DEFAULT; render(); });
-render();
+resetBtn.addEventListener('click', () => { dataInput.value = DEFAULT; void render(); });
+void render();

@@ -102,7 +102,7 @@ async function render() {
 
 function applyPreset() {
   dataInput.value = PRESETS[presetSel.value];
-  render();
+  void render();
 }
 dataInput.addEventListener('input', debounce(render, 220));
 presetSel.addEventListener('change', applyPreset);

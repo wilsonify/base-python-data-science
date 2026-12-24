@@ -84,7 +84,7 @@ async function render() {
 }
 
 dataInput.addEventListener('input', debounce(render, 180));
-presetSel.addEventListener('change', () => { dataInput.value = PRESETS[presetSel.value]; render(); });
+presetSel.addEventListener('change', () => { dataInput.value = PRESETS[presetSel.value]; void render(); });
 engineSel.addEventListener('change', render);
-resetBtn.addEventListener('click', () => { dataInput.value = PRESETS[presetSel.value]; render(); });
-render();
+resetBtn.addEventListener('click', () => { dataInput.value = PRESETS[presetSel.value]; void render(); });
+void render();

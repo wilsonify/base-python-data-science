@@ -124,6 +124,6 @@ engineSel.addEventListener('change', render);
 resetBtn.addEventListener('click', () => {
   inputs.n.value = '1000'; inputs.heads.value = '530'; inputs.p0.value = '0.5'; inputs.conf.value = '0.95';
   inputs.aN.value = '1000'; inputs.aC.value = '200'; inputs.bN.value = '1000'; inputs.bC.value = '180';
-  render();
+  void render();
 });
-render();
+void render();

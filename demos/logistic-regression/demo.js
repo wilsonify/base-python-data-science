@@ -124,5 +124,5 @@ dataInput.addEventListener('input', debounce(render, 200));
 lrInput.addEventListener('input', render);
 stepsInput.addEventListener('input', render);
 engineSel.addEventListener('change', render);
-resetBtn.addEventListener('click', () => { dataInput.value = DEFAULT; lrInput.value = '0.02'; stepsInput.value = '200'; render(); });
-render();
+resetBtn.addEventListener('click', () => { dataInput.value = DEFAULT; lrInput.value = '0.02'; stepsInput.value = '200'; void render(); });
+void render();

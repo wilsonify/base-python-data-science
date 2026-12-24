@@ -2031,7 +2031,7 @@ var USERS_INTERESTS = [
 function cosine_similarity(v, w) {
   return dot(v, w) / Math.sqrt(dot(v, v) * dot(w, w));
 }
-var UNIQUE_INTERESTS = Array.from(new Set(USERS_INTERESTS.flat())).sort();
+var UNIQUE_INTERESTS = Array.from(new Set(USERS_INTERESTS.flat())).sort((a, b) => a < b ? -1 : a > b ? 1 : 0);
 function make_user_interest_vector(user_interests) {
   return UNIQUE_INTERESTS.map((interest) => user_interests.includes(interest) ? 1 : 0);
 }

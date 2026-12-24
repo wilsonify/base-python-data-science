@@ -71,5 +71,5 @@ async function render() {
 userSel.addEventListener('change', render);
 methodSel.addEventListener('change', render);
 engineSel.addEventListener('change', render);
-resetBtn.addEventListener('click', () => { userSel.value = '0'; methodSel.value = 'user'; render(); });
-render();
+resetBtn.addEventListener('click', () => { userSel.value = '0'; methodSel.value = 'user'; void render(); });
+void render();
