@@ -223,10 +223,9 @@ jobs:
         uses: SonarSource/sonarqube-scan-action@70bad232163b09d998ea0707ee80c0ec80798c16 # v8
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
-          SONAR_HOST_URL: ${{ secrets.SONAR_HOST_URL || 'https://sonarcloud.io' }}
+          SONAR_HOST_URL: ${{ secrets.SONAR_HOST_URL || 'https://sonarqube.curatedcontraptions.com' }}
         with:
           args: >
-            -Dsonar.organization=wilsonify
             -Dsonar.python.coverage.reportPaths=src/data-scratch-library/coverage.xml
 
       - name: Enforce SonarQube Quality Gate
@@ -234,6 +233,6 @@ jobs:
         timeout-minutes: 10
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
-          SONAR_HOST_URL: ${{ secrets.SONAR_HOST_URL || 'https://sonarcloud.io' }}
+          SONAR_HOST_URL: ${{ secrets.SONAR_HOST_URL || 'https://sonarqube.curatedcontraptions.com' }}
         with:
           scanMetadataReportFile: .scannerwork/report-task.txt
