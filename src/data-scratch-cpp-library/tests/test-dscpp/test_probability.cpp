@@ -42,7 +42,8 @@ TEST_F(ProbabilityTest, ErfBasicValues) {
 
 TEST_F(ProbabilityTest, ErfSymmetry) {
     // erf(-x) = -erf(x)
-    for (double x = 0.1; x <= 2.0; x += 0.1) {
+    for (int i = 1; i <= 20; ++i) {
+        double x = i * 0.1;
         EXPECT_NEAR(erf(-x), -erf(x), 1e-10);
     }
 }
@@ -126,7 +127,8 @@ TEST_F(ProbabilityTest, InverseNormalCDF) {
     EXPECT_NEAR(inverse_normal_cdf(0.84134475, 2.0, 3.0), 5.0, 1e-4);
     
     // Roundtrip property: CDF(inverse_CDF(p)) ≈ p
-    for (double p = 0.1; p <= 0.9; p += 0.1) {
+    for (int i = 1; i <= 9; ++i) {
+        double p = i * 0.1;
         double x = inverse_normal_cdf(p, 0.0, 1.0);
         double p_roundtrip = normal_cdf(x, 0.0, 1.0);
         EXPECT_NEAR(p_roundtrip, p, 1e-4);
@@ -187,7 +189,8 @@ TEST_F(ProbabilityTest, BernoulliTrial) {
     EXPECT_EQ(bernoulli_trial(1.0), 1);
     
     // Test that result is always 0 or 1
-    for (double p = 0.1; p <= 0.9; p += 0.1) {
+    for (int i = 1; i <= 9; ++i) {
+        double p = i * 0.1;
         int result = bernoulli_trial(p);
         EXPECT_TRUE(result == 0 || result == 1);
     }
@@ -212,7 +215,8 @@ TEST_F(ProbabilityTest, Binomial) {
     EXPECT_EQ(binomial(0.5, 0), 0);
     
     // Test that result is in valid range
-    for (double p = 0.1; p <= 0.9; p += 0.1) {
+    for (int i = 1; i <= 9; ++i) {
+        double p = i * 0.1;
         for (int n = 1; n <= 10; ++n) {
             int result = binomial(p, n);
             EXPECT_GE(result, 0);
@@ -271,7 +275,8 @@ TEST_F(ProbabilityTest, PDFIntegrationProperties) {
 
 TEST_F(ProbabilityTest, CDFProperties) {
     // CDF should be monotonic increasing
-    for (double x = -3.0; x <= 3.0; x += 0.1) {
+    for (int i = -30; i <= 30; ++i) {
+        double x = i * 0.1;
         double cdf1 = normal_cdf(x, 0.0, 1.0);
         double cdf2 = normal_cdf(x + 0.1, 0.0, 1.0);
         EXPECT_LE(cdf1, cdf2);
@@ -284,7 +289,8 @@ TEST_F(ProbabilityTest, CDFProperties) {
 
 TEST_F(ProbabilityTest, InverseCDFProperties) {
     // Inverse CDF should be monotonic increasing
-    for (double p = 0.1; p <= 0.8; p += 0.1) {
+    for (int i = 1; i <= 8; ++i) {
+        double p = i * 0.1;
         double inv1 = inverse_normal_cdf(p, 0.0, 1.0);
         double inv2 = inverse_normal_cdf(p + 0.1, 0.0, 1.0);
         EXPECT_LE(inv1, inv2);
